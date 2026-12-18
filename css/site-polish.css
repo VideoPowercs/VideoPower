@@ -1,0 +1,3599 @@
+.nav-section-icon--home {
+  --nav-icon-image: url("/assets/home-section-icon.webp");
+  --nav-icon-size: 25.26px 21.94px;
+  --nav-icon-position: 9.38px 10.96px;
+}
+.nav-section-icon--news {
+  --nav-icon-image: url("/assets/news-section-icon.webp");
+  --nav-icon-size: 38.16px 30.61px;
+  --nav-icon-position: 2.92px 6.2px;
+}
+.nav-section-icon--bonuses {
+  --nav-icon-image: url("/assets/bonuses-section-icon.webp");
+  --nav-icon-size: 35.66px 26.07px;
+  --nav-icon-position: 4.21px 8.7px;
+}
+.nav-section-icon--videos {
+  --nav-icon-image: url("/assets/videos-section-icon.webp?v=375");
+  --nav-icon-size: 37.67px 25.06px;
+  --nav-icon-position: 3.27px 9.26px;
+}
+.nav-section-icon--giveaways {
+  --nav-icon-image: url("/assets/giveaways-section-icon.webp");
+  --nav-icon-size: 41.75px 26.32px;
+  --nav-icon-position: 1.98px 8.4px;
+}
+.nav-section-icon--merch {
+  --nav-icon-image: url("/assets/merch-section-icon.webp?v=371");
+  --nav-icon-size: 24.74px 21.49px;
+  --nav-icon-position: 9.64px 11.19px;
+}
+
+/* One consistent, larger grid across the public site. */
+
+@media (hover: hover) and (pointer: fine) {
+  html body #giveaways .giveaway-card--shinobu.is-return-resting .giveaway-img.active {
+    transform: translate3d(0,17px,18px) rotate(-1deg) scale(.95) !important;
+    filter: drop-shadow(0 14px 16px rgba(0,0,0,.34)) !important;
+  }
+  html body #giveaways .giveaway-card--shinobu.is-return-resting .hellcase-giveaway-watermark,
+  html body #giveaways .giveaway-card--shinobu.is-return-resting .giveaway-image-wrapper::after {
+    transform: translate3d(-50%,-50%,0) scale(1) !important;
+  }
+}
+@media (max-width: 860px) {
+  html.mobile-touch-lock body #videos .videos-carousel-arrow,
+  html.mobile-touch-lock body #videos .videos-carousel-arrow:is(:hover, :focus, :focus-visible, :active):not(:disabled) {
+    color: #ffffff !important;
+    border-color: rgba(255,255,255,.07) !important;
+    outline: none !important;
+    background: #151d1f !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  html.mobile-touch-lock body #videos .videos-carousel-arrow svg {
+    color: #ffffff !important; stroke: #ffffff !important;
+  }
+}
+html body #videos .video-card .video-date .clock-icon,
+html body #videos .video-card:is(:hover, :focus-visible, :active, .is-touch-pressed) .video-date .clock-icon {
+  display: inline-block !important;
+  flex-shrink: 0;
+  width: 26px !important; height: 26px !important;
+  background: currentColor !important;
+  color: inherit !important;
+  filter: none !important;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+html body #giveaways .giveaway-card--featured-carousel .hellcase-new-badge {
+  position: absolute; left: 0; top: 50%; z-index: 16;
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 64px; padding: 0; transform: translateY(-50%);
+  border: 0; border-radius: 0 4px 4px 0;
+  color: #000000; background: #ff8200;
+  font-family: Arial, Helvetica, sans-serif; font-size: 13px;
+  font-weight: 400; letter-spacing: 0;
+  box-shadow: 3px 2px 10px rgba(0,0,0,.2); pointer-events: none;
+}
+html body #giveaways .hellcase-new-badge > span { display: block; transform: rotate(-90deg); white-space: nowrap; font: 600 16px/1 "Barlow Condensed", "Arial Narrow", Arial, sans-serif !important; letter-spacing: .05em !important; color: #000000 !important; -webkit-text-fill-color: #000000; text-shadow: none !important; }
+html body .external-link-url-preview { background: #17191f !important; }
+@media (max-width: 860px) {
+  html.mobile-touch-lock body:is(.menu-open, .vp-mobile-menu-open) .main-footer,
+  html.mobile-touch-lock:is(.menu-open, .vp-mobile-menu-open) body .main-footer {
+    background: linear-gradient(180deg, #101116 0%, #0b0c10 52%, #090a0e 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+html body::before,
+html body .hero .hero-grid {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+html body #bonuses.bonuses-reward-section::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+html body .main-footer {
+  background: #111113 !important;
+  background-color: #111113 !important;
+  background-image: none !important;
+}
+html body .main-header {
+  background-image: linear-gradient(180deg, #101116, #0b0c10) !important;
+  background-size: auto !important;
+}
+
+/* Keep the mobile header's brand and dark desktop surface consistent. */
+@media (max-width: 860px) {
+  html body .main-header,
+  html body.menu-open .main-header {
+    box-sizing: border-box !important;
+    min-height: 88px !important;
+    padding: 8px clamp(10px, 3vw, 22px) !important;
+    gap: clamp(6px, 1.8vw, 14px) !important;
+    flex-wrap: nowrap !important;
+    background: linear-gradient(180deg, #101116 0%, #090a0d 100%) !important;
+    border: 0 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html body .main-header .logo-container {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  html body .main-header .logo-link {
+    gap: 0 !important;
+    min-width: 0 !important;
+  }
+
+  html body .main-header .vp-logo-mark {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    border-radius: 12px !important;
+    object-fit: cover !important;
+  }
+
+  html body .main-header .logo-wordmark {
+    width: clamp(116px, 34vw, 170px) !important;
+    max-width: 100% !important;
+    max-height: 42px !important;
+    margin-left: -4px !important;
+    object-fit: contain !important;
+  }
+
+  html body .main-header .hamburger {
+    order: 3 !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 28px !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* Mobile drawer links use the same icon-over-label layout and colour states as desktop. */
+@media (max-width: 860px) {
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer.show {
+    top: 88px !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: calc(100vw - 12px) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 12px) !important;
+    height: 96px !important;
+    max-height: 96px !important;
+    min-height: 96px !important;
+    padding: 8px 9px 10px !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: space-around !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%) !important;
+    background: rgba(11, 12, 17, .88) !important;
+    box-shadow: 0 14px 36px rgba(0,0,0,.34) !important;
+    backdrop-filter: blur(16px) saturate(.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(.72) !important;
+    transform: translateX(-50%) !important;
+  }
+
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:hover,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:focus,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:focus-visible,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:active,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a.is-touch-pressed,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a.is-active,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a[aria-current="page"] {
+    display: inline-flex !important;
+    flex: 1 1 0 !important;
+    width: 20% !important;
+    min-width: 0 !important;
+    min-height: 78px !important;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    color: #fefefe !important;
+    -webkit-text-fill-color: #fefefe !important;
+    font-size: clamp(8px, 2.45vw, 11px) !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: color .18s ease, -webkit-text-fill-color .18s ease, background-color .18s ease !important;
+  }
+
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer .nav-section-icon {
+    display: block !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--nav-icon-image) !important;
+    mask-image: var(--nav-icon-image) !important;
+    -webkit-mask-position: var(--nav-icon-position) !important;
+    mask-position: var(--nav-icon-position) !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-size: var(--nav-icon-size) !important;
+    mask-size: var(--nav-icon-size) !important;
+    pointer-events: none !important;
+  }
+
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a .merch-label {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    background: none !important;
+    background-image: none !important;
+  }
+
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:is(:hover, :focus, :focus-visible, :active, .is-touch-pressed, .is-active, [aria-current="page"]),
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:is(:hover, :focus, :focus-visible, :active, .is-touch-pressed, .is-active, [aria-current="page"]) .merch-label {
+    color: #ffa200 !important;
+    -webkit-text-fill-color: #ffa200 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+  }
+
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a::after,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:is(:hover, :focus, :focus-visible, :active, .is-touch-pressed, .is-active, [aria-current="page"])::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  html body .main-header .logo-wordmark {
+    width: 108px !important;
+  }
+}
+html body .main-header a:not(.nav-social-link),
+html body #main-nav a:not(.nav-social-link),
+html body .main-footer a:not(.footer-social-links a) {
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+}
+html body .nav-social-link img { pointer-events: none !important; }
+html body .main-footer .footer-code-copy {
+  min-width: 10ch !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  touch-action: manipulation !important;
+}
+@media (max-width: 860px), (pointer: coarse) {
+  html body .main-footer .footer-code-copy:not(.is-copied) {
+    color: #ffa914 !important;
+    -webkit-text-fill-color: #ffa914 !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+  html body .main-footer .footer-code-copy.is-copied {
+    color: #55f28b !important;
+    -webkit-text-fill-color: #55f28b !important;
+  }
+  html body .main-footer .footer-partnership-email {
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    touch-action: manipulation !important;
+  }
+  html body::before, html body .hero .hero-grid { background-size: 64px 64px !important; }
+  html body #bonuses.bonuses-reward-section::before { background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100% !important; }
+  html body .main-footer .footer-code-copy,
+  html body .main-footer .footer-code-copy:hover,
+  html body .main-footer .footer-code-copy:focus,
+  html body .main-footer .footer-code-copy:active,
+  html body .main-footer .footer-code-copy.is-copied {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+html body .hero .hero-explore { -webkit-user-drag: none !important; user-select: none !important; }
+/* Remove the card-wide dark hover layer without changing portraits or logos. */
+html body #giveaways .giveaway-card--shinobu::before,
+html body #giveaways .giveaway-card--shinobu:is(:hover, :focus-within, :active, .is-touch-pressed):not(.is-return-resting)::before {
+  display: none !important;
+  background: none !important;
+  opacity: 0 !important;
+}
+
+/* Center the two active giveaways and keep the columns balanced on desktop. */
+html body #giveaways .giveaway-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: min(100%, 1040px) !important;
+  max-width: 1040px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+@media (max-width: 860px) {
+  html body #giveaways .giveaway-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: min(100%, 560px) !important;
+    max-width: 560px !important;
+  }
+}
+
+/* Give both displayed weapons the same image window, height and padding. */
+html body #giveaways .giveaway-card--featured-carousel .giveaway-image-wrapper,
+html body #giveaways .giveaway-card--midnight .giveaway-image-wrapper {
+  position: relative !important;
+  height: 330px !important;
+  min-height: 330px !important;
+}
+html body #giveaways .giveaway-card--featured-carousel .giveaway-img-carousel,
+html body #giveaways .giveaway-card--featured-carousel .giveaway-img-track {
+  height: 330px !important;
+}
+html body #giveaways .giveaway-card--featured-carousel .giveaway-img,
+html body #giveaways .giveaway-card--midnight .giveaway-image-wrapper > .giveaway-img {
+  position: absolute !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  padding: 66px 22px 30px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media (max-width: 860px) {
+  html body #giveaways .giveaway-card--featured-carousel .giveaway-image-wrapper,
+  html body #giveaways .giveaway-card--midnight .giveaway-image-wrapper,
+  html body #giveaways .giveaway-card--featured-carousel .giveaway-img-carousel,
+  html body #giveaways .giveaway-card--featured-carousel .giveaway-img-track {
+    height: 300px !important;
+    min-height: 300px !important;
+  }
+  html body #giveaways .giveaway-card--featured-carousel .giveaway-img,
+  html body #giveaways .giveaway-card--midnight .giveaway-image-wrapper > .giveaway-img {
+    padding: 54px 20px 28px !important;
+  }
+}
+html body #news .news-team-action--youtube img,
+html body #news .news-team-action--youtube:is(:hover, :focus, :active, .is-touch-pressed) img {
+  width: 36px !important;
+  height: 30px !important;
+  object-fit: contain !important;
+}
+html body .nav-social-link img[src="/assets/youtube-logo.png"] { width: 32px !important; height: 26px !important; object-fit: contain !important; }
+
+/* Match the featured carousel artwork to the other giveaway cards. */
+@media (hover: hover) and (pointer: fine) {
+  html body #giveaways .giveaway-card--featured-carousel:is(:hover, :focus-within):not(.is-return-resting) .giveaway-img.active {
+    transform: translate3d(0, 12px, 92px) rotate(9deg) scale(1.08) !important;
+    filter: drop-shadow(0 20px 22px rgba(0,0,0,.46)) !important;
+  }
+  html body #giveaways .giveaway-card--featured-carousel:is(:hover, :focus-within):not(.is-return-resting) .hellcase-giveaway-watermark {
+    transform: translate3d(-50%, -50%, 34px) scale(1.12) !important;
+    filter: brightness(0) invert(1) drop-shadow(0 0 4px rgba(255,255,255,.28)) drop-shadow(0 19px 28px rgba(0,0,0,.4)) !important;
+  }
+}
+
+html body #giveaways .giveaway-closed-message__mark .giveaway-status-icon {
+  display: block !important; width: 28px !important; height: 28px !important;
+  object-fit: contain !important; margin: 0 !important; padding: 0 !important;
+  transform: none !important; filter: none !important; pointer-events: none;
+}
+
+html body .hero .hero-explore-arrow img {
+  display: block; width: 42px; height: 38px; object-fit: contain;
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+html body .main-footer .footer-code-copy {
+  cursor: pointer !important; user-select: none !important;
+  -webkit-user-select: none !important; -webkit-touch-callout: none !important;
+}
+
+/* Keep the NEW ribbon beneath the visible card outline. */
+html body #giveaways .giveaway-card--featured-carousel::after {
+  content: "" !important; display: block !important; opacity: 1 !important;
+  position: absolute !important; inset: -1px !important; z-index: 30 !important;
+  border: inherit !important; border-radius: inherit !important;
+  background: none !important; transform: none !important; filter: none !important;
+  pointer-events: none !important;
+}
+
+html body .main-footer .footer-code-copy {
+  user-select: text !important; -webkit-user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+/* Use one page grid so adjoining sections share the same origin. */
+html body .hero .hero-grid { display: none !important; }
+html body .hero {
+  background: #111113 !important;
+  background-color: #111113 !important;
+  background-image: none !important;
+}
+html body #bonuses.bonuses-reward-section::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+html body .hero .hero-explore-arrow .hero-explore-image {
+  display: block; width: 42px; height: 38px;
+  background: currentColor;
+  -webkit-mask: url('/assets/explore-logo.png') center / contain no-repeat;
+  mask: url('/assets/explore-logo.png') center / contain no-repeat;
+  transition: background-color .25s ease;
+  pointer-events: none;
+}
+/* Strip the old logo layer from the outline pseudo-element. */
+html body #giveaways a.giveaway-card--featured-carousel.giveaway-item:nth-of-type(1)::after,
+html body #giveaways a.giveaway-card--featured-carousel.giveaway-item:nth-of-type(1):is(:hover, :focus-within, :active)::after {
+  background: none !important; background-image: none !important;
+  width: auto !important; height: auto !important;
+  inset: -1px !important; transform: none !important;
+  filter: none !important; opacity: 1 !important;
+}
+
+html body .hero .hero-explore-arrow .hero-explore-image { position: relative; left: -4px; }
+html body .hero .hero-content .hero-intro-copy {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+}
+html body .hero .hero-content .hero-intro-copy .hero-intro-code {
+  color: #ffa914 !important;
+  -webkit-text-fill-color: #ffa914 !important;
+}
+html body .hero .hero-explore,
+html body .hero .hero-explore:link,
+html body .hero .hero-explore:visited,
+html body .hero .hero-explore:focus,
+html body .hero .hero-explore:focus-visible,
+html body .hero .hero-explore:active,
+html body .hero .hero-explore.is-explore-released,
+html body .hero .hero-explore .hero-explore-arrow,
+html body .hero .hero-explore .hero-explore-label {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+}
+html body .hero .hero-explore.is-explore-holding,
+html body .hero .hero-explore.is-explore-holding .hero-explore-arrow,
+html body .hero .hero-explore.is-explore-holding .hero-explore-label {
+  color: #ffa800 !important;
+  -webkit-text-fill-color: #ffa800 !important;
+}
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  html body .hero .hero-explore:hover:not(.is-explore-released),
+  html body .hero .hero-explore:hover:not(.is-explore-released) .hero-explore-arrow,
+  html body .hero .hero-explore:hover:not(.is-explore-released) .hero-explore-label {
+    color: #ffa800 !important;
+    -webkit-text-fill-color: #ffa800 !important;
+  }
+}
+html body .hero .hero-explore,
+html body .hero .hero-explore .hero-explore-arrow,
+html body .hero .hero-explore .hero-explore-label {
+  transition: color 160ms ease, -webkit-text-fill-color 160ms ease !important;
+}
+html body .hero .hero-explore .hero-explore-arrow .hero-explore-image {
+  background-color: currentColor !important;
+}
+@media (max-width: 860px) {
+  /* Only the held state highlights Explore. Reset the label and mask together. */
+  html body .hero .hero-explore[href] {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    text-shadow: 0 7px 18px rgba(0, 0, 0, .46) !important;
+  }
+  html body .hero .hero-explore[href],
+  html body .hero .hero-explore[href] :is(.hero-explore-label, .hero-explore-arrow, .hero-explore-image) {
+    transition: none !important;
+  }
+}
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-clicked) .bonus-reward-card__tag {
+  background: #ff8200 !important; color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  font: 600 16px/1 "Barlow Condensed", "Arial Narrow", Arial, sans-serif !important;
+  letter-spacing: .05em !important; text-shadow: none !important;
+  border: 0 !important; border-radius: 4px !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%) !important;
+  padding: 10px 19px 10px 12px !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body #giveaways .giveaway-card--shinobu:is(:hover, :focus-within):not(.is-return-resting) img.giveaway-img.active {
+    transform: translate3d(0, -9px, 65px) rotate(-5deg) scale(1.07) !important;
+    filter: drop-shadow(0 23px 23px rgba(0,0,0,.46)) !important;
+    transition: transform .55s cubic-bezier(.16,1,.3,1), filter .55s ease, opacity .34s ease !important;
+  }
+}
+
+/* One native outline; remove the duplicate outline pseudo-layer. */
+html body #giveaways a.giveaway-card--featured-carousel.giveaway-item:nth-of-type(1)::after,
+html body #giveaways a.giveaway-card--featured-carousel.giveaway-item:nth-of-type(1):is(:hover, :focus-within, :active)::after {
+  content: none !important; display: none !important; border: 0 !important;
+  background: none !important; background-image: none !important;
+}
+
+html body #giveaways .giveaways-heading-plain { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body #giveaways .giveaways-heading-accent { color: #ffa914 !important; -webkit-text-fill-color: #ffa914 !important; }
+html body #giveaways .giveaway-card--featured-carousel .giveaway-carousel-dots {
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+  z-index: 20; display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 999px; background: rgba(8,9,12,.8);
+  border: 2px solid rgba(255,255,255,.18); backdrop-filter: blur(8px);
+}
+html body #giveaways .giveaway-carousel-dots .dot {
+  display: block !important; width: 8px !important; height: 8px !important;
+  border: 0 !important; border-radius: 999px !important;
+  background: #74757d !important; opacity: 1 !important;
+  cursor: pointer; transition: width .25s ease, background-color .25s ease;
+}
+html body #giveaways .giveaway-carousel-dots .dot.active { width: 24px !important; background: #ff9a52 !important; }
+html body #giveaways .giveaway-carousel-dots .dot:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+html body #videos .video-card .video-newest-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 12;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-height: 21px; padding: 4px 7px; border-radius: 6px; background: #ff0000; color: #ffffff;
+  -webkit-text-fill-color: #ffffff; font: 900 9px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0; box-shadow: 0 3px 12px rgba(0,0,0,.3); pointer-events: none;
+}
+
+html body #giveaways .giveaway-card--featured-carousel .giveaway-img-carousel { overflow: visible !important; }
+
+/* Clean, one-shot section entrances with no blur. */
+html.section-scroll-reveals body :is(#bonuses, #news, #videos, #giveaways) .section-stage-reveal[data-section-stage] {
+  filter: none !important;
+  --stage-timing: 600ms cubic-bezier(.16,1,.3,1) var(--section-stage-delay,0ms);
+  --stage-transition: opacity var(--stage-timing), transform var(--stage-timing);
+  transition: var(--stage-transition) !important;
+}
+html.section-scroll-reveals body :is(#bonuses, #news, #videos, #giveaways) .section-stage-reveal[data-section-stage]:not(.is-stage-revealed) {
+  opacity: 0 !important;
+  transform: translate3d(0,24px,0) scale(.98) !important;
+}
+html.section-scroll-reveals body :is(#bonuses, #news, #videos, #giveaways) .section-stage-reveal[data-section-stage$="heading"]:not(.is-stage-revealed) {
+  transform: translate3d(0,16px,0) !important;
+}
+html.section-scroll-reveals body #videos .videos-carousel-shell.section-stage-reveal[data-section-stage]:not(.is-stage-revealed) {
+  transform: translate3d(0,24px,0) !important;
+}
+html.section-scroll-reveals body :is(#bonuses, #news, #videos, #giveaways) .section-stage-reveal[data-section-stage].stage-reveal-without-motion {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.section-scroll-reveals body :is(#bonuses, #news, #videos, #giveaways) .section-stage-reveal[data-section-stage] {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+}
+
+/* Reveal the EXPLORE label and arrow together with a quiet fade. */
+html.hero-intro-pending.hero-intro-running body .hero .hero-explore {
+  animation: vpExploreSoftFade 450ms ease-out 700ms both !important;
+  clip-path: none !important; scale: 1 !important;
+}
+@keyframes vpExploreSoftFade {
+  from { opacity: 0; visibility: visible; translate: 0 0; }
+  to { opacity: 1; visibility: visible; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.hero-intro-pending.hero-intro-running body .hero .hero-explore { animation: none !important; opacity: 1 !important; visibility: visible !important; }
+}
+
+@media (max-width: 860px) {
+  html body .hero .hero-explore-arrow .hero-explore-image { width: 34px; height: 31px; }
+  html body .main-footer .footer-partnership-email { -webkit-tap-highlight-color: transparent !important; }
+}
+
+@media (max-width: 860px) {
+  html body .main-footer .footer-partnership-email,
+  html body .main-footer .footer-partnership-email:is(:hover, :focus, :focus-visible, :active) {
+    color: #ffa914 !important; -webkit-text-fill-color: #ffa914 !important;
+    filter: none !important; opacity: 1 !important;
+    background: none !important; box-shadow: none !important;
+    transition: none !important; -webkit-tap-highlight-color: transparent !important;
+  }
+  html.has-custom-scrollbar body .vp-scrollbar {
+    display: block !important; opacity: 1 !important; visibility: visible !important;
+    transform: none !important; transition: none !important;
+  }
+  html.has-custom-scrollbar:is(.menu-open, .vp-mobile-menu-open) body .vp-scrollbar,
+  html.has-custom-scrollbar body:is(.menu-open, .vp-mobile-menu-open) .vp-scrollbar {
+    opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  html.mobile-touch-lock.has-custom-scrollbar body .vp-scrollbar:is(.is-hidden, .is-scroll-active, :not(.is-hidden)) {
+    display: block !important; opacity: 1 !important; visibility: visible !important;
+    pointer-events: auto !important; transform: none !important; transition: none !important;
+  }
+  html.mobile-touch-lock.has-custom-scrollbar:is(.menu-open, .vp-mobile-menu-open) body .vp-scrollbar:is(.is-hidden, .is-scroll-active, :not(.is-hidden)),
+  html.mobile-touch-lock.has-custom-scrollbar body:is(.menu-open, .vp-mobile-menu-open) .vp-scrollbar:is(.is-hidden, .is-scroll-active, :not(.is-hidden)) {
+    display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+  }
+}
+
+@media (min-width: 861px) {
+  html body .main-header {
+    position: sticky;
+    top: 10px;
+    width: min(1600px, calc(100% - 48px));
+    max-width: 82vw;
+    min-height: 88px;
+    margin: 10px auto 0;
+    padding: 0 clamp(28px, 3.2vw, 56px);
+    overflow: hidden !important;
+    isolation: isolate;
+    clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%);
+    background: rgba(11, 12, 17, .72) !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .34) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(.72);
+    backdrop-filter: blur(16px) saturate(.72);
+    animation: none !important;
+  }
+
+  html body .main-header::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    inset: 2px;
+    z-index: 0;
+    clip-path: inherit;
+    background: linear-gradient(180deg, rgba(20, 21, 28, .62), rgba(8, 9, 13, .78)) !important;
+    opacity: 1 !important;
+    pointer-events: none;
+  }
+
+  html body .main-header::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body .main-header .logo {
+    height: 58px !important;
+    border-radius: 10px;
+    box-shadow: none !important;
+  }
+
+  html body .main-header .main-nav {
+    left: 50%;
+    gap: 0 !important;
+    padding: 0 !important;
+    transform: translateX(-50%);
+  }
+
+  html body .main-header .main-nav > a {
+    min-height: 46px !important;
+    padding: 10px clamp(10px, 1.1vw, 18px) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #fefefe !important;
+    -webkit-text-fill-color: #fefefe !important;
+    font-size: clamp(11px, .82vw, 14px) !important;
+    letter-spacing: 0 !important;
+    text-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+    background-image: none !important;
+  }
+
+  html body .main-header .main-nav > a.nav-link--icon {
+    min-height: 68px !important;
+    padding: 3px clamp(10px, 1vw, 16px) !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+  }
+
+  html body .main-header .main-nav .nav-section-icon {
+    display: block !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    background-color: currentColor !important;
+    -webkit-mask-image: var(--nav-icon-image);
+    mask-image: var(--nav-icon-image);
+    -webkit-mask-position: var(--nav-icon-position);
+    mask-position: var(--nav-icon-position);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: var(--nav-icon-size);
+    mask-size: var(--nav-icon-size);
+    pointer-events: none !important;
+  }
+
+  html body .main-header .main-nav > a::after,
+  html body .main-header .main-nav > a:hover::after,
+  html body .main-header .main-nav > a:focus-visible::after,
+  html body .main-header .main-nav > a.is-active::after,
+  html body .main-header .main-nav > a[aria-current="page"]::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body .main-header .main-nav > a.with-divider + a.with-divider::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body .main-header .main-nav > a:is(:hover, :focus-visible, .is-active, [aria-current="page"]) {
+    color: #ffa200 !important;
+    -webkit-text-fill-color: #ffa200 !important;
+    text-shadow: none !important;
+  }
+
+  html body .main-header .main-nav > a:hover,
+  html body .main-header .main-nav > a:hover *,
+  html body .main-header .main-nav > a:focus,
+  html body .main-header .main-nav > a:focus *,
+  html body .main-header .main-nav > a:focus-visible,
+  html body .main-header .main-nav > a:focus-visible *,
+  html body .main-header .main-nav > a.is-active,
+  html body .main-header .main-nav > a.is-active *,
+  html body .main-header .main-nav > a[aria-current="page"],
+  html body .main-header .main-nav > a[aria-current="page"] * {
+    color: #ffa200 !important;
+    -webkit-text-fill-color: #ffa200 !important;
+    text-decoration: none !important;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1365px) {
+  html body .main-header {
+    width: min(1120px, calc(100% - 32px));
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  html body .main-header .main-nav .nav-section-icon {
+    display: none !important;
+  }
+}
+
+html body .main-header .main-nav > a:hover,
+html body .main-header .main-nav > a:focus,
+html body .main-header .main-nav > a:focus-visible,
+html body .main-header .main-nav > a.is-active,
+html body .main-header .main-nav > a[aria-current="page"] {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+  text-decoration: none !important;
+}
+
+html body .main-header .nav-social-block,
+html body .main-footer .footer-nav-link[href="/socials"] {
+  display: none !important;
+}
+
+html body .main-footer #social-links-footer.footer-social-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 20px !important;
+  margin: 0 !important;
+}
+
+html body .main-footer .footer-social-link,
+html body .main-footer .footer-social-link:visited {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 4px 0 !important;
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+  font: 800 13px/1.4 Arial, Helvetica, sans-serif !important;
+  text-decoration: none !important;
+  transition: color 160ms ease !important;
+}
+
+html body .main-footer .footer-social-link img {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+  opacity: 0.78 !important;
+}
+
+html body .main-footer .footer-social-link:hover,
+html body .main-footer .footer-social-link:focus-visible {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+  outline: 0 !important;
+}
+
+@media (max-width: 860px) {
+  html body .main-footer #social-links-footer.footer-social-links {
+    justify-content: flex-start !important;
+  }
+}
+
+/* Carousel hover highlights only the chevron; the arrow button stays plain. */
+html body #videos .videos-carousel-arrow,
+html body #videos .videos-carousel-arrow:hover,
+html body #videos .videos-carousel-arrow:focus,
+html body #videos .videos-carousel-arrow:focus-visible,
+html body #videos .videos-carousel-arrow:active,
+html body #videos .videos-carousel-arrow:disabled {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #151d1f !important;
+}
+
+html body #videos .videos-carousel-arrow,
+html body #videos .videos-carousel-arrow svg {
+  color: #fefefe !important;
+  stroke: #fefefe !important;
+}
+
+html body #videos .videos-carousel-arrow:hover:not(:disabled) svg,
+html body #videos .videos-carousel-arrow:focus-visible:not(:disabled) svg {
+  color: #ffa200 !important;
+  stroke: #ffa200 !important;
+}
+
+/* Match Home's smooth horizontal arrow scrolling while keeping card geometry
+   fixed as the pointer crosses the cards. */
+html[data-section-page="videos"] body #videos .videos-grid,
+html[data-section-page="videos"] body #videos .videos-grid.is-channel-leaving,
+html[data-section-page="videos"] body #videos .videos-grid.is-channel-entering {
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+}
+html[data-section-page="videos"] body #videos .videos-grid > .video-card:not(.video-card--entering),
+html[data-section-page="videos"] body #videos .videos-grid > .video-card.video-card--entering.is-ready,
+html[data-section-page="videos"] body #videos .videos-grid > .video-card:not(.video-card--entering):is(:hover, :focus, :focus-visible, :focus-within, :active, .is-touch-pressed, .is-video-pressing),
+html[data-section-page="videos"] body #videos .videos-grid > .video-card.video-card--entering.is-ready:is(:hover, :focus, :focus-visible, :focus-within, :active, .is-touch-pressed, .is-video-pressing) {
+  transform: none !important;
+  translate: 0 0 !important;
+  rotate: 0deg !important;
+  scale: 1 !important;
+}
+
+html body .main-header .main-nav > a.nav-link--sale:is(:hover, :focus, :focus-visible, :active, .is-active, [aria-current="page"]) .merch-label {
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+}
+
+/* Restore a single desktop glass surface; the old inset pseudo layer doubled it. */
+@media (min-width: 861px) {
+  html body .main-header .vp-logo-mark {
+    width: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+    border-radius: 0 !important;
+  }
+
+  html body .main-header,
+  html body.menu-open .main-header {
+    background: rgba(11, 12, 17, .82) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .34) !important;
+    backdrop-filter: blur(16px) saturate(.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(.72) !important;
+  }
+
+  html body .main-header::before,
+  html body .main-header::after,
+  html body.menu-open .main-header::before,
+  html body.menu-open .main-header::after {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+/* The mobile bar uses that same silhouette as one surface. */
+@media (max-width: 860px) {
+  html body .main-header,
+  html body.menu-open .main-header {
+    box-sizing: border-box !important;
+    position: fixed !important;
+    inset-inline-start: 0 !important;
+    inset-inline-end: auto !important;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    transform: translate3d(0, 0, 0) !important;
+    translate: 0 0 !important;
+    rotate: 0deg !important;
+    scale: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%) !important;
+    background: rgba(11, 12, 17, .82) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .34) !important;
+    backdrop-filter: blur(16px) saturate(.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(.72) !important;
+  }
+
+  html body .main-header::before,
+  html body .main-header::after,
+  html body.menu-open .main-header::before,
+  html body.menu-open .main-header::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body .main-header .logo-container,
+  html body.menu-open .main-header .logo-container {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 140px) !important;
+    margin-left: 0 !important;
+  }
+
+  html body .main-header .logo-link,
+  html body.menu-open .main-header .logo-link {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 8px !important;
+  }
+
+  html body .main-header .vp-logo-mark,
+  html body.menu-open .main-header .vp-logo-mark {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+    border-radius: 0 !important;
+  }
+
+  html body .main-header .logo-wordmark,
+  html body.menu-open .main-header .logo-wordmark {
+    width: clamp(130px, 40vw, 190px) !important;
+    max-width: calc(100vw - 160px) !important;
+    max-height: 38px !important;
+    margin-left: -4px !important;
+    object-fit: contain !important;
+  }
+
+  html body .main-header .hamburger,
+  html body.menu-open .main-header .hamburger {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    margin-left: 0 !important;
+  }
+
+  html.mobile-touch-lock body .main-header .hamburger,
+  html.mobile-touch-lock body .main-header .hamburger:hover,
+  html.mobile-touch-lock body .main-header .hamburger:focus,
+  html.mobile-touch-lock body .main-header .hamburger:focus-visible,
+  html.mobile-touch-lock body .main-header .hamburger:active,
+  html.mobile-touch-lock body .main-header .hamburger.active,
+  html.mobile-touch-lock body.menu-open .main-header .hamburger {
+    display: inline-flex !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    padding: 4px !important;
+    flex: 0 0 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  html.mobile-touch-lock body .main-header .hamburger::before,
+  html.mobile-touch-lock body.menu-open .main-header .hamburger::before {
+    content: "" !important;
+    display: block !important;
+    width: 26px !important;
+    height: 26px !important;
+    background: center / contain no-repeat url("/assets/mobile-menu-icon.webp") !important;
+    pointer-events: none !important;
+  }
+
+  html.mobile-touch-lock body .main-header .hamburger.active::before,
+  html.mobile-touch-lock body.menu-open .main-header .hamburger::before {
+    background-image: url("/assets/mobile-menu-close-icon.webp") !important;
+  }
+
+  html.mobile-touch-lock body .main-header .hamburger.active::before,
+  html.mobile-touch-lock body.menu-open .main-header .hamburger::before {
+    background-size: 20px 20px !important;
+  }
+
+  html.mobile-touch-lock body .main-header .hamburger span,
+  html.mobile-touch-lock body .main-header .hamburger span:nth-child(1),
+  html.mobile-touch-lock body .main-header .hamburger span:nth-child(2),
+  html.mobile-touch-lock body .main-header .hamburger span:nth-child(3),
+  html.mobile-touch-lock body.menu-open .main-header .hamburger span {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: none !important;
+    background: none !important;
+  }
+
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer.show {
+    top: 100px !important;
+    width: calc(100vw - 28px) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 28px) !important;
+    transform: translateX(-50%) !important;
+    background: rgba(11, 12, 17, .82) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%) !important;
+    backdrop-filter: blur(16px) saturate(.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(.72) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .34) !important;
+  }
+}
+
+/* Final route-neutral navigation, drag reset, and clean hero background. */
+html,
+html body,
+html body main,
+html body main > section,
+html body .hero,
+html body .home-news,
+html body #bonuses,
+html body #news,
+html body #videos,
+html body #giveaways,
+html body .main-footer {
+  background: #111113 !important;
+  background-color: #111113 !important;
+  background-image: none !important;
+}
+
+html body::before,
+html body .hero-grid {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+html body .hero::before,
+html body .hero::after,
+html body .hero-content::before,
+html body .hero-content::after,
+html body #bonuses::before,
+html body #bonuses::after,
+html body #news::before,
+html body #news::after,
+html body #videos::before,
+html body #videos::after,
+html body #giveaways::before,
+html body #giveaways::after,
+html body .main-footer::before,
+html body .main-footer::after,
+html body .hero-content .hero-wordmark::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 0 !important;
+}
+
+html body .hero-content .hero-wordmark,
+html body .hero-content .hero-wordmark:hover,
+html body .hero-content .hero-wordmark:focus,
+html body .hero-content .hero-wordmark:active {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html body .main-header .main-nav > a,
+html body .main-header .main-nav > a *,
+html body > #main-nav.mobile-nav-layer > a,
+html body > #main-nav.mobile-nav-layer > a * {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html body .main-header .main-nav > a,
+html body .main-header .main-nav > a.is-active,
+html body .main-header .main-nav > a[aria-current="page"],
+html body > #main-nav.mobile-nav-layer > a,
+html body > #main-nav.mobile-nav-layer > a.is-active,
+html body > #main-nav.mobile-nav-layer > a[aria-current="page"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body .main-header .main-nav .nav-section-icon {
+  background-color: currentColor !important;
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body .main-header .main-nav > a.is-active .nav-section-icon,
+html body .main-header .main-nav > a[aria-current="page"] .nav-section-icon,
+html body > #main-nav.mobile-nav-layer > a.is-active .nav-section-icon,
+html body > #main-nav.mobile-nav-layer > a[aria-current="page"] .nav-section-icon {
+  color: #bdbdc2 !important;
+  background-color: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body .main-header .main-nav > a.is-current-route,
+html body > #main-nav.mobile-nav-layer > a.is-current-route {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+html body .main-header .main-nav > a.is-active::after,
+html body .main-header .main-nav > a[aria-current="page"]::after,
+html body > #main-nav.mobile-nav-layer > a.is-active::after,
+html body > #main-nav.mobile-nav-layer > a[aria-current="page"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body .main-header .main-nav > a:is(:active, :focus, .is-touch-pressed, .is-link-dragging, .is-link-dragged, [data-was-dragged="true"]),
+html body .main-header .main-nav > a:is(:active, :focus, .is-touch-pressed, .is-link-dragging, .is-link-dragged, [data-was-dragged="true"]) *,
+html body > #main-nav.mobile-nav-layer > a:is(:active, :focus, .is-touch-pressed, .is-link-dragging, .is-link-dragged, [data-was-dragged="true"]),
+html body > #main-nav.mobile-nav-layer > a:is(:active, :focus, .is-touch-pressed, .is-link-dragging, .is-link-dragged, [data-was-dragged="true"]) * {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+  text-shadow: none !important;
+}
+
+html body .main-header .main-nav > a:hover:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]),
+html body .main-header .main-nav > a:hover:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]) *,
+html body .main-header .main-nav > a:focus-visible:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]),
+html body .main-header .main-nav > a:focus-visible:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]) *,
+html body > #main-nav.mobile-nav-layer > a:hover:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]),
+html body > #main-nav.mobile-nav-layer > a:hover:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]) *,
+html body > #main-nav.mobile-nav-layer > a:focus-visible:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]),
+html body > #main-nav.mobile-nav-layer > a:focus-visible:not(.is-link-dragging):not(.is-link-dragged):not([data-was-dragged="true"]) * {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+}
+
+
+/* Keep the clipped header surface unoutlined; use color only for navigation feedback. */
+html body .main-header .main-nav > a.is-link-dragging,
+html body .main-header .main-nav > a.is-link-dragging *,
+html body > #main-nav.mobile-nav-layer > a.is-link-dragging,
+html body > #main-nav.mobile-nav-layer > a.is-link-dragging * {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+}
+html body .main-header .main-nav > a:is(.is-active, [aria-current="page"]):not(.is-link-dragging),
+html body .main-header .main-nav > a:is(.is-active, [aria-current="page"]):not(.is-link-dragging) *,
+html body > #main-nav.mobile-nav-layer > a:is(.is-active, [aria-current="page"]):not(.is-link-dragging),
+html body > #main-nav.mobile-nav-layer > a:is(.is-active, [aria-current="page"]):not(.is-link-dragging) * {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+}
+html body .main-header .main-nav > a:hover:not(.is-link-dragging):not(.is-link-drag-settled),
+html body .main-header .main-nav > a:hover:not(.is-link-dragging):not(.is-link-drag-settled) *,
+html body .main-header .main-nav > a:focus-visible:not(.is-link-dragging):not(.is-link-drag-settled),
+html body .main-header .main-nav > a:focus-visible:not(.is-link-dragging):not(.is-link-drag-settled) *,
+html body > #main-nav.mobile-nav-layer > a:hover:not(.is-link-dragging):not(.is-link-drag-settled),
+html body > #main-nav.mobile-nav-layer > a:hover:not(.is-link-dragging):not(.is-link-drag-settled) *,
+html body > #main-nav.mobile-nav-layer > a:focus-visible:not(.is-link-dragging):not(.is-link-drag-settled),
+html body > #main-nav.mobile-nav-layer > a:focus-visible:not(.is-link-dragging):not(.is-link-drag-settled) * {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+}
+html body .main-header .main-nav > a.is-link-drag-settled:not(.is-active):not([aria-current="page"]),
+html body .main-header .main-nav > a.is-link-drag-settled:not(.is-active):not([aria-current="page"]) *,
+html body > #main-nav.mobile-nav-layer > a.is-link-drag-settled:not(.is-active):not([aria-current="page"]),
+html body > #main-nav.mobile-nav-layer > a.is-link-drag-settled:not(.is-active):not([aria-current="page"]) * {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+}
+html body .main-header .main-nav .nav-section-icon,
+html body > #main-nav.mobile-nav-layer .nav-section-icon {
+  background-color: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* Solid-black page canvas. */
+html body {
+  background: #111113 !important;
+  background-color: #111113 !important;
+  background-image: none !important;
+}
+html body canvas#stars,
+html body #stars {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+/* Mobile navigation panel mirrors the header glass surface and silhouette. */
+@media (max-width: 860px) {
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer.show {
+    position: fixed !important;
+    top: 96px !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 100vw !important;
+    width: 100dvw !important;
+    min-width: 100vw !important;
+    min-width: 100dvw !important;
+    max-width: 100vw !important;
+    max-width: 100dvw !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: 96px !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%) !important;
+    background: rgba(11, 12, 17, .82) !important;
+    background-image: none !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .34) !important;
+    backdrop-filter: blur(16px) saturate(.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(.72) !important;
+    transform: none !important;
+  }
+}
+
+
+/* Hovering the hero must not fade every floating skin at once. */
+html body .hero .floating-images img,
+html body .hero .floating-images img:hover,
+html body .hero .floating-images img:focus-visible,
+html body .hero:hover .floating-images img {
+  opacity: 1 !important;
+  filter: contrast(1.03) brightness(1) !important;
+}
+
+
+/* Global shadow removal: includes component filters that use drop-shadow(). */
+html body,
+html body *:not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final),
+html body *:not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final)::before,
+html body *:not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final)::after,
+html body *:not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final):not(#vp-shadowless-final)::marker {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Merch has legacy color rules with higher priority than the shared drag state. */
+html body .main-header .main-nav > a.nav-link--sale.is-link-dragging .merch-label,
+html body > #main-nav.mobile-nav-layer > a.nav-link--sale.is-link-dragging .merch-label {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+}
+html body .main-header .main-nav > a.nav-link--sale.is-link-drag-settled,
+html body .main-header .main-nav > a.nav-link--sale.is-link-drag-settled .merch-label,
+html body > #main-nav.mobile-nav-layer > a.nav-link--sale.is-link-drag-settled,
+html body > #main-nav.mobile-nav-layer > a.nav-link--sale.is-link-drag-settled .merch-label {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+}
+
+/* Remove the visible separator and lifted edge above the footer. */
+html body .main-footer {
+  border-top: 0 !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+/* A single site-wide background prevents empty sections from hiding the dot pattern. */
+html,
+html body {
+  background: #111113 !important;
+  background-color: #111113 !important;
+  background-image: radial-gradient(circle, rgba(183, 183, 188, 0.075) 1px, transparent 1.3px) !important;
+  background-size: 72px 72px !important;
+  background-position: 0 0 !important;
+  background-attachment: fixed !important;
+}
+html body main,
+html body main > section,
+html body .hero,
+html body .home-news,
+html body #bonuses,
+html body #news,
+html body #videos,
+html body #giveaways,
+html body .main-footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Prevent native image/link callouts and dragging on touch devices. */
+html body img,
+html body a[href] {
+  -webkit-touch-callout: none !important;
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+
+/* Giveaways: compact ended badge and one clear prize line. */
+html body #giveaways .giveaway-closed-message {
+  width: max-content !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  top: 14px !important;
+  left: 14px !important;
+  right: auto !important;
+  padding: 7px 11px !important;
+  gap: 7px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 999px !important;
+  background: rgba(10, 11, 14, 0.92) !important;
+  justify-content: flex-start !important;
+  z-index: 10 !important;
+}
+html body #giveaways .giveaway-closed-message__mark,
+html body #giveaways .giveaway-closed-message__mark .giveaway-status-icon {
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px !important;
+  object-fit: contain !important;
+}
+html body #giveaways .giveaway-closed-message__copy {
+  display: block !important;
+  width: auto !important;
+  line-height: 1 !important;
+}
+html body #giveaways .giveaway-closed-message__copy > strong {
+  color: #d7d7dc !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1 !important;
+}
+html body #giveaways .giveaway-card-footer {
+  position: absolute !important;
+  right: 18px !important;
+  bottom: 17px !important;
+  left: 18px !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html body #giveaways .giveaway-card-footer .shinobu-skin-name {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  font-size: 13px !important;
+}
+html body #giveaways .giveaway-card-footer .giveaway-title--price {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  justify-content: flex-end !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+}
+
+/* A subtle desktop size increase for the Hellcase prize mark. */
+@media (min-width: 861px) {
+  html body #giveaways .giveaway-card--featured-carousel .hellcase-giveaway-watermark {
+    width: 78% !important;
+    height: 78% !important;
+  }
+}
+
+/* Video cards: consistent thumbnails, clear playback cue, and readable metadata. */
+html body #videos .videos-grid > a.video-card:not(.skeleton) {
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  background: #151518 !important;
+  text-align: left !important;
+}
+html body #videos .video-card:not(.skeleton) .video-media {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  background: #09090b !important;
+}
+html body #videos .video-card:not(.skeleton) .video-media > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 260ms cubic-bezier(.2,.7,.25,1) !important;
+}
+html body #videos .video-card:not(.skeleton) .video-media::before {
+  content: "▶" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  z-index: 4 !important;
+  display: grid !important;
+  width: 48px !important;
+  height: 48px !important;
+  place-items: center !important;
+  padding-left: 3px !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 162, 0, 0.94) !important;
+  color: #111113 !important;
+  font: 800 15px/1 Arial, Helvetica, sans-serif !important;
+  opacity: 0 !important;
+  transform: translate(-50%, -50%) scale(.88) !important;
+  transition: opacity 180ms ease, transform 180ms ease !important;
+  pointer-events: none !important;
+}
+html body #videos .video-card:not(.skeleton) .video-info {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding: 16px 16px 42px !important;
+  background: #151518 !important;
+  text-align: left !important;
+}
+html body #videos .video-card:not(.skeleton) .video-info > h3 {
+  display: -webkit-box !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  color: #f4f4f5 !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  text-overflow: ellipsis !important;
+}
+html body #videos .video-card:not(.skeleton) .video-date {
+  left: 16px !important;
+  bottom: 12px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  color: #a7a7ae !important;
+  font-size: 11px !important;
+}
+html body #videos .video-card .video-platform-pill {
+  right: 10px !important;
+  bottom: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  background: rgba(9, 9, 11, 0.86) !important;
+  color: #f1f1f2 !important;
+}
+html body #videos .video-card .video-newest-badge {
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 999px !important;
+  background: #ffa200 !important;
+  color: #111113 !important;
+  font-size: 9px !important;
+  letter-spacing: .04em !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body #videos .video-card:not(.skeleton):is(:hover, :focus-visible) .video-media > img {
+    transform: scale(1.035) !important;
+  }
+  html body #videos .video-card:not(.skeleton):is(:hover, :focus-visible) .video-media::before {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #videos .video-card:not(.skeleton) .video-media > img,
+  html body #videos .video-card:not(.skeleton) .video-media::before {
+    transition: none !important;
+  }
+}
+
+/* Restore the earlier video typography and keep only the card frame outlined. */
+html body #videos .video-card:not(.skeleton) .video-info > h3 {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  line-height: 1.32 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+html body #videos .video-card:not(.skeleton) .video-date {
+  font-size: 12px !important;
+  transform: none !important;
+}
+html body #videos .video-card .video-newest-badge {
+  border: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 900 !important;
+}
+html body #videos .video-card .video-platform-pill {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #videos .video-card:not(.skeleton) .video-media::before {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #videos .videos-grid > a.video-card:not(.skeleton) {
+  border: 0 !important;
+  outline: 0 !important;
+}
+html body #videos .videos-grid > a.video-card:not(.skeleton)::after,
+html body #videos .videos-grid > a.video-card:not(.skeleton):is(:hover, :focus-visible)::after {
+  content: none !important;
+  display: none !important;
+}
+html body #videos .video-card:not(.skeleton) .video-card__frame,
+html body #videos .video-card:not(.skeleton):is(:hover, :focus-visible, :active, .is-touch-pressed) .video-card__frame {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 40 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 3px solid rgba(255, 162, 0, 0.72) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+html body #videos .video-card:not(.skeleton):is(:hover, :focus-visible, :active, .is-touch-pressed) .video-card__frame {
+  border-color: #ffa200 !important;
+}
+/* Let every video title wrap in full; keep metadata in the content flow. */
+html body #videos .video-card:not(.skeleton) {
+  height: auto !important;
+  min-height: 300px !important;
+  max-height: none !important;
+  align-self: stretch !important;
+}
+html body #videos .video-card:not(.skeleton) .video-info {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 16px !important;
+}
+html body #videos .video-card:not(.skeleton) .video-info > h3 {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-overflow: clip !important;
+}
+html body #videos .video-card:not(.skeleton) .video-date {
+  position: relative !important;
+  inset: auto !important;
+  margin-top: 10px !important;
+}
+@media (min-width: 861px) {
+  html body #videos .videos-carousel-shell {
+    height: auto !important;
+    min-height: 346px !important;
+    max-height: none !important;
+  }
+}
+/* Home and Videos use the same frame, palette, badges and typography at
+   every width. Only the carousel geometry and spacing adapt on mobile.
+   Layered sizing takes precedence over legacy fixed heights and touch rules. */
+@media (max-width: 860px) {
+  @layer mobile-video-layout {
+    #videos .videos-carousel-shell {
+      --video-gap: 16px;
+      --arrow-width: clamp(46px, 14vw, 54px);
+      --arrow-offset: -8px;
+      --arrow-gap: 10px;
+      --video-width: calc((100% - var(--video-gap)) / 2);
+      box-sizing: border-box !important;
+      padding-inline: calc(var(--arrow-width) + var(--arrow-offset) + var(--arrow-gap)) !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    #videos .videos-grid {
+      gap: var(--video-gap) !important;
+      align-items: stretch !important;
+    }
+
+    #videos .videos-grid > .video-card {
+      container-type: inline-size;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 0 0 var(--video-width) !important;
+      width: var(--video-width) !important;
+      min-width: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 0 !important;
+    }
+
+    #videos .video-card .video-media {
+      flex: 0 0 auto !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      aspect-ratio: 16 / 9 !important;
+    }
+
+    /* The desktop proportions are a 16:9 image and a lower panel about
+       47% of the card width. Let long titles grow the whole row. */
+    #videos .video-card .video-info {
+      display: flex !important;
+      flex: 1 0 auto !important;
+      flex-direction: column !important;
+      box-sizing: border-box !important;
+      height: auto !important;
+      min-height: 120px !important;
+      min-height: clamp(120px, 47cqi, 172px) !important;
+      max-height: none !important;
+      padding: clamp(12px, 4.6cqi, 16px) !important;
+      gap: clamp(10px, 4cqi, 14px) !important;
+      overflow: visible !important;
+    }
+
+    #videos .video-card .video-info > h3 {
+      font-size: clamp(14px, 5cqi, 15px) !important;
+      flex-shrink: 0 !important;
+    }
+
+    #videos .video-card .video-date {
+      margin: auto 0 0 !important;
+      flex-shrink: 0 !important;
+    }
+
+    #videos .video-card .clock-icon {
+      width: clamp(20px, 7.5cqi, 26px) !important;
+      height: clamp(20px, 7.5cqi, 26px) !important;
+    }
+
+    /* Use the existing play control alone and keep it centered while held. */
+    #videos .video-card .video-media::before {
+      content: none !important;
+    }
+
+    #videos .video-card .video-play-button {
+      inset: 0 !important;
+      margin: auto !important;
+      transform: none !important;
+      opacity: 0 !important;
+      transition: none !important;
+    }
+
+    /* Touch browsers can retain :hover after a tap. Only an ongoing
+       press should show the play control and brighten the frame. */
+    #videos .video-card .video-card__frame {
+      border-color: rgba(255, 162, 0, .72) !important;
+    }
+
+    #videos .video-card.is-video-pointer-held .video-play-button {
+      opacity: 1 !important;
+    }
+
+    #videos .video-card.is-video-pointer-held .video-card__frame,
+    #videos .video-card:focus-visible .video-card__frame {
+      border-color: #ffa200 !important;
+    }
+
+    #videos .videos-carousel-arrow {
+      top: 50% !important;
+      width: var(--arrow-width) !important;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+
+    #videos-previous { left: var(--arrow-offset) !important; }
+    #videos-next { right: var(--arrow-offset) !important; }
+
+    @media (max-width: 620px) {
+      #videos .videos-carousel-shell {
+        --video-width: 100%;
+        max-width: 454px !important;
+      }
+    }
+  }
+}
+
+/* Keep desktop video card bottoms fixed while titles wrap and cards are hovered. */
+@media (min-width: 861px) {
+  html body #videos .videos-grid > a.video-card:not(.skeleton),
+  html body #videos .videos-grid > a.video-card:not(.skeleton):is(:hover, :focus, :focus-visible, :focus-within, :active, .is-touch-pressed, .is-video-pressing) {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    height: clamp(360px, 21vw, 540px) !important;
+    min-height: clamp(360px, 21vw, 540px) !important;
+    max-height: clamp(360px, 21vw, 540px) !important;
+    align-self: stretch !important;
+  }
+
+  html body #videos .videos-grid > a.video-card:not(.skeleton) .video-media,
+  html body #videos .videos-grid > a.video-card:not(.skeleton):is(:hover, :focus, :focus-visible, :focus-within, :active, .is-touch-pressed, .is-video-pressing) .video-media {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  html body #videos .videos-grid > a.video-card:not(.skeleton) .video-info,
+  html body #videos .videos-grid > a.video-card:not(.skeleton):is(:hover, :focus, :focus-visible, :focus-within, :active, .is-touch-pressed, .is-video-pressing) .video-info {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html body #videos .videos-grid > a.video-card:not(.skeleton) .video-date,
+  html body #videos .videos-grid > a.video-card:not(.skeleton):is(:hover, :focus, :focus-visible, :focus-within, :active, .is-touch-pressed, .is-video-pressing) .video-date {
+    margin-top: auto !important;
+  }
+}
+
+/* Premium, consistent offer cards with clear partner, benefit, and action zones. */
+html body #bonuses .bonus-reward-card[data-bonus-id],
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) {
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 390px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 1px solid color-mix(in srgb, var(--bonus-accent) 32%, transparent) !important;
+  border-radius: 18px !important;
+  background: #151518 !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .28) !important;
+  transform: none !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--bonus-accent) 72%, transparent) !important;
+  box-shadow: 0 22px 42px rgba(0, 0, 0, .34), 0 0 24px color-mix(in srgb, var(--bonus-accent) 12%, transparent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__body,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) > .bonus-reward-card__body {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 390px !important;
+  padding: 56px 24px 24px !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  background: linear-gradient(180deg, #1a1a1d 0%, #111114 100%) !important;
+  box-shadow: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__body::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  opacity: .8 !important;
+  background: radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--bonus-accent) 13%, transparent), transparent 60%) !important;
+  pointer-events: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__logo {
+  position: relative !important;
+  z-index: 5 !important;
+  display: block !important;
+  width: min(74%, 220px) !important;
+  height: 54px !important;
+  max-height: 54px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 5px 14px rgba(0, 0, 0, .26)) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__item:not(.bonus-reward-card__item-stack),
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within) > .bonus-reward-card__item:not(.bonus-reward-card__item-stack) {
+  top: 92px !important;
+  left: 50% !important;
+  z-index: 4 !important;
+  width: min(82%, 250px) !important;
+  height: 150px !important;
+  max-height: 150px !important;
+  object-fit: contain !important;
+  transform: translateX(-50%) !important;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .4)) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+  top: 92px !important;
+  left: 50% !important;
+  z-index: 4 !important;
+  width: min(84%, 255px) !important;
+  height: 150px !important;
+  max-height: 150px !important;
+  transform: translateX(-50%) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks {
+  position: relative !important;
+  z-index: 5 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 52px !important;
+  margin: auto 0 16px !important;
+  padding: 0 !important;
+  color: #d3d3d8 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li {
+  justify-content: center !important;
+  gap: 9px !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy) {
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: var(--bonus-accent) !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--bonus-accent) 44%, transparent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks-copy {
+  display: inline !important;
+  flex: 0 1 auto !important;
+  color: #d3d3d8 !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks strong {
+  color: #fff !important;
+  font-weight: 900 !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__button,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) .bonus-reward-card__button {
+  position: relative !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 50px !important;
+  margin: 0 !important;
+  padding: 14px 18px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--bonus-accent) !important;
+  color: #111113 !important;
+  -webkit-text-fill-color: #111113 !important;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--bonus-accent) 18%, transparent) !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: .045em !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  transform: none !important;
+  transition: filter 160ms ease, box-shadow 160ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__button:is(:hover, :focus-visible) {
+  filter: brightness(1.08) !important;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--bonus-accent) 26%, transparent) !important;
+  outline: 2px solid rgba(255, 255, 255, .72) !important;
+  outline-offset: 3px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  left: auto !important;
+  z-index: 8 !important;
+  padding: 7px 10px !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  border-radius: 999px !important;
+  background: #ff9a52 !important;
+  color: #16110c !important;
+  -webkit-text-fill-color: #16110c !important;
+  font: 900 10px/1 Arial, Helvetica, sans-serif !important;
+  letter-spacing: .08em !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .22) !important;
+  clip-path: none !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card[data-bonus-id],
+  html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed),
+  html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__body,
+  html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) > .bonus-reward-card__body {
+    min-height: 380px !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__item:not(.bonus-reward-card__item-stack),
+  html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__item-stack {
+    top: 96px !important;
+    height: 132px !important;
+    max-height: 132px !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__logo {
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+
+  html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+    padding: 6px 8px !important;
+    font-size: 9px !important;
+  }
+}
+
+/* Restore the small white checks and remove the temporary colored dots. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy),
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy) {
+  position: relative !important;
+  display: inline-block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::before,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::before {
+  content: none !important;
+  display: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  display: block !important;
+  width: 15px !important;
+  height: 12px !important;
+  border: 0 !important;
+  background: #fff !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath fill='black' d='M6.7 13.2.9 7.4l2.3-2.3 3.5 3.5L14.8.5l2.3 2.3z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath fill='black' d='M6.7 13.2.9 7.4l2.3-2.3 3.5 3.5L14.8.5l2.3 2.3z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li {
+  gap: 8px !important;
+}
+
+/* Thicker card outlines, with a solid background and no center glow. */
+html body #bonuses .bonus-reward-card[data-bonus-id],
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) {
+  border-width: 3px !important;
+  background: #151518 !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__body::before {
+  opacity: 0 !important;
+  background: none !important;
+}
+
+/* Refine product scale: a larger SkinClub case and a smaller Hellcase stack. */
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  width: min(94%, 340px) !important;
+  height: 196px !important;
+  max-height: 196px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+  width: min(76%, 225px) !important;
+  height: 132px !important;
+  max-height: 132px !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+    width: min(92%, 300px) !important;
+    height: 170px !important;
+    max-height: 170px !important;
+  }
+
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+    width: min(78%, 210px) !important;
+    height: 118px !important;
+    max-height: 118px !important;
+  }
+}
+
+/* Final partner-specific motion, sizing, and accent colors. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after {
+  background: var(--bonus-accent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks-copy strong,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks-copy strong {
+  color: var(--bonus-accent) !important;
+  -webkit-text-fill-color: var(--bonus-accent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"] > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  transform: translateX(-50%) translateY(-7px) scale(1.04) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+  top: 76px !important;
+  width: min(70%, 205px) !important;
+  height: 116px !important;
+  max-height: 116px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  top: 18px !important;
+  width: 82% !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  top: 12px !important;
+  width: 68% !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+    top: 82px !important;
+    width: min(74%, 190px) !important;
+    height: 108px !important;
+    max-height: 108px !important;
+  }
+}
+
+/* Match each partner check and emphasized offer text to its accent color. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after {
+  background: var(--bonus-accent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks-copy strong,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks-copy strong {
+  color: var(--bonus-accent) !important;
+  -webkit-text-fill-color: var(--bonus-accent) !important;
+}
+
+/* Give SkinBaron and SkinClub the same gentle lift used by the Hellcase items. */
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"] > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  transform: translateX(-50%) translateY(-7px) scale(1.04) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+/* Move the complete Hellcase case and weapon composition up and scale it down. */
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+  top: 76px !important;
+  width: min(70%, 205px) !important;
+  height: 116px !important;
+  max-height: 116px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  top: 18px !important;
+  width: 82% !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  top: 12px !important;
+  width: 68% !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+    top: 82px !important;
+    width: min(74%, 190px) !important;
+    height: 108px !important;
+    max-height: 108px !important;
+  }
+}
+
+/* Keep benefit copy on a usable line and reset the legacy vertical offer tab. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 22px !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks-copy {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 24px) !important;
+  white-space: normal !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:hover .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:focus-within .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:active .bonus-reward-card__tag {
+  top: 14px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 7px 10px !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: initial !important;
+  transform: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:hover .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:focus-within .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:active .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+    padding: 6px 8px !important;
+  }
+}
+
+/* Treat the perk copy as text, never as a second check icon. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span.bonus-reward-card__perks-copy,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span.bonus-reward-card__perks-copy {
+  position: static !important;
+  display: inline !important;
+  box-sizing: content-box !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: calc(100% - 24px) !important;
+  flex: 0 1 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  color: #d3d3d8 !important;
+  line-height: 1.4 !important;
+  text-align: inherit !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  box-shadow: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span.bonus-reward-card__perks-copy::before,
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span.bonus-reward-card__perks-copy::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span.bonus-reward-card__perks-copy::before,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span.bonus-reward-card__perks-copy::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Replace the old check icons with small partner-colored dots. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy),
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy) {
+  position: static !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  min-width: 7px !important;
+  min-height: 7px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--bonus-accent) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::before,
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::before,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li {
+  gap: 0 !important;
+}
+
+/* Keep the TOP OFFER badge at a constant size in every interaction state. */
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+  top: 14px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 7px 10px !important;
+  border-radius: 999px !important;
+  font: 900 10px/1 Arial, Helvetica, sans-serif !important;
+  letter-spacing: .08em !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: initial !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  transition: background-color 180ms ease, color 180ms ease !important;
+}
+
+/* Enlarge the SkinClub case and give both product images a restrained lift. */
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  width: min(92%, 300px) !important;
+  height: 176px !important;
+  max-height: 176px !important;
+  transition: transform 220ms cubic-bezier(.2, .75, .25, 1), filter 220ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  transform: translateX(-50%) translateY(-8px) scale(1.07) !important;
+  filter: drop-shadow(0 21px 24px rgba(0, 0, 0, .48)) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"] > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinbaron {
+  transition: transform 220ms cubic-bezier(.2, .75, .25, 1), filter 220ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinbaron {
+  transform: translateX(-50%) translateY(-8px) scale(1.07) !important;
+  filter: drop-shadow(0 21px 24px rgba(0, 0, 0, .48)) !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+    padding: 6px 8px !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+    width: min(90%, 280px) !important;
+    height: 156px !important;
+    max-height: 156px !important;
+  }
+}
+
+/* Final overrides after older bonus-card rules. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy),
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy) {
+  position: relative !important;
+  display: inline-block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::before,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::before {
+  content: none !important;
+  display: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  display: block !important;
+  width: 15px !important;
+  height: 12px !important;
+  border: 0 !important;
+  background: #fff !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath fill='black' d='M6.7 13.2.9 7.4l2.3-2.3 3.5 3.5L14.8.5l2.3 2.3z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath fill='black' d='M6.7 13.2.9 7.4l2.3-2.3 3.5 3.5L14.8.5l2.3 2.3z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li {
+  gap: 8px !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id],
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) {
+  border-width: 3px !important;
+  background: #151518 !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] > .bonus-reward-card__body::before {
+  opacity: 0 !important;
+  background: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  width: min(94%, 340px) !important;
+  height: 196px !important;
+  max-height: 196px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+  width: min(76%, 225px) !important;
+  height: 132px !important;
+  max-height: 132px !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+    width: min(92%, 300px) !important;
+    height: 170px !important;
+    max-height: 170px !important;
+  }
+
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+    width: min(78%, 210px) !important;
+    height: 118px !important;
+    max-height: 118px !important;
+  }
+}
+
+/* Last-in-cascade partner motion and accent colors. */
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks li > span:not(.bonus-reward-card__perks-copy)::after {
+  background: var(--bonus-accent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id] .bonus-reward-card__perks-copy strong,
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered) .bonus-reward-card__perks-copy strong {
+  color: var(--bonus-accent) !important;
+  -webkit-text-fill-color: var(--bonus-accent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"] > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  transform: translateX(-50%) translateY(-7px) scale(1.04) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+  top: 76px !important;
+  width: min(70%, 205px) !important;
+  height: 116px !important;
+  max-height: 116px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  top: 18px !important;
+  width: 82% !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  top: 12px !important;
+  width: 68% !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack {
+    top: 82px !important;
+    width: min(74%, 190px) !important;
+    height: 108px !important;
+    max-height: 108px !important;
+  }
+}
+
+/* Keep the Hellcase tag anchored through every hover and press state. */
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  transform-origin: top right !important;
+  scale: 1 !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+/* Reduce the Hellcase crate itself while retaining the current weapon scale. */
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  width: 66% !important;
+}
+
+/* Make the SkinClub case more prominent. */
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+  width: min(96%, 380px) !important;
+  height: 215px !important;
+  max-height: 215px !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub,
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within) > .bonus-reward-card__item--skinclub {
+    width: min(94%, 320px) !important;
+    height: 180px !important;
+    max-height: 180px !important;
+  }
+}
+
+/* Freeze the Hellcase badge and card geometry during hover. */
+html body #bonuses .bonus-reward-card--hellcase,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+/* Nudge the smaller Hellcase case and weapon composition slightly downward. */
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+  top: 86px !important;
+}
+
+/* Make the SkinClub case visibly larger at rest and on hover. */
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+  width: min(100%, 400px) !important;
+  height: 220px !important;
+  max-height: 220px !important;
+  transform: translateX(-50%) scale(1.18) !important;
+  transform-origin: center center !important;
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item--skinclub {
+  transform: translateX(-50%) translateY(-7px) scale(1.27) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item--skinbaron {
+  transform: translateX(-50%) translateY(-7px) scale(1.08) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+    top: 90px !important;
+  }
+
+  html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+    width: min(94%, 320px) !important;
+    height: 180px !important;
+    max-height: 180px !important;
+    transform: translateX(-50%) scale(1.12) !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item--skinclub {
+    transform: translateX(-50%) translateY(-6px) scale(1.20) rotate(.8deg) !important;
+  }
+}
+
+/* v183: authoritative final bonus-art placement, sizing and hover motion. */
+html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+  top: 104px !important;
+}
+
+html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+  top: 14px !important;
+  right: 14px !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+  width: min(112%, 420px) !important;
+  height: auto !important;
+  max-height: 260px !important;
+  transform: translateX(-50%) scale(1.32) !important;
+  transform-origin: center center !important;
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item--skinclub {
+  transform: translateX(-50%) translateY(-9px) scale(1.42) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"] > .bonus-reward-card__item--skinbaron {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item--skinbaron {
+  transform: translateX(-50%) translateY(-10px) scale(1.12) rotate(.8deg) !important;
+  filter: brightness(1.1) drop-shadow(0 22px 26px rgba(0, 0, 0, .46)) !important;
+}
+
+@media (max-width: 600px) {
+  html body #bonuses .bonus-reward-card--hellcase > .bonus-reward-card__item-stack,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+    top: 98px !important;
+  }
+
+  html body #bonuses .bonus-reward-card--hellcase .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card--hellcase:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > .bonus-reward-card__item--skinclub {
+    width: min(100%, 340px) !important;
+    max-height: 220px !important;
+    transform: translateX(-50%) scale(1.18) !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item--skinclub {
+    transform: translateX(-50%) translateY(-7px) scale(1.26) rotate(.8deg) !important;
+  }
+}
+
+
+/* v184: enforce visible partner artwork sizing and hover motion on preview cards. */
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > figure.bonus-reward-card__item-stack {
+  top: 104px !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__tag {
+  top: 14px !important;
+  right: 14px !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="skinclub"] > img[src*="skinclubcase"] {
+  width: min(82%, 350px) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: 230px !important;
+  transform: translateX(-50%) scale(1.35) !important;
+  transform-origin: center center !important;
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > img[src*="skinclubcase"] {
+  transform: translateX(-50%) translateY(-14px) scale(1.44) rotate(1deg) !important;
+  filter: brightness(1.1) drop-shadow(0 20px 24px rgba(0, 0, 0, .42)) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="skinbaron"] > img.bonus-reward-card__item--skinbaron {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within, .is-card-hovered) > img.bonus-reward-card__item--skinbaron {
+  transform: translateX(-50%) translateY(-16px) scale(1.16) rotate(1deg) !important;
+  filter: brightness(1.1) drop-shadow(0 20px 24px rgba(0, 0, 0, .42)) !important;
+}
+
+html body #giveaways .giveaway-card--featured-carousel img.hellcase-giveaway-watermark {
+  width: 84% !important;
+  height: 84% !important;
+}
+
+html body #giveaways .giveaway-item:nth-of-type(1)::after {
+  width: 62% !important;
+  height: 62% !important;
+  background-size: 100% !important;
+}
+
+@media (max-width: 860px) {
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > figure.bonus-reward-card__item-stack {
+    top: 98px !important;
+  }
+
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+
+  html body #bonuses article.bonus-reward-card[data-bonus-id="skinclub"] > img[src*="skinclubcase"] {
+    width: min(88%, 300px) !important;
+    max-height: 205px !important;
+    transform: translateX(-50%) scale(1.18) !important;
+  }
+
+  html body #bonuses article.bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > img[src*="skinclubcase"] {
+    transform: translateX(-50%) translateY(-8px) scale(1.25) rotate(.8deg) !important;
+  }
+
+  html body #giveaways .giveaway-card--featured-carousel img.hellcase-giveaway-watermark {
+    width: 82% !important;
+    height: 82% !important;
+  }
+}
+
+/* v186: keep the bonus cards still while their artwork responds to hover. */
+html body #bonuses article.bonus-reward-card[data-bonus-id],
+html body #bonuses article.bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+  transform: translateX(-50%) translateY(-7px) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer {
+  transition: transform 480ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  transform: translateX(-50%) translateY(-5px) scale(1.03) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  transform: translateX(-50%) translateY(-9px) rotate(-6deg) scale(1.04) !important;
+}
+
+@media (max-width: 860px) {
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+}
+
+
+/* v187: match the reference hover: cards stay still; only their art moves. */
+html body #bonuses .bonus-reward-card[data-bonus-id],
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  border-color: color-mix(in srgb, var(--bonus-accent) 38%, transparent) !important;
+  box-shadow: none !important;
+  transition: border-color 260ms ease, outline-color 260ms ease !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, .is-card-hovered) {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  border-color: color-mix(in srgb, var(--bonus-accent) 88%, white 12%) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bonus-accent) 34%, transparent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"] > img.bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"] > img[src*="skinclubcase"] {
+  translate: 0 0 !important;
+  scale: 1 !important;
+  transition: translate 420ms cubic-bezier(.16, 1, .3, 1), scale 420ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+  will-change: translate, scale;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"]:is(:hover, :focus-within, .is-card-hovered) > img.bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"]:is(:hover, :focus-within, .is-card-hovered) > img[src*="skinclubcase"] {
+  translate: 0 -12px !important;
+  scale: 1.1 !important;
+  filter: brightness(1.1) drop-shadow(0 20px 24px rgba(0, 0, 0, .42)) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack {
+  translate: 0 0 !important;
+  transition: translate 420ms cubic-bezier(.16, 1, .3, 1) !important;
+  will-change: translate;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+  translate: 0 -8px !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer {
+  translate: 0 0 !important;
+  scale: 1 !important;
+  transition: translate 420ms cubic-bezier(.16, 1, .3, 1), scale 420ms cubic-bezier(.16, 1, .3, 1), filter 340ms ease !important;
+  will-change: translate, scale;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  translate: 0 -4px !important;
+  scale: 1.04 !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  translate: 0 -8px !important;
+  scale: 1.06 !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 860px) {
+  html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+}
+
+
+/* v188: the complete bonus card pops forward; every child stays fixed within it. */
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name],
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:hover,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:focus-within,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:active,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name].is-card-hovered,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name].is-card-clicked {
+  position: relative !important;
+  transform-origin: center center !important;
+  transition: transform 360ms cubic-bezier(.16, 1, .3, 1), box-shadow 360ms ease, border-color 360ms ease !important;
+  will-change: transform;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name] {
+  z-index: 1 !important;
+  transform: perspective(1000px) translate3d(0, 0, 0) scale(1) !important;
+  border-color: color-mix(in srgb, var(--bonus-accent) 38%, transparent) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .22) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:hover,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:focus-within,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:active,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name].is-card-hovered,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name].is-card-clicked {
+  z-index: 20 !important;
+  transform: perspective(1000px) translate3d(0, -6px, 22px) scale(1.035) !important;
+  border-color: color-mix(in srgb, var(--bonus-accent) 88%, white 12%) !important;
+  box-shadow: 0 26px 48px rgba(0, 0, 0, .42), 0 0 0 1px color-mix(in srgb, var(--bonus-accent) 35%, transparent) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name] .bonus-reward-card__item,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name] .bonus-reward-card__item-layer,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name] .bonus-reward-card__tag {
+  translate: 0 0 !important;
+  scale: 1 !important;
+  animation: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:is(:hover, :focus-within, .is-card-hovered) .bonus-reward-card__item,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:is(:hover, :focus-within, .is-card-hovered) .bonus-reward-card__item-layer,
+html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:is(:hover, :focus-within, .is-card-hovered) .bonus-reward-card__tag {
+  translate: 0 0 !important;
+  scale: 1 !important;
+  animation: none !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"][data-bonus-name] > .bonus-reward-card__item--skinbaron,
+html body #bonuses .bonus-reward-card[data-bonus-id="skinbaron"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item--skinbaron {
+  transform: translateX(-50%) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"][data-bonus-name] > img[src*="skinclubcase"],
+html body #bonuses .bonus-reward-card[data-bonus-id="skinclub"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > img[src*="skinclubcase"] {
+  transform: translateX(-50%) scale(1.35) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name] > .bonus-reward-card__item-stack,
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack {
+  transform: translateX(-50%) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  transform: translateX(-50%) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon,
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  transform: translateX(-50%) translateY(0) rotate(-4deg) !important;
+}
+
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name] .bonus-reward-card__tag,
+html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  transform: none !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  transition: none !important;
+}
+
+@media (max-width: 860px) {
+  html body #bonuses .bonus-reward-card[data-bonus-id][data-bonus-name]:is(:hover, :focus-within, .is-card-hovered) {
+    transform: perspective(1000px) translate3d(0, -4px, 12px) scale(1.018) !important;
+  }
+
+  html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name] .bonus-reward-card__tag,
+  html body #bonuses .bonus-reward-card[data-bonus-id="hellcase"][data-bonus-name]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+}
+
+/* v189: Hellcase art and offer badge never run their own hover transitions. */
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer {
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack {
+  transform: translateX(-50%) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  transform: translateX(-50%) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  transform: translateX(-50%) translateY(0) rotate(-4deg) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+  top: 14px !important;
+  right: 14px !important;
+  transform: none !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+@media (max-width: 860px) {
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+    top: 12px !important;
+    right: 12px !important;
+  }
+}
+
+
+/* v190: cancel the Hellcase art's movement caused by the card pop itself. */
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) {
+  transform: perspective(1000px) translate3d(0, -6px, 0) scale(1.035) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack {
+  transform: translateX(-50%) translateY(11px) scale(.966184) !important;
+  transform-origin: center center !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (max-width: 860px) {
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) {
+    transform: perspective(1000px) translate3d(0, -4px, 0) scale(1.018) !important;
+  }
+
+  html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, .is-card-hovered) > .bonus-reward-card__item-stack {
+    transform: translateX(-50%) translateY(7px) scale(.982318) !important;
+  }
+}
+
+
+/* v191: requested static Hellcase artwork, Latest label color and ended notice fill. */
+html body #videos .videos-title h2 {
+  color: #111113 !important;
+}
+
+html body #videos .videos-title h2 span {
+  color: #ffa200 !important;
+  -webkit-text-fill-color: #ffa200 !important;
+}
+
+html body #giveaways .giveaway-closed-message,
+html body #giveaways .giveaway-card--shinobu .giveaway-closed-message {
+  background: #151518 !important;
+  background-color: #151518 !important;
+}
+
+/* Keep Hellcase composition still; use the card surface and shadow for hover feedback. */
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"],
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) {
+  transform: none !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  transition: box-shadow 360ms ease, border-color 360ms ease !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) {
+  border-color: color-mix(in srgb, var(--bonus-accent) 88%, white 12%) !important;
+  box-shadow: 0 26px 48px rgba(0, 0, 0, .42), 0 0 0 1px color-mix(in srgb, var(--bonus-accent) 35%, transparent) !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack {
+  transform: translateX(-50%) !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--case {
+  transform: translateX(-50%) !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__item-stack > .bonus-reward-card__item-layer--weapon {
+  transform: translateX(-50%) rotate(-4deg) !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"] > .bonus-reward-card__tag,
+html body #bonuses article.bonus-reward-card[data-bonus-id="hellcase"]:is(:hover, :focus-within, :active, .is-card-hovered, .is-card-clicked) > .bonus-reward-card__tag {
+  transform: none !important;
+  translate: 0 0 !important;
+  rotate: none !important;
+  scale: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+/* Keep Giveaway hover artwork in its raised state until the held pointer is released. */
+@media (hover: hover) and (pointer: fine) {
+  html body #giveaways .giveaway-card--shinobu.is-card-mouse-held:not(.is-return-resting)::before {
+    opacity: 1 !important;
+  }
+
+  html body #giveaways .giveaway-card--shinobu.is-card-mouse-held:not(.is-return-resting) .giveaway-img {
+    transform: translate3d(0, 12px, 92px) rotate(9deg) scale(1.08) !important;
+    filter: drop-shadow(0 20px 22px rgba(0, 0, 0, 0.46)) !important;
+  }
+
+  html body #giveaways .giveaway-card--featured-carousel.is-card-mouse-held:not(.is-return-resting) .hellcase-giveaway-watermark {
+    transform: var(--giveaway-held-transform, translate(-50%, -50%)) !important;
+    transform-origin: var(--giveaway-held-transform-origin, 50% 50%) !important;
+    filter: var(--giveaway-held-filter, none) !important;
+    transition: none !important;
+  }
+
+  html body #giveaways .giveaway-card--shinobu:not(.giveaway-card--featured-carousel).is-card-mouse-held:not(.is-return-resting) .giveaway-image-wrapper::after {
+    transform: var(--giveaway-held-vp-transform, translate(-50%, -50%)) !important;
+    transform-origin: var(--giveaway-held-vp-transform-origin, 50% 50%) !important;
+    filter: var(--giveaway-held-vp-filter, none) !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  html.mobile-touch-lock body .main-header .hamburger span,
+  html.mobile-touch-lock body .main-header .hamburger span:nth-child(1),
+  html.mobile-touch-lock body .main-header .hamburger span:nth-child(2),
+  html.mobile-touch-lock body .main-header .hamburger span:nth-child(3),
+  html.mobile-touch-lock body.menu-open .main-header .hamburger span,
+  html.mobile-touch-lock body.menu-open .main-header .hamburger span:nth-child(1),
+  html.mobile-touch-lock body.menu-open .main-header .hamburger span:nth-child(2),
+  html.mobile-touch-lock body.menu-open .main-header .hamburger span:nth-child(3) {
+    background: #b2b2b7 !important;
+  }
+}
+
+/* The same offset and easing are used on Home and /bonuses. */
+html.section-scroll-reveals body #bonuses {
+  --bonus-offset: -56px;
+  --bonus-scale: .98;
+  --bonus-start: translate3d(var(--bonus-offset), 0, 0) scale(var(--bonus-scale));
+}
+@layer bonus-entrance {
+  /* Reset without a reverse transition when the Home nodes are already visible. */
+  html[data-section-page="bonuses"].section-scroll-reveals #bonuses :is(.bonuses-reveal-title, .bonuses-reveal-subtitle, .bonus-reward-card):not(.is-stage-revealed) {
+    opacity: 0 !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  html[data-section-page="bonuses"] #bonuses :is(.bonuses-reveal-title, .bonuses-reveal-subtitle):not(.is-stage-revealed) {
+    transform: var(--bonus-start) !important;
+  }
+  /* Slide and scale independently so the 3D hover transform stays live. */
+  html[data-section-page="bonuses"] #bonuses .bonus-reward-card:not(.is-stage-revealed) {
+    translate: var(--bonus-offset) 0 !important;
+    scale: var(--bonus-scale) !important;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-section-page="bonuses"] #bonuses .is-bonus-entering:not(.bonus-reward-card) {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: var(--stage-transition) !important;
+    }
+    html[data-section-page="bonuses"] #bonuses .bonus-reward-card.is-bonus-entering {
+      opacity: 1 !important;
+      translate: 0 0 !important;
+      scale: 1 !important;
+      transition: opacity var(--stage-timing), translate var(--stage-timing),
+        scale var(--stage-timing), var(--bonus-lift-transition) !important;
+    }
+  }
+}
+/* Use the same horizontal slide for Home offers on touch screens.
+   Keep the inner touch targets stationary relative to the card. */
+@layer bonus-entrance {
+  @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+    html:not([data-section-page]).section-scroll-reveals #bonuses .bonus-reward-card:not(.is-stage-revealed) {
+      opacity: 0 !important;
+      transform: var(--bonus-start) !important;
+      transition: none !important;
+    }
+    html:not([data-section-page]).section-scroll-reveals #bonuses .bonus-reward-card.is-stage-revealed:not(.stage-reveal-without-motion) {
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: var(--stage-transition) !important;
+    }
+  }
+}
+html:not([data-section-page]).section-scroll-reveals body #bonuses :is(.bonuses-reveal-title, .bonuses-reveal-subtitle, .bonus-reward-card).section-stage-reveal[data-section-stage]:not(.is-stage-revealed) {
+  transform: var(--bonus-start) !important;
+}
+html.section-scroll-reveals body #bonuses :is(.bonuses-reveal-title, .bonuses-reveal-subtitle).section-stage-reveal.is-stage-revealed {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+html.section-scroll-reveals body #bonuses .bonus-reward-card.section-stage-reveal.is-stage-revealed:not(:hover):not(:focus-within) {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+html.section-scroll-reveals body #videos :is(.videos-heading-row, .videos-carousel-shell).section-stage-reveal[data-section-stage]:not(.is-stage-revealed) {
+  transform: translate3d(0, 48px, 0) scale(.98) !important;
+}
+html.section-scroll-reveals body #videos :is(.videos-heading-row, .videos-carousel-shell).section-stage-reveal.is-stage-revealed {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+html.section-scroll-reveals body #giveaways {
+  --giveaway-start: translate3d(56px, 0, 0) scale(.98);
+}
+/* Keep the entrance independent of the card's hover rules and the artwork tilt. */
+@layer giveaway-entrance {
+  @media (prefers-reduced-motion: no-preference) {
+    html:is([data-section-page="giveaways"], .is-mobile-static-ui).section-scroll-reveals #giveaways :is(.giveaways-heading-row, .giveaway-card):not(.is-stage-revealed) {
+      opacity: 0 !important;
+      transform: var(--giveaway-start) !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    html:is([data-section-page="giveaways"], .is-mobile-static-ui).section-scroll-reveals #giveaways :is(.giveaways-heading-row, .giveaway-card).is-stage-revealed:not(.stage-reveal-without-motion) {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: var(--stage-transition), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease !important;
+    }
+  }
+}
+html:not([data-section-page]).section-scroll-reveals body #giveaways :is(.giveaways-heading-row, .giveaway-card).section-stage-reveal[data-section-stage]:not(.is-stage-revealed) {
+  transform: var(--giveaway-start) !important;
+}
+html.section-scroll-reveals body #giveaways .giveaways-heading-row.section-stage-reveal.is-stage-revealed {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+html.section-scroll-reveals body #giveaways .giveaway-card.section-stage-reveal.is-stage-revealed:not(:hover):not(:focus-within) {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Reset instantly when switching from an already visible Home carousel. */
+html[data-section-page="videos"].section-scroll-reveals body #videos :is(.videos-heading-row, .videos-carousel-shell).section-stage-reveal:not(.is-stage-revealed) {
+  transition: none !important;
+}
+
+/* Cards rendered on Home may already carry their individual entrance class. */
+html[data-section-page="videos"] body #videos .video-card.video-card--entering,
+html[data-section-page="videos"] body #videos .video-card.video-card--entering.is-ready {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 860px) {
+  /* The mobile menu layer is click-through except for its actual controls. */
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer #bg-particles-control,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer #bg-particles-toggle {
+    position: relative !important;
+    z-index: 2 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Match every primary navigation label to Home's light gray. */
+  html.mobile-touch-lock body .main-header .main-nav > a,
+  html.mobile-touch-lock body .main-header .main-nav > a:hover,
+  html.mobile-touch-lock body .main-header .main-nav > a:focus,
+  html.mobile-touch-lock body .main-header .main-nav > a:focus-visible,
+  html.mobile-touch-lock body .main-header .main-nav > a:active,
+  html.mobile-touch-lock body .main-header .main-nav > a.is-active,
+  html.mobile-touch-lock body .main-header .main-nav > a[aria-current="page"],
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:hover,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:focus,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:focus-visible,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:active,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a.is-active,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a[aria-current="page"] {
+    color: #bdbdc2 !important;
+    -webkit-text-fill-color: #bdbdc2 !important;
+  }
+
+  html.mobile-touch-lock body .main-header .main-nav > a .merch-label,
+  html.mobile-touch-lock body .main-header .main-nav > a:hover .merch-label,
+  html.mobile-touch-lock body .main-header .main-nav > a:focus .merch-label,
+  html.mobile-touch-lock body .main-header .main-nav > a:focus-visible .merch-label,
+  html.mobile-touch-lock body .main-header .main-nav > a:active .merch-label,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a .merch-label,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:hover .merch-label,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:focus .merch-label,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:focus-visible .merch-label,
+  html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a:active .merch-label {
+    color: #bdbdc2 !important;
+    -webkit-text-fill-color: #bdbdc2 !important;
+  }
+
+  /* Preserve vertical page scrolling, but don't swipe video or giveaway content sideways. */
+  html.mobile-touch-lock body #videos .videos-grid,
+  html.mobile-touch-lock body #videos .videos-grid > .video-card,
+  html.mobile-touch-lock body #videos .videos-grid > .video-card img,
+  html.mobile-touch-lock body #giveaways .giveaway-img-carousel,
+  html.mobile-touch-lock body #giveaways .giveaway-img-track,
+  html.mobile-touch-lock body #giveaways .giveaway-img {
+    touch-action: pan-y !important;
+    overscroll-behavior-x: none !important;
+    -webkit-user-drag: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.section-scroll-reveals body #bonuses :is(.bonuses-reveal-title, .bonuses-reveal-subtitle, .bonus-reward-card).section-stage-reveal,
+  html.section-scroll-reveals body #videos :is(.videos-heading-row, .videos-carousel-shell).section-stage-reveal,
+  html.section-scroll-reveals body #giveaways :is(.giveaways-heading-row, .giveaway-card).section-stage-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Final header press states: keep them above legacy mobile and merch overrides. */
+html body .main-header .main-nav > a[data-section-target="giveaways"],
+html body > #main-nav.mobile-nav-layer > a[data-section-target="giveaways"] { --nav-press-color: #ffa800; }
+html body .main-header .main-nav > a[href^="https://videopower-shop"],
+html body > #main-nav.mobile-nav-layer > a[href^="https://videopower-shop"] { --nav-press-color: #ffa800; }
+
+html body .main-header .main-nav > a[data-section-target="giveaways"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html body > #main-nav.mobile-nav-layer > a[data-section-target="giveaways"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html.mobile-touch-lock body .main-header .main-nav > a[data-section-target="giveaways"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a[data-section-target="giveaways"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html body .main-header .main-nav > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html body > #main-nav.mobile-nav-layer > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html.mobile-touch-lock body .main-header .main-nav > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging),
+html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) {
+  background: transparent !important;
+  color: var(--nav-press-color) !important;
+  -webkit-text-fill-color: var(--nav-press-color) !important;
+  text-shadow: none !important;
+  transition: color 160ms ease, text-shadow 160ms ease !important;
+}
+html body .main-header .main-nav > a[data-section-target="giveaways"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .nav-section-icon,
+html body > #main-nav.mobile-nav-layer > a[data-section-target="giveaways"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .nav-section-icon,
+html body .main-header .main-nav > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .nav-section-icon,
+html body > #main-nav.mobile-nav-layer > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .nav-section-icon {
+  color: var(--nav-press-color) !important;
+  background-color: currentColor !important;
+  transform: none !important;
+  transition: color 160ms ease !important;
+}
+html body .main-header .main-nav > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .merch-label,
+html body > #main-nav.mobile-nav-layer > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .merch-label,
+html.mobile-touch-lock body .main-header .main-nav > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .merch-label,
+html.mobile-touch-lock body > #main-nav.mobile-nav-layer > a[href^="https://videopower-shop"]:is(:hover, :focus-visible, :active, .is-touch-pressed, .is-link-dragging) .merch-label {
+  color: var(--nav-press-color) !important;
+  -webkit-text-fill-color: var(--nav-press-color) !important;
+  background: none !important;
+  background-image: none !important;
+  text-shadow: none !important;
+}
+
+/* Mouse clicks must not change the hover color or leave a focused icon behind. */
+@media (hover: hover) and (pointer: fine) {
+  #main-nav.main-nav > a.nav-link--icon {
+    --nav-link-color: #bdbdc2;
+    color: var(--nav-link-color) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  #main-nav.main-nav > a.nav-link--icon:not(.is-current-route):is(:hover, :focus-visible) {
+    --nav-link-color: #ffa800;
+  }
+  #main-nav.main-nav > a.nav-link--icon > :is(.nav-section-icon, .merch-label) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}
+
+/* Clip the right corners consistently on Home and the dedicated Giveaways page. */
+html body #giveaways .giveaway-closed-message,
+html body #giveaways .giveaway-card--shinobu .giveaway-closed-message,
+html body #giveaways .giveaway-card--shinobu:is(:hover, :focus-within, :active, .is-touch-pressed, .is-card-mouse-held) .giveaway-closed-message,
+html body #giveaways .giveaway-card--shinobu .giveaway-closed-message:is(:hover, :focus-within, :active, .is-touch-pressed) {
+  --giveaway-ended-corner-cut: 18px;
+  position: absolute !important;
+  z-index: 12 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  transition: border-radius 0s, clip-path 0s, -webkit-clip-path 0s !important;
+  -webkit-clip-path: polygon(
+    0 0,
+    calc(100% - var(--giveaway-ended-corner-cut)) 0,
+    100% var(--giveaway-ended-corner-cut),
+    100% calc(100% - var(--giveaway-ended-corner-cut)),
+    calc(100% - var(--giveaway-ended-corner-cut)) 100%,
+    0 100%
+  ) !important;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--giveaway-ended-corner-cut)) 0,
+    100% var(--giveaway-ended-corner-cut),
+    100% calc(100% - var(--giveaway-ended-corner-cut)),
+    calc(100% - var(--giveaway-ended-corner-cut)) 100%,
+    0 100%
+  ) !important;
+}
+
+/* Keep the image layer above the card's hover dimmer so the badge's clipped
+   right corners reveal the card surface instead of being painted square. */
+html body #giveaways .giveaway-card--shinobu .giveaway-image-wrapper,
+html body #giveaways .giveaway-card--shinobu:hover .giveaway-image-wrapper,
+html body #giveaways .giveaway-card--shinobu:focus-within .giveaway-image-wrapper,
+html body #giveaways .giveaway-card--shinobu:active .giveaway-image-wrapper,
+html body #giveaways .giveaway-card--shinobu.is-touch-pressed .giveaway-image-wrapper,
+html body #giveaways .giveaway-card--shinobu.is-card-mouse-held .giveaway-image-wrapper {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Render the two right bevels as surface-colored corner masks as well. This
+   keeps the featured Hellcase label's silhouette when its card is hovered. */
+html body #giveaways .giveaway-card--featured-carousel {
+  --giveaway-label-surface: #271a16;
+}
+html body #giveaways .giveaway-card--midnight {
+  --giveaway-label-surface: #272116;
+}
+html body #giveaways .giveaway-closed-message::before,
+html body #giveaways .giveaway-closed-message::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 0 !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  background: var(--giveaway-label-surface, #272116) !important;
+  pointer-events: none !important;
+}
+html body #giveaways .giveaway-closed-message::before {
+  top: 0 !important;
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%) !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%) !important;
+}
+html body #giveaways .giveaway-closed-message::after {
+  bottom: 0 !important;
+  -webkit-clip-path: polygon(100% 0, 100% 100%, 0 100%) !important;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%) !important;
+}
+
+/* On desktop, shift the giveaway prize artwork slightly left within each card. */
+@media (min-width: 861px) {
+  html body #giveaways .giveaway-card--featured-carousel .giveaway-img,
+  html body #giveaways .giveaway-card--midnight .giveaway-image-wrapper > .giveaway-img {
+    object-position: calc(50% - 9px) center !important;
+  }
+}
+
+/* Dedicated Bonuses uses the same colored resting card frame as Home. */
+html[data-section-page="bonuses"].section-scroll-reveals body #bonuses .bonus-reward-card[data-bonus-id],
+html[data-section-page="bonuses"].section-scroll-reveals body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, :active, .is-touch-pressed) {
+  border: 3px solid color-mix(in srgb, var(--bonus-accent) 38%, transparent) !important;
+  border-radius: 18px !important;
+  background: #151518 !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .22) !important;
+  outline: 0 !important;
+}
+html[data-section-page="bonuses"].section-scroll-reveals body #bonuses .bonus-reward-card[data-bonus-id]:is(:hover, :focus-within, .is-card-hovered) {
+  border-color: color-mix(in srgb, var(--bonus-accent) 88%, white 12%) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bonus-accent) 34%, transparent) !important;
+}
+
+html body .main-footer .footer-nav-link.is-current-route {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+/* Match the footer's top edge and inner divider exactly. */
+html body .main-footer {
+  border-top: 1px solid rgba(255, 255, 255, .075) !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+html body .main-footer .footer-divider {
+  height: 1px !important;
+  min-height: 1px !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, .075) !important;
+}
+
+/* Giveaways: use the requested slate gray for the ended label and card edge. */
+html body #giveaways .giveaway-card--featured-carousel,
+html body #giveaways .giveaway-card--featured-carousel:is(:hover, :focus-within, :active, .is-touch-pressed, .is-card-mouse-held),
+html body #giveaways .giveaway-card--midnight,
+html body #giveaways .giveaway-card--midnight:is(:hover, :focus-within, :active, .is-touch-pressed, .is-card-mouse-held) {
+  border-color: #bdbdc2 !important;
+}
+html body #giveaways .giveaway-card--midnight {
+  background: #252118 !important;
+}
+html body #giveaways .giveaway-closed-message__copy,
+html body #giveaways .giveaway-closed-message__copy > strong {
+  color: #bdbdc2 !important;
+  -webkit-text-fill-color: #bdbdc2 !important;
+}
+html body #giveaways .giveaway-closed-message__mark .giveaway-status-icon {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Soften the hard vertical joins in YouTube's landscape thumbnails for Shorts. */
+html body #videos .video-card:not(.skeleton) .video-media > img[src*="i.ytimg.com/vi/"] {
+  filter: blur(.8px) !important;
+}
+
+@media (max-width:860px) { html.mobile-touch-lock body .main-header #hamburger { margin-left:auto !important; } }

@@ -1,0 +1,54 @@
+/* Keep the hero background identical to the rest of the page. */
+html body .hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html body .hero .hero-grid {
+  display: none !important;
+  content: none !important;
+}
+
+html body .hero .floating-images img {
+  --drift-x: 10px;
+  --drift-y: -14px;
+  --rest-angle: -2deg;
+  --tilt-angle: 2deg;
+  --motion-scale: 1;
+  --depth: 1;
+  animation: vpModernDrift 14s ease-in-out -2s infinite !important;
+  translate: calc(var(--hero-pointer-x, 0px) * var(--depth)) calc(var(--hero-pointer-y, 0px) * var(--depth)) !important;
+  transform-origin: center !important;
+  will-change: auto !important;
+}
+
+html body .hero .floating-images img:nth-child(1) { --depth: 0.8; animation-duration: 13s !important; }
+html body .hero .floating-images img:nth-child(2) { --drift-x: -9px; --drift-y: -11px; --rest-angle: 3deg; --tilt-angle: -1deg; --depth: 0.55; animation-duration: 16s !important; animation-delay: -7s !important; }
+html body .hero .floating-images img:nth-child(3) { --drift-x: -14px; --drift-y: -12px; --rest-angle: 1deg; --tilt-angle: -1deg; --depth: 1.1; animation-duration: 18s !important; animation-delay: -5s !important; }
+html body .hero .floating-images img:nth-child(4) { --drift-x: 13px; --drift-y: -10px; --rest-angle: -1deg; --tilt-angle: 1deg; --depth: 0.95; animation-duration: 17s !important; animation-delay: -10s !important; }
+html body .hero .floating-images img:nth-child(5) { --drift-x: 8px; --drift-y: -13px; --rest-angle: -3deg; --tilt-angle: 0deg; --depth: 0.65; animation-duration: 15s !important; animation-delay: -4s !important; }
+
+@keyframes vpModernDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rest-angle)); }
+  50% { transform: translate3d(calc(var(--drift-x) * var(--motion-scale)), calc(var(--drift-y) * var(--motion-scale)), 0) rotate(var(--tilt-angle)); }
+}
+
+/* Keep ambient drift subtle while finger movement controls translate. */
+@media (max-width: 860px), (pointer: coarse) {
+  html body .hero .hero-grid { display: none !important; }
+  html body .hero .floating-images img:nth-child(n) {
+    --motion-scale: 0.4;
+    animation-duration: 20s !important;
+  }
+}
+
+html body .hero.hero-motion-paused .floating-images img { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.mobile-touch-lock body .hero .floating-images img.is-floating-animated:nth-child(n),
+  html body .hero .floating-images img:nth-child(n) {
+    animation: none !important;
+    translate: none !important;
+    transform: none !important;
+  }
+}

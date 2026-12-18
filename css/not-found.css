@@ -1,0 +1,55 @@
+html[data-section-page="not-found"] body main {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px 18px 60px;
+}
+.missing-message {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  text-wrap: balance;
+}
+.missing-message h1 {
+  margin: 0;
+  color: #fff;
+  font: 900 clamp(34px, 4.8vw, 58px)/1.05 Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+}
+.missing-message .missing-code {
+  display: block;
+  margin-bottom: 20px;
+  color: #ffa200;
+  font-size: clamp(124px, min(18vw, 24svh), 248px);
+  line-height: .9;
+}
+.missing-message p {
+  max-width: 760px;
+  margin: 14px auto 30px;
+  font: 700 clamp(15px, 1.25vw, 18px)/1.65 Arial, Helvetica, sans-serif;
+  color: #bdbdc2;
+}
+.missing-message .missing-home {
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.missing-home:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+@media (max-width: 860px) {
+  html[data-section-page="not-found"] body main { padding: 96px 16px 48px; }
+  .missing-message h1 { font-size: clamp(27px, 8.4vw, 38px); }
+  .missing-message .missing-code { font-size: clamp(108px, 31vw, 148px); margin-bottom: 16px; }
+  .missing-message p { font-size: clamp(13px, 3.7vw, 15px); line-height: 1.62; margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .missing-message { animation: vpMissingEnter .48s cubic-bezier(.22, 1, .36, 1) both; }
+}
+@keyframes vpMissingEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}

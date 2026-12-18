@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "the-big-website-overhaul",
+    "category": "Updates",
+    "date": "2026-12-15",
+    "art": "brand",
+    "title": "A New Look for VideoPowerCodes",
+    "summary": "VideoPowerCodes has a fresh new design! Explore the redesigned Home, Bonuses, Videos, and Giveaways pages.",
+    "sections": [
+      ["Check Out Bonuses", "The bonus cards have undergone several changes, including new shapes, animations, and visual effects. They’re now more responsive than ever before."],
+      ["Latest Videos, All in One Place", "The video cards are now larger and feature more animations. Modern arrow buttons on both sides make browsing easier."],
+      ["A Closer Look at Giveaways", "The giveaway cards have received a major upgrade, featuring new 3D animations, improvements to existing animations, and higher-resolution images."],
+      ["Introducing News", "The News page is now part of VideoPowerCodes. Here, you’ll find the latest news about VideoPowerCodes.\n\nTo share, select Copy link at the top."]
+    ]
+  }
+]
