@@ -3,14 +3,10 @@
   let mode='orange';
   try { if(localStorage.getItem('vp-background-particles')==='snow') mode='snow'; } catch {}
   const button = document.getElementById('bg-particles-toggle');
-  const hamburger = document.getElementById('hamburger');
-  const mobile = matchMedia('(max-width: 860px)');
   const canvas = document.createElement('canvas'); canvas.id = 'bg-particles-layer';
   document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
   let particles = [];
-  let frame = null;
-  let paused = false;
   let w = 0, h = 0, pixelRatio = 0, previousTime = null;
 
   function setSnow(enabled) {
@@ -21,7 +17,7 @@
   }
 
   function resize() {
-    if (paused || (w === innerWidth && h === innerHeight && pixelRatio === devicePixelRatio)) return;
+    if (w === innerWidth && h === innerHeight && pixelRatio === devicePixelRatio) return;
     w = innerWidth;
     h = innerHeight;
     pixelRatio = devicePixelRatio;
@@ -42,7 +38,7 @@
   }
 
   function draw(now) {
-    const seconds = paused || previousTime === null ? 0 : (now - previousTime) / 1000;
+    const seconds = previousTime === null ? 0 : (now - previousTime) / 1000;
     previousTime = now;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = colors[mode];
@@ -63,36 +59,13 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    frame = paused ? null : requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
 
-  function syncMenu() {
-    const open = mobile.matches && hamburger.getAttribute('aria-expanded') === 'true';
-    if (open === paused) return;
-    paused = open;
-    previousTime = null;
-    if (paused) {
-      cancelAnimationFrame(frame);
-      frame = null;
-    } else {
-      resize();
-      frame = requestAnimationFrame(draw);
-    }
-  }
-
-  // Keep the selected colour visible while the menu holds the particles still.
-  button.addEventListener('click', () => {
-    setSnow(mode !== 'snow');
-    if (paused) draw(performance.now());
-  });
+  button.addEventListener('click', () => setSnow(mode !== 'snow'));
   document.addEventListener('visibilitychange', () => { previousTime = null; });
   addEventListener('resize', resize);
   resize();
   setSnow(mode === 'snow');
-  frame = requestAnimationFrame(draw);
-  if (hamburger) {
-    new MutationObserver(syncMenu).observe(hamburger, { attributes: true, attributeFilter: ['aria-expanded'] });
-    mobile.addEventListener('change', syncMenu);
-    syncMenu();
-  }
+  requestAnimationFrame(draw);
 })();
