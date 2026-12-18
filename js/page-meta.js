@@ -2,8 +2,8 @@
 (() => {
   const pages = {
     "/": {
-      "title": "VideoPowerCodes – CS2 Bonuses & Giveaways",
-      "description": "Use code VIDEOPOWER. Explore the Home, News, Bonuses, Videos, and Giveaways pages on our site."
+      "title": "VideoPowerCodes",
+      "description": "Use the best code VIDEOPOWER. Explore the Home, News, Bonuses, Videos, and Giveaways pages on our site."
     },
     "/news/": {
       "title": "News | VideoPowerCodes",

@@ -82,9 +82,9 @@ html body #giveaways .giveaway-card--featured-carousel .hellcase-new-badge {
 html body #giveaways .hellcase-new-badge > span { display: block; transform: rotate(-90deg); white-space: nowrap; font: 600 16px/1 "Barlow Condensed", "Arial Narrow", Arial, sans-serif !important; letter-spacing: .05em !important; color: #000000 !important; -webkit-text-fill-color: #000000; text-shadow: none !important; }
 html body .external-link-url-preview { background: #17191f !important; }
 @media (max-width: 860px) {
-  html.mobile-touch-lock body:is(.menu-open, .vp-mobile-menu-open) .main-footer,
-  html.mobile-touch-lock:is(.menu-open, .vp-mobile-menu-open) body .main-footer {
-    background: linear-gradient(180deg, #101116 0%, #0b0c10 52%, #090a0e 100%) !important;
+  /* Keep the same transparent footer beneath both mobile menu states. */
+  html body #vp-footer.main-footer {
+    background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -3337,6 +3337,14 @@ html[data-section-page="videos"] body #videos .video-card.video-card--entering.i
 }
 
 @media (max-width: 860px) {
+  /* Confine the opaque surface to the open panel, leaving the page untouched. */
+  html.mobile-touch-lock body.menu-open > #main-nav.mobile-nav-layer.show {
+    background: #0c0d11 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
   /* The mobile menu layer is click-through except for its actual controls. */
   html.mobile-touch-lock body > #main-nav.mobile-nav-layer #bg-particles-control,
   html.mobile-touch-lock body > #main-nav.mobile-nav-layer #bg-particles-toggle {

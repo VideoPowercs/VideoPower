@@ -50,7 +50,7 @@
   }
 }
 </script>
-<script defer src="/js/page-meta.js"></script>
+<script defer src="/js/page-meta.js?v=brand-1"></script>
 <style id="vp-background-critical-v159">
   html, html body {
     background: #111113 !important; background-color: #111113 !important;
@@ -133,7 +133,7 @@
 </style>
 <link rel="stylesheet" href="/css/mobile-polish.css" />
 <link rel="stylesheet" href="/css/hero-motion.css" />
-<link rel="stylesheet" href="/css/site-polish.css" />
+<link rel="stylesheet" href="/css/site-polish.css?v=mobile-menu-1" />
 <link rel="stylesheet" href="/css/home-news.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap" />
 <style id="vp-final-nav-and-hero-fix-v162">
@@ -990,7 +990,7 @@
         <span></span>
         <span></span>
       </button>
-      <h2 class="homepage-popup__title" id="homepage-popup-title">Use code VIDEOPOWER.</h2>
+      <h2 class="homepage-popup__title" id="homepage-popup-title">Use the best code VIDEOPOWER.</h2>
       <p class="homepage-popup__text">Explore the Home, News, Bonuses, Videos, and Giveaways pages on our site.</p>
       <div class="homepage-popup__actions">
         <a href="/bonuses/" class="homepage-popup__button homepage-popup__button--primary" data-home-route-link data-section-target="bonuses" data-popup-close="true">BONUSES</a>
@@ -1282,77 +1282,7 @@
 
 <script src="/js/news.js?v=7329347c" defer></script>
 <script src="/js/script.js"></script>
-<script id="vp-background-particles-v235">
-(() => {
-  const colors = { orange: '#ffa100', snow: '#ffffff' };
-  let mode='orange';
-  try { if(localStorage.getItem('vp-background-particles')==='snow') mode='snow'; } catch {}
-  const button = document.getElementById('bg-particles-toggle');
-  const canvas = document.createElement('canvas'); canvas.id = 'bg-particles-layer';
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let w = 0, h = 0, previousTime = null;
-
-  function setSnow(enabled) {
-    mode = enabled ? 'snow' : 'orange';
-    button.setAttribute('aria-pressed', String(enabled));
-    button.setAttribute('aria-label', enabled ? 'Switch to amber particles' : 'Enable snow effect');
-    try { localStorage.setItem('vp-background-particles', mode); } catch {}
-  }
-
-  function resize() {
-    w = innerWidth;
-    h = innerHeight;
-    canvas.width = w * devicePixelRatio;
-    canvas.height = h * devicePixelRatio;
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-    // CSS pixels per second, matching the original motion at 60 FPS.
-    particles = Array.from({ length: Math.min(64, Math.floor(w * h / 19000)) }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1 + Math.random() * 2.2,
-      vy: 15 + Math.random() * 42,
-      vx: (Math.random() - 0.5) * 14.4,
-      a: 0.12 + Math.random() * 0.34,
-    }));
-  }
-
-  function draw(now) {
-    const seconds = previousTime === null ? 0 : (now - previousTime) / 1000;
-    previousTime = now;
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = colors[mode];
-    for (const p of particles) {
-      p.y += p.vy * seconds;
-      p.x += p.vx * seconds;
-      if (p.y > h + 3) {
-        p.y = (p.y + 4) % (h + 7) - 4;
-        p.x = Math.random() * w;
-      }
-      if (p.x < 0 || p.x > w) {
-        p.x = p.x < 0 ? -p.x : 2 * w - p.x;
-        p.vx *= -1;
-      }
-      ctx.globalAlpha = p.a;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
-  }
-
-  button.addEventListener('click', () => setSnow(mode !== 'snow'));
-  document.addEventListener('visibilitychange', () => { previousTime = null; });
-  addEventListener('resize', resize);
-  resize();
-  setSnow(mode === 'snow');
-  requestAnimationFrame(draw);
-})();
-</script>
+<script src="/js/background-particles.js"></script>
 <script src="/js/hero-motion.js"></script>
   <script src="/js/site-interactions.js?v=explore-2"></script>
 
