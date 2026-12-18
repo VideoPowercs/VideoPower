@@ -1,4 +1,61 @@
 (() => {
+  const explore = document.querySelector('[data-explore-scroll]');
+  const bonuses = document.querySelector('#bonuses');
+  if (explore && bonuses) {
+    const mobile = matchMedia('(max-width: 860px)');
+    const header = document.querySelector('.main-header');
+    const title = bonuses.querySelector('.bonuses-reveal-title');
+    const firstCard = bonuses.querySelector('.bonus-reward-card');
+
+    const destination = () => {
+      const bar = header?.getBoundingClientRect();
+      if (!mobile.matches || !title) {
+        return window.scrollY + bonuses.getBoundingClientRect().top - (bar?.height || 0) - 24;
+      }
+
+      // The title and card scale around their centers during the entrance animation.
+      const bounds = title.getBoundingClientRect();
+      const titleTop = bounds.top + (bounds.height - title.offsetHeight) / 2;
+      const headerBottom = bar?.bottom || 0;
+      let gap = 32;
+      if (firstCard) {
+        const card = firstCard.getBoundingClientRect();
+        const cardBottom = card.bottom + (firstCard.offsetHeight - card.height) / 2;
+        const height = window.visualViewport?.height || window.innerHeight;
+        const room = height - headerBottom - (cardBottom - titleTop) - 16;
+        gap = Math.max(12, Math.min(gap, room));
+      }
+      return Math.round(window.scrollY + titleTop - headerBottom - gap);
+    };
+
+    let pending;
+    explore.addEventListener('click', (event) => {
+      event.preventDefault();
+      pending?.abort();
+      const top = destination();
+      if (mobile.matches && 'onscrollend' in document) {
+        // The mobile browser toolbar can resize the hero while the page scrolls.
+        const controller = new AbortController();
+        pending = controller;
+        const options = { once: true, passive: true, signal: controller.signal };
+        const cancel = () => controller.abort();
+        for (const type of ['touchstart', 'pointerdown', 'wheel', 'keydown']) {
+          window.addEventListener(type, cancel, options);
+        }
+        document.addEventListener('scrollend', () => {
+          cancel();
+          if (!mobile.matches || document.documentElement.dataset.sectionPage) return;
+          const adjusted = destination();
+          if (Math.abs(adjusted - window.scrollY) > 1) {
+            window.scrollTo({ top: adjusted, behavior: 'instant' });
+          }
+        }, options);
+        window.setTimeout(cancel, 2000);
+      }
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  }
+
   const syncNavigation = () => {
     document.querySelectorAll('.hero-explore').forEach((link) => {
       link.draggable = false;

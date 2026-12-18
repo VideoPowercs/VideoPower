@@ -1355,21 +1355,7 @@
 })();
 </script>
 <script src="/js/hero-motion.js"></script>
-  <script src="/js/site-interactions.js"></script>
-<script id="vp-explore-scroll-v209">
-  document.querySelectorAll('[data-explore-scroll]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const bonuses = document.querySelector('#bonuses');
-      if (bonuses) {
-        const header = document.querySelector('.main-header');
-        const headerOffset = (header?.getBoundingClientRect().height || 0) + 24;
-        const top = bonuses.getBoundingClientRect().top + window.scrollY - headerOffset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-</script>
+  <script src="/js/site-interactions.js?v=explore-2"></script>
 
 </body>
 </html>
