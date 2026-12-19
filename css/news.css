@@ -229,3 +229,51 @@ html[data-section-page="news"] body main > #vp-news {
     to { opacity:1; translate:0 0 }
   }
 }
+
+
+/* The story artwork keeps its winter palette in both site modes. */
+#vp-news .n-arctic {
+  --gold:#80d4ff;
+  --edge:#436e8a;
+}
+#vp-news :is(.n-card,.n-feature).n-arctic::before {
+  background:linear-gradient(112deg,#101923 26%,#122b40 100%);
+}
+#vp-news .n-arctic .n-art {
+  background:
+    radial-gradient(ellipse at 53% 69%,#429bda59,transparent 58%),
+    linear-gradient(160deg,#081422,#132f4d 62%,#091727);
+}
+#vp-news .n-arctic .n-art::before {
+  inset:-15%;
+  background:
+    radial-gradient(ellipse 66% 56% at 19% 4%,transparent 42%,#37e9cc45 77%,transparent 89%),
+    radial-gradient(ellipse 62% 47% at 88% 18%,transparent 20%,#618cff75 61%,transparent 84%),
+    radial-gradient(ellipse 70% 48% at 68% 7%,transparent 63%,#83f9ff55 78%,transparent 89%);
+  transform:rotate(-14deg);
+  filter:blur(10px);
+}
+#vp-news .n-arctic .n-art::after {
+  background:
+    radial-gradient(circle,#fff 1.4px,transparent 2px) 25px 6px / 127px 103px,
+    radial-gradient(circle,#def9ff 1px,transparent 1.6px) 0 0 / 71px 89px,
+    radial-gradient(circle,#b8deff 1.1px,transparent 1.7px) 37px 9px / 97px 63px;
+  opacity:.72;
+  mask-image:radial-gradient(ellipse at center,transparent 20%,#000 58%);
+}
+#vp-news .n-arctic .n-orbit { display:none }
+#vp-news .n-arctic .n-objects { filter:drop-shadow(0 10px 24px #020f2c99) }
+#vp-news .n-arctic .n-objects::after {
+  content:"";
+  position:absolute;
+  top:50%; left:50%; height:64%; aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(5deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%2378c6e7' d='M13 21L31 1H169L186 19Q178 20 169 16T146 14Q133 17 130 13Q128 12 127 21Q124 30 121 18Q120 9 99 12Q84 16 62 12Q54 11 51 18Q48 24 46 17Q44 10 28 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 19Q16 10 26 6Q30 0 48 0H155Q178 0 186 17Q168 9 151 12Q138 14 131 11Q126 9 125 17Q124 22 122 15Q120 7 99 10Q84 14 62 10Q53 9 50 15Q48 19 46 13Q41 8 13 19Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  pointer-events:none;
+}
+#vp-news .n-arctic .n-closing { margin-top:32px; color:#b3e8ff }
+@media (hover:hover) and (pointer:fine) {
+  #vp-news .n-feature.n-arctic:hover:not(.is-news-held,.is-news-released) .n-cta {
+    background:#d3f4ff;
+  }
+}

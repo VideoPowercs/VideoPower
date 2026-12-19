@@ -1,5 +1,33 @@
 [
   {
+    "slug": "introducing-arctic-winter-mode",
+    "category": "Updates",
+    "date": "2026-12-19",
+    "art": "brand",
+    "theme": "arctic",
+    "title": "Introducing Arctic Winter Mode",
+    "summary": "Winter has arrived at VideoPowerCodes! Experience a brand-new seasonal look with Arctic Winter Mode.",
+    "sections": [
+      [
+        "A Fresh Winter Look",
+        "Enjoy a darker blue background, animated northern lights, falling snow, and icy details throughout the website."
+      ],
+      [
+        "Discover the Winter Details",
+        "From snow-covered cards and frozen edges to glowing blue accents, every page has received a seasonal touch."
+      ],
+      [
+        "How to Enable Arctic Winter Mode",
+        "Simply click the snowflake toggle in the header. On mobile, open the navigation menu to find it."
+      ],
+      [
+        "Your Website, Your Choice",
+        "Switch back to the original design at any time. Your preference is automatically saved for your next visit."
+      ]
+    ],
+    "closing": "Enjoy the winter season with VideoPowerCodes!"
+  },
+  {
     "slug": "the-big-website-overhaul",
     "category": "Updates",
     "date": "2026-12-18",

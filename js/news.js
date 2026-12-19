@@ -20,6 +20,7 @@
   let renderedSlug = null;
   let readingObserver;
 
+  const theme = story => story.theme === "arctic" ? " n-arctic" : "";
   function illustration(story, eager = false) {
     const images = art[story.art].map(file =>
       `<img alt="" draggable="false" loading="${eager ? "eager" : "lazy"}" src="/assets/${file}">`).join("");
@@ -27,12 +28,12 @@
       <div class="n-orbit"></div><div class="n-objects">${images}</div></div>`;
   }
   function meta(story) {
-    const words = [story.summary, ...story.sections.flat()].join(" ").split(/\s+/).length;
+    const words = [story.summary, ...story.sections.flat(), story.closing].filter(Boolean).join(" ").split(/\s+/).length;
     return `<div class="n-meta"><time datetime="${story.date}">${dateFormat.format(new Date(story.date))}</time>
       <span>${icon("clock")}${Math.ceil(words/200)} min read</span></div>`;
   }
   function card(story) {
-    return `<a class="n-card" data-story draggable="false" href="/news/${story.slug}/" target="_top">
+    return `<a class="n-card${theme(story)}" data-story draggable="false" href="/news/${story.slug}/" target="_top">
       ${illustration(story)}
       <div class="n-info">
         <div class="n-category">${escape(story.category)}</div>
@@ -53,7 +54,7 @@
       <h1>Read <span>News</span></h1>
       <p>Latest news about VideoPowerCodes.</p>
     </div>
-    <a class="n-feature" href="/news/${featured.slug}/" data-story draggable="false" target="_top">
+    <a class="n-feature${theme(featured)}" href="/news/${featured.slug}/" data-story draggable="false" target="_top">
       ${illustration(featured, true)}
       <div class="n-lead">
         <div class="n-kicker">FEATURED NEWS</div>
@@ -99,7 +100,7 @@
 
   function detail(item) {
     const other = stories.filter(s => s !== item).slice(0,3);
-    root.innerHTML = `<article class="n-reader">
+    root.innerHTML = `<article class="n-reader${theme(item)}">
       <div class="n-tools"><a href="/news/" target="_top" data-story draggable="false">${icon("arrow")} All news</a>
       <button type="button" data-copy aria-live="polite">${icon("copy")} Copy link</button></div>
       <div class="n-headline">
@@ -111,6 +112,7 @@
         ${item.sections.map(([title,text,url,label]) => `<div class="n-section">
           <h2>${escape(title)}</h2><p>${escape(text).replaceAll("\n\n", "</p><p>")}</p>
           ${storyLink(url,label)}</div>`).join("")}
+        ${item.closing ? `<p class="n-closing"><strong>${escape(item.closing)}</strong></p>` : ""}
       </div>
     </article>
     ${other.length ? `<div class="n-bar"><h2>More <span>News</span></h2></div>
@@ -201,7 +203,7 @@
     if (!stories) {
       root.innerHTML = '<p role="status">Loading news…</p>';
       try {
-        loading ??= fetch("/news-stories.json?v=a0855f3f").then(r => {
+        loading ??= fetch("/news-stories.json?v=arctic-news-1").then(r => {
           if (!r.ok) throw new Error("Cannot load news");
           return r.json();
         });
