@@ -1,21 +1,62 @@
 (() => {
-  const colors = { orange: '#ffa100', snow: '#ffffff' };
-  let mode='orange';
-  try { if(localStorage.getItem('vp-background-particles')==='snow') mode='snow'; } catch {}
+  const key = 'vp-background-particles';
+  const root = document.documentElement;
   const button = document.getElementById('bg-particles-toggle');
-  const canvas = document.createElement('canvas'); canvas.id = 'bg-particles-layer';
-  document.body.prepend(canvas);
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let w = 0, h = 0, pixelRatio = 0, previousTime = null;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 800;
+  let winter = root.hasAttribute('data-winter');
+  let amount = Number(winter);
+  let cleanup;
 
-  function setSnow(enabled) {
-    mode = enabled ? 'snow' : 'orange';
-    button.setAttribute('aria-pressed', String(enabled));
-    button.setAttribute('aria-label', enabled ? 'Switch to amber particles' : 'Enable snow effect');
-    try { localStorage.setItem('vp-background-particles', mode); } catch {}
+  const light = document.createElement('div');
+  light.className = 'vp-aurora';
+  const canvas = document.createElement('canvas');
+  canvas.id = 'bg-particles-layer';
+  for (const layer of [light, canvas]) layer.setAttribute('aria-hidden', 'true');
+  document.body.prepend(light, canvas);
+  const ctx = canvas.getContext('2d');
+
+  // Decorative children leave the existing hover layers and hit targets intact.
+  function addFrost() {
+    if (root.hasAttribute('data-winter-art')) return;
+    root.setAttribute('data-winter-art', '');
+    document.querySelectorAll('.main-header, .main-footer, .bonus-reward-card, .giveaway-card').forEach(host => {
+      const frost = document.createElement('span');
+      frost.className = 'vp-frost';
+      frost.setAttribute('aria-hidden', 'true');
+      host.appendChild(frost);
+    });
   }
 
+  function setWinter(enabled, animate = true) {
+    clearTimeout(cleanup);
+    winter = enabled;
+    if (winter) addFrost();
+    root.toggleAttribute('data-winter', winter);
+    button.setAttribute('aria-pressed', String(winter));
+    button.setAttribute('aria-label', 'Arctic Winter');
+    button.title = winter ? 'Switch to amber' : 'Enable Arctic Winter';
+    if (!animate || reduced.matches) amount = Number(winter);
+    if (!winter && root.hasAttribute('data-winter-art')) {
+      cleanup = setTimeout(() => {
+        root.removeAttribute('data-winter-art');
+        document.querySelectorAll('.vp-frost').forEach(art => art.remove());
+      }, reduced.matches ? 0 : duration);
+    }
+  }
+
+  button.addEventListener('click', () => {
+    setWinter(!winter);
+    try { localStorage.setItem(key, winter ? 'snow' : 'orange'); } catch {}
+  });
+  addEventListener('storage', event => {
+    if (event.key === key || event.key === null) setWinter(event.newValue === 'snow');
+  });
+  setWinter(winter, false);
+  if (!ctx) return;
+
+  let w, h, pixelRatio, amber, snow;
+  let previousTime = null, elapsed = 0;
   function resize() {
     if (w === innerWidth && h === innerHeight && pixelRatio === devicePixelRatio) return;
     w = innerWidth;
@@ -26,46 +67,69 @@
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    // CSS pixels per second, matching the original motion at 60 FPS.
-    particles = Array.from({ length: Math.min(64, Math.floor(w * h / 19000)) }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1 + Math.random() * 2.2,
-      vy: 15 + Math.random() * 42,
-      vx: (Math.random() - 0.5) * 14.4,
-      a: 0.12 + Math.random() * 0.34,
+    // Original amber density and speed, in CSS pixels per second.
+    amber = Array.from({ length: Math.min(64, Math.floor(w * h / 19000)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: 1 + Math.random() * 2.2, vy: 15 + Math.random() * 42,
+      vx: (Math.random() - 0.5) * 14.4, a: 0.12 + Math.random() * 0.34
     }));
+    snow = Array.from({ length: Math.min(150, Math.ceil(w * h / 8500)) }, (_, i) => {
+      // More distant flakes than foreground flakes.
+      const depth = i % 7 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+      return {
+        x: Math.random() * w, y: Math.random() * h,
+        r: [0.8, 1.5, 2.4][depth] + Math.random() * 0.55,
+        vy: [14, 28, 46][depth] + Math.random() * 10,
+        a: 0.23 + Math.random() * 0.32 + depth * 0.045,
+        phase: Math.random() * Math.PI * 2
+      };
+    });
   }
 
-  function draw(now) {
-    const seconds = previousTime === null ? 0 : (now - previousTime) / 1000;
-    previousTime = now;
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = colors[mode];
+  function paint(particles, opacity, seconds, isSnow) {
+    if (!opacity) return;
+    ctx.fillStyle = isSnow ? '#effaff' : '#ffa100';
+    const breeze = 15 * Math.max(0, Math.sin(elapsed * 0.49)) ** 4 * Math.cos(elapsed * 0.22);
     for (const p of particles) {
       p.y += p.vy * seconds;
-      p.x += p.vx * seconds;
       if (p.y > h + 3) {
         p.y = (p.y + 4) % (h + 7) - 4;
         p.x = Math.random() * w;
       }
-      if (p.x < 0 || p.x > w) {
-        p.x = p.x < 0 ? -p.x : 2 * w - p.x;
-        p.vx *= -1;
+      if (isSnow) {
+        p.x += seconds * (Math.sin(elapsed * 0.84 + p.phase) * 6 + breeze * p.r);
+        if (p.x < -4) p.x += w + 8;
+        if (p.x > w + 4) p.x -= w + 8;
+      } else {
+        p.x += p.vx * seconds;
+        if (p.x < 0 || p.x > w) {
+          p.x = p.x < 0 ? -p.x : 2 * w - p.x;
+          p.vx *= -1;
+        }
       }
-      ctx.globalAlpha = p.a;
+      ctx.globalAlpha = p.a * opacity;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
+  }
+
+  function draw(now) {
+    const dt = previousTime === null ? 0 : Math.min(0.1, (now - previousTime) / 1000);
+    previousTime = now;
+    elapsed += dt;
+    const step = reduced.matches ? 1 : dt * 1000 / duration;
+    amount = Math.max(0, Math.min(1, amount + (winter ? step : -step)));
+    const blend = amount * amount * (3 - 2 * amount);
+    ctx.clearRect(0, 0, w, h);
+    paint(amber, 1 - blend, dt, false);
+    paint(snow, blend, reduced.matches ? 0 : dt, true);
     ctx.globalAlpha = 1;
     requestAnimationFrame(draw);
   }
 
-  button.addEventListener('click', () => setSnow(mode !== 'snow'));
   document.addEventListener('visibilitychange', () => { previousTime = null; });
   addEventListener('resize', resize);
   resize();
-  setSnow(mode === 'snow');
   requestAnimationFrame(draw);
 })();

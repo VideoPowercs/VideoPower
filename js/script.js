@@ -268,7 +268,7 @@ function initFooterContactHoldStates() {
       // On mobile the marker alone controls both the link and its label.
       if (social && mobile.matches) return;
       link.classList.add("is-link-dragging");
-      const heldColor = link.classList.contains("footer-partnership-email") ? "#cc8600" : "#ffa800";
+      const heldColor = link.classList.contains("footer-partnership-email") ? "var(--ice-pressed, #cc8600)" : "var(--ice, #ffa800)";
       const elements = [link, ...link.querySelectorAll("*")];
       savedInlineColors.set(link, elements.map((element) => {
         const style = element.style;
@@ -379,7 +379,7 @@ function initVideosCarouselButtonHoldStates() {
         value: style.getPropertyValue(property),
         priority: style.getPropertyPriority(property)
       }])));
-      style.setProperty("background", "#ffb000", "important");
+      style.setProperty("background", "var(--ice, #ffb000)", "important");
       style.setProperty("color", "#151518", "important");
     });
   });

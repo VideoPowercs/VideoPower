@@ -43,6 +43,14 @@
 }
 </script>
 <script defer src="/js/page-meta.js?v=brand-1"></script>
+<script>
+  try {
+    if (localStorage.getItem('vp-background-particles') === 'snow') {
+      document.documentElement.setAttribute('data-winter', '');
+    }
+  } catch {}
+</script>
+<link rel="stylesheet" href="/css/winter.css?v=arctic-1" />
 <style id="vp-background-critical-v159">
   html, html body {
     background: #111113 !important; background-color: #111113 !important;
@@ -1269,8 +1277,8 @@
   </div>
 
 <script src="/js/news.js?v=7329347c" defer></script>
-<script src="/js/script.js"></script>
-<script src="/js/background-particles.js?v=continuous-1"></script>
+<script src="/js/script.js?v=arctic-1"></script>
+<script src="/js/background-particles.js?v=arctic-1"></script>
 <script src="/js/hero-motion.js"></script>
   <script src="/js/site-interactions.js?v=explore-2"></script>
 

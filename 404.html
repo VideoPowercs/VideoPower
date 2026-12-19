@@ -8,6 +8,14 @@
 />
 <title>404 · Page Not Found | VideoPowerCodes</title>
 <meta name="description" content="This page could not be found. Return to VideoPowerCodes to explore News, Bonuses, Videos and Giveaways." />
+<script>
+  try {
+    if (localStorage.getItem('vp-background-particles') === 'snow') {
+      document.documentElement.setAttribute('data-winter', '');
+    }
+  } catch {}
+</script>
+<link rel="stylesheet" href="/css/winter.css?v=arctic-1" />
 <style id="vp-background-critical-v159">
   html, html body {
     background: #111113 !important; background-color: #111113 !important;
@@ -1038,8 +1046,8 @@
   </div>
 
 
-<script src="/js/script.js"></script>
-<script src="/js/background-particles.js?v=continuous-1"></script>
+<script src="/js/script.js?v=arctic-1"></script>
+<script src="/js/background-particles.js?v=arctic-1"></script>
 
   <script src="/js/site-interactions.js"></script>
 </body>

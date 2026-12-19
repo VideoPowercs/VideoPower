@@ -1,0 +1,261 @@
+/* Load this layer first so seasonal colors can override the existing
+   important declarations without changing the site's interaction rules. */
+@property --vp-ice {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@layer vp-winter {
+  html[data-winter] {
+    --vp-winter-text: 100%;
+    --ice: #80d4ff;
+    --ice-light: #d3f4ff;
+    --ice-pressed: #57acde;
+  }
+  html[data-winter-art], html[data-winter-art] body {
+    transition: background-color .8s ease !important;
+  }
+  html[data-winter], html[data-winter] body {
+    background-color: #0b111c !important;
+  }
+  .vp-aurora {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    overflow: hidden;
+    pointer-events: none !important;
+    opacity: 0;
+    transition: opacity .8s ease;
+  }
+  html[data-winter] .vp-aurora { opacity: 1; }
+  html[data-winter-art] .vp-aurora::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    background:
+      radial-gradient(ellipse 66% 40% at 20% 0%, transparent 50%, #62f5db19 82%, transparent 100%),
+      radial-gradient(ellipse 80% 47% at 83% 7%, transparent 50%, #528aff20 79%, transparent 100%),
+      radial-gradient(ellipse at 38% 25%, #2193df26, transparent 53%),
+      radial-gradient(ellipse at 90% 51%, #6545ba17, transparent 52%);
+    filter: blur(18px);
+    animation: vp-northern-light 19s ease-in-out infinite alternate;
+  }
+  @keyframes vp-northern-light {
+    from { transform: translate3d(-4%, -3%, 0) rotate(-6deg); }
+    to { transform: translate3d(5%, 6%, 0) rotate(7deg); }
+  }
+  @keyframes vp-snow-turn { to { rotate: 360deg; } }
+
+  /* Masthead and mobile navigation */
+  html[data-winter] .main-header {
+    background: linear-gradient(175deg, #162e46ed, #0b1729f5 77%) !important;
+    box-shadow: inset 0 1px #b4eaff30 !important;
+  }
+  html[data-winter] #main-nav.mobile-nav-layer.show {
+    background: #0e1c2d !important;
+  }
+  html[data-winter] .bg-particles-glyph {
+    display: inline-block !important;
+    color: var(--ice-light) !important;
+    -webkit-text-fill-color: currentColor !important;
+    animation: vp-snow-turn 16s linear infinite !important;
+  }
+  html[data-winter] .bg-particles-switch {
+    background: var(--ice) !important;
+    box-shadow: 0 0 14px #59caff40 !important;
+  }
+  html[data-winter] .bg-particles-switch > span { background: #10233b !important; }
+  html[data-winter] #bg-particles-toggle:focus-visible { outline-color: var(--ice) !important; }
+
+  html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link) {
+    --nav-press-color: var(--ice) !important;
+  }
+  html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link):not(.is-current-route, [aria-current="page"], [aria-disabled="true"]):is(.is-link-dragging, .is-touch-pressed, [data-pointer-held], :focus-visible),
+  html[data-winter] .hero-explore.is-explore-holding,
+  html[data-winter] .hero-explore.is-explore-holding span,
+  html[data-winter] #vp-news .n-tools .is-news-held {
+    color: var(--ice) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-winter] :is(#main-nav > a, .footer-social-link) :is(.nav-section-icon, .merch-label, span) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+    html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link):not(.is-current-route, [aria-current="page"], [aria-disabled="true"], .is-link-drag-settled):hover,
+    html[data-winter] .hero-explore:hover:not(.is-explore-released),
+    html[data-winter] .hero-explore:hover:not(.is-explore-released) span {
+      color: var(--ice) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    html[data-winter] .footer-partnership-email:hover {
+      color: var(--ice-pressed) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+  }
+
+  /* The snow line is clipped to the actual letters, including on small screens. */
+  html[data-winter-art] .hero-wordmark {
+    --vp-ice: var(--vp-winter-text, 0%);
+    transition: --vp-ice .8s ease !important;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H160V23Q147 19 135 23T108 24Q104 24 103 29Q101 33 99 28T90 23Q73 19 65 23T42 23Q36 21 31 26T22 26Q19 21 0 23Z'/%3E%3C/svg%3E"),
+      linear-gradient(180deg,#fff 4%,#e0f7ff 23%,#a1e2ff 44%,#80d4ff 85%) !important;
+    background-repeat: repeat-x, no-repeat !important;
+    background-size: 19% 100%, 100% 100% !important;
+    background-position: center !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    background-color: transparent !important;
+    color: color-mix(in srgb, transparent var(--vp-ice), #ffa200) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-winter] .floating-images img {
+    filter: contrast(1.03) drop-shadow(0 3px 13px #67cbff50) !important;
+  }
+  html[data-winter] :is(.hero-intro-code, .bonuses-heading__code, .videos-title h2 span, .giveaways-heading-accent, #footer-static-code, .footer-partnership-email, #vp-news .n-intro h1 span) {
+    color: var(--ice) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  /* Video hover and phone press are distinct so touch cannot stick. */
+  html[data-winter] .video-card__frame {
+    border-color: #80d4ffb8 !important;
+    transition: border-color .2s, box-shadow .2s !important;
+  }
+  html[data-winter] .video-card:is(:focus-visible,.is-video-pointer-held) .video-card__frame {
+    border-color: var(--ice-light) !important;
+    box-shadow: inset 0 0 19px #55bfff42, 0 0 12px #80d4ff36 !important;
+  }
+  html[data-winter] :is(.video-play-button,.video-newest-badge) {
+    background: var(--ice) !important;
+  }
+  html[data-winter] .videos-carousel-arrow {
+    background: #172f46 !important;
+    color: var(--ice-light) !important;
+  }
+  html[data-winter] .videos-carousel-arrow:is(.is-button-held,:focus-visible):not(:disabled) {
+    background: var(--ice) !important;
+    color: #0b111c !important;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    html[data-winter] .video-card:hover .video-card__frame {
+      border-color: var(--ice-light) !important;
+      box-shadow: inset 0 0 19px #55bfff42, 0 0 12px #80d4ff36 !important;
+    }
+    html[data-winter] .videos-carousel-arrow:hover:not(:disabled) {
+      background: var(--ice) !important;
+      color: #0b111c !important;
+    }
+  }
+  html[data-winter] .giveaway-img {
+    filter: drop-shadow(0 2px 10px #8adfff46) !important;
+  }
+
+  /* News feature, article and 404 return link */
+  html[data-winter] #vp-news { --gold: var(--ice) !important; }
+  html[data-winter] #vp-news :is(.n-card, .n-feature) { --edge: #4a819f !important; }
+  html[data-winter] #vp-news :is(.n-card, .n-feature)::before {
+    background: linear-gradient(115deg,#101b2a 25%,#163650) !important;
+  }
+  html[data-winter] #vp-news .n-art {
+    --light: 100 205 255 !important;
+    --dark: #173c60 !important;
+  }
+  html[data-winter] :is(.missing-message .missing-home, #vp-news .n-cta) {
+    background-color: var(--ice) !important;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    html[data-winter] .missing-message .missing-home:hover,
+    html[data-winter] #vp-news .n-feature:hover:not(.is-news-released) .n-cta {
+      background-color: var(--ice-light) !important;
+    }
+  }
+
+  /* A snow shelf and a faceted corner sprig, shared across the cards. */
+  html[data-winter-art] {
+    --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 12' preserveAspectRatio='none'%3E%3Cpath fill='%2379c5e9' d='M0 0H360V8Q334 3 315 6T267 5T224 6Q213 7 211 10T206 9Q201 5 188 6T133 7T82 5T35 7T0 8Z'/%3E%3Cpath fill='%23e3f8ff' d='M0 0H360V6Q334 2 315 4T267 3T224 4Q213 5 211 8T206 7Q201 3 188 4T133 5T82 3T35 5T0 6Z'/%3E%3C/svg%3E");
+    --sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%236abbe5' d='M0 0H56L29 5L8 9L5 29L0 56Z'/%3E%3Cpath fill='%23b2e9ff' d='M0 0L13 5L25 25L5 13Z M1 5L8 21L4 36Z M5 1L21 8L36 4Z'/%3E%3Cpath fill='%23f5fcff' d='M0 0L13 5L25 25Z M1 5L8 21L4 36Z M29 10L30.5 15L35 16L30.5 17L29 22L28 17L23 16L28 15Z M12 24L13 27L16 28L13 29L12 32L11 29L8 28L11 27Z'/%3E%3C/svg%3E");
+  }
+  .vp-frost, html[data-winter-art] .video-card__frame::before,
+  html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    z-index: 45 !important;
+    inset: 0 !important;
+    border-radius: inherit !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    transition: opacity .8s ease !important;
+  }
+  html[data-winter] .vp-frost, html[data-winter] .video-card__frame::before,
+  html[data-winter] #vp-news :is(.n-card, .n-feature)::after {
+    opacity: .9 !important;
+  }
+  @starting-style {
+    html[data-winter] .vp-frost, html[data-winter] .video-card__frame::before,
+    html[data-winter] #vp-news :is(.n-card, .n-feature)::after { opacity: 0 !important; }
+  }
+  .main-header > .vp-frost {
+    inset: auto 2% 0 !important;
+    height: 10px !important;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 245 12' preserveAspectRatio='none'%3E%3Cpath fill='%2384d9ff' opacity='.64' d='M0 1L18 0L23 2L25 9L28 2L31 5L33 2L47 1L52 3L55 7L57 2L87 1L113 2L119 1L121 5L123 2L127 3L130 12L133 2L141 1L157 2L164 6L166 2L198 1L219 2L222 7L224 2L245 1V0H0Z'/%3E%3Cpath fill='%23efffff' d='M23 1L25 9L26 1Z M127 2L130 12V2Z M219 2L222 7V2Z'/%3E%3C/svg%3E") center top / 245px 100% repeat-x,
+      linear-gradient(#83dcff1c,transparent);
+    mask-image: linear-gradient(90deg, transparent, black 6%, #0007 38%, #0004 64%, black 94%, transparent);
+  }
+  .bonus-reward-card > .vp-frost {
+    background: var(--drift) center top / 100% 11px no-repeat,
+      var(--sprig) left top / 42px 42px no-repeat,
+      radial-gradient(ellipse at 2% 0, #9ddfff24, transparent 34%);
+  }
+  .giveaway-card > .vp-frost {
+    background:
+      var(--sprig) left top / 44px 44px no-repeat,
+      linear-gradient(135deg,#bdecff44,transparent 11% 89%,#bdecff38);
+  }
+  .giveaway-card > .vp-frost::after, .bonus-reward-card > .vp-frost::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 42px;
+    height: 42px;
+    transform: rotate(180deg);
+    background: var(--sprig) center/contain no-repeat;
+  }
+  html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
+    background: var(--sprig) left top / 50px 50px no-repeat,
+      linear-gradient(45deg,#bdecff38,transparent 11% 89%,#bdecff38) !important;
+    transform: scaleX(-1) !important;
+  }
+  html[data-winter-art] .video-card__frame::before {
+    background: var(--drift) center top / 100% 9px no-repeat !important;
+  }
+  .main-footer > .vp-frost {
+    inset: 0 0 auto !important;
+    height: 8px !important;
+    background: var(--drift) center top / 460px 7px repeat-x;
+    mask-image: linear-gradient(90deg, #0003, #000a 20%, #0006 52%, #000a 80%, #0003);
+  }
+
+  @media (max-width:860px), (pointer:coarse) {
+    html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link):not([data-pointer-held], .is-link-dragging, .is-touch-pressed, :focus-visible) {
+      color: #bdbdc2 !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-winter-art], html[data-winter-art] body, html[data-winter-art] .hero-wordmark, .vp-aurora, .vp-frost,
+    html[data-winter-art] .video-card__frame::before,
+    html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
+      transition: none !important;
+    }
+    html[data-winter-art] .vp-aurora::before, html[data-winter] .bg-particles-glyph {
+      animation: none !important;
+    }
+  }
+}
