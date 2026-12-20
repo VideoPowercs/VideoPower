@@ -35,7 +35,6 @@
     root.toggleAttribute('data-winter', winter);
     button.setAttribute('aria-pressed', String(winter));
     button.setAttribute('aria-label', 'Arctic Winter');
-    button.title = winter ? 'Switch to amber' : 'Enable Arctic Winter';
     if (!animate || reduced.matches) amount = Number(winter);
     if (!winter && root.hasAttribute('data-winter-art')) {
       cleanup = setTimeout(() => {

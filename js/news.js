@@ -239,6 +239,7 @@
     if (!button) return;
     if (button.hasAttribute("data-retry")) return render();
     if (button.dataset.filter) {
+      if (button.dataset.filter === filter) return;
       filter = button.dataset.filter;
       filterCards();
     }

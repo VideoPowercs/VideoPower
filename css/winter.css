@@ -46,6 +46,46 @@
   }
   @keyframes vp-snow-turn { to { rotate: 360deg; } }
 
+
+  /* The same cap is used on the News illustration and both VP marks. */
+  html[data-winter] {
+    --vp-snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%2378c6e7' d='M13 21L31 1H169L186 19Q178 20 169 16T146 14Q133 17 130 13Q128 12 127 21Q124 30 121 18Q120 9 99 12Q84 16 62 12Q54 11 51 18Q48 24 46 17Q44 10 28 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 19Q16 10 26 6Q30 0 48 0H155Q178 0 186 17Q168 9 151 12Q138 14 131 11Q126 9 125 17Q124 22 122 15Q120 7 99 10Q84 14 62 10Q53 9 50 15Q48 19 46 13Q41 8 13 19Z'/%3E%3C/svg%3E");
+  }
+  html[data-winter] :is(.main-header .logo-link, #footer-header-brand) {
+    position: relative !important;
+    --vp-mark-width: 50px;
+    --vp-word-start: 57px;
+  }
+  @media (max-width: 860px) {
+    html[data-winter] :is(.main-header .logo-link, #footer-header-brand) {
+      --vp-mark-width: 46px;
+      --vp-word-start: 50px;
+    }
+  }
+  html[data-winter] :is(.main-header .logo-link, #footer-header-brand)::before,
+  html[data-winter] :is(.main-header .logo-link, #footer-header-brand)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+  }
+  html[data-winter] :is(.main-header .logo-link, #footer-header-brand)::before {
+    left: 0 !important;
+    width: var(--vp-mark-width) !important;
+    height: var(--vp-mark-width) !important;
+    background: var(--vp-snow-cap) center/contain no-repeat !important;
+  }
+  /* Match the wordmark's transparent margins. Only the letter tops get snow. */
+  html[data-winter] :is(.main-header .logo-link, #footer-header-brand)::after {
+    left: var(--vp-word-start) !important;
+    right: 0 !important;
+    aspect-ratio: 1074 / 92;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1074 92'%3E%3Cpath fill='%2379c5e9' d='M13 18Q23 3 55 6T112 6Q142 0 176 7Q193 10 212 6T275 10L283 16Q259 22 230 18T174 18L169 31L164 18Q133 15 111 19T71 17L65 28L60 17Q37 21 13 18ZM325 16Q344 3 390 6T474 7Q509 0 528 7T601 7Q624 2 660 9L675 17Q654 21 625 18T566 18L558 30L554 18Q500 14 460 19T392 18L388 28L382 18Q344 22 325 16ZM732 18Q753 2 806 6T882 6Q921 0 965 7T1010 5Q1053 1 1061 17Q1045 21 1005 18L999 30L994 18Q956 14 915 18T844 17L839 27L833 17Q797 22 765 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 15Q23 1 55 4T112 4Q142 0 176 5Q193 8 212 4T275 8L283 13Q235 17 200 13T110 14Q77 11 13 15ZM325 13Q344 0 390 4T474 5Q509 0 528 5T601 5Q632 0 675 14Q628 11 583 15T475 13Q403 16 325 13ZM732 15Q753 0 806 4T882 4Q921 0 965 5T1010 3Q1053 1 1061 14Q1028 15 981 13T876 14Q829 11 732 15Z'/%3E%3C/svg%3E") center/contain no-repeat !important;
+  }
+
   /* Masthead and mobile navigation */
   html[data-winter] .main-header {
     background: linear-gradient(175deg, #162e46ed, #0b1729f5 77%) !important;
@@ -153,6 +193,7 @@
   }
 
   /* News feature, article and 404 return link */
+  html[data-winter] #vp-news .n-tabs button[aria-pressed=true] { background: #172f46 !important; }
   html[data-winter] #vp-news { --gold: var(--ice) !important; }
   html[data-winter] #vp-news :is(.n-card, .n-feature) { --edge: #4a819f !important; }
   html[data-winter] #vp-news :is(.n-card, .n-feature)::before {
