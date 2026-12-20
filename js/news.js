@@ -33,7 +33,7 @@
       <span>${icon("clock")}${Math.ceil(words/200)} min read</span></div>`;
   }
   function card(story) {
-    return `<a class="n-card${theme(story)}" data-story draggable="false" href="/news/${story.slug}/" target="_top">
+    return `<a class="n-card${theme(story)}" data-story data-category="${escape(story.category)}" draggable="false" href="/news/${story.slug}/" target="_top">
       ${illustration(story)}
       <div class="n-info">
         <div class="n-category">${escape(story.category)}</div>
@@ -43,9 +43,11 @@
       </div></a>`;
   }
   function filterCards() {
-    const list = stories.slice(1).filter(s => filter === "All" || s.category === filter);
     root.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
-    root.querySelector(".n-grid").innerHTML = list.map(card).join("");
+    // Keep matching cards mounted so their snow does not fade in again.
+    root.querySelectorAll(".n-grid > .n-card").forEach(node => {
+      node.hidden = filter !== "All" && node.dataset.category !== filter;
+    });
   }
   function listing() {
     const featured = stories[0];
@@ -68,7 +70,7 @@
       <div class="n-tabs" role="group" aria-label="Filter latest news">
         ${categories.map(c => `<button type="button" data-filter="${escape(c)}">${escape(c)}</button>`).join("")}
       </div></div>
-    <div class="n-grid" aria-live="polite"></div>` : ""}`;
+    <div class="n-grid" aria-live="polite">${stories.slice(1).map(card).join("")}</div>` : ""}`;
     if (stories.length > 1) filterCards();
   }
 
@@ -203,7 +205,7 @@
     if (!stories) {
       root.innerHTML = '<p role="status">Loading news…</p>';
       try {
-        loading ??= fetch("/news-stories.json?v=season-1").then(r => {
+        loading ??= fetch("/news-stories.json?v=winter-news-20").then(r => {
           if (!r.ok) throw new Error("Cannot load news");
           return r.json();
         });

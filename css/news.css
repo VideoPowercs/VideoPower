@@ -79,6 +79,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-tabs button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#2b2314 }
 #vp-news .n-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:stretch }
 #vp-news .n-card { flex-direction:column; min-width:0 }
+#vp-news .n-card[hidden] { display:none }
 #vp-news .n-info { padding:23px; flex:1; display:flex; flex-direction:column; align-items:stretch }
 #vp-news h3 { margin:10px 0; font-size:clamp(22px,1.8vw,27px); line-height:1.18 }
 #vp-news .n-info p { margin-bottom:22px; font-size:16px }
@@ -237,14 +238,15 @@ html[data-section-page="news"] body main > #vp-news {
     radial-gradient(ellipse at 53% 69%,#429bda59,transparent 58%),
     linear-gradient(160deg,#081422,#132f4d 62%,#091727);
 }
+/* Draw the aurora in banner coordinates. Fade its arcs before the frame
+   so no rotated layer edge shows through on tall or wide covers. */
 #vp-news .n-arctic .n-art::before {
-  inset:-15%;
   background:
-    radial-gradient(ellipse 66% 56% at 19% 4%,transparent 42%,#37e9cc45 77%,transparent 89%),
-    radial-gradient(ellipse 62% 47% at 88% 18%,transparent 20%,#618cff75 61%,transparent 84%),
-    radial-gradient(ellipse 70% 48% at 68% 7%,transparent 63%,#83f9ff55 78%,transparent 89%);
-  transform:rotate(-14deg);
-  filter:blur(10px);
+    radial-gradient(ellipse 66% 64% at 15% 11%,transparent 42%,#37e9cc50 71%,transparent 94%),
+    radial-gradient(ellipse 67% 55% at 89% 19%,transparent 20%,#618cff80 60%,transparent 89%),
+    radial-gradient(ellipse 72% 55% at 72% -6%,transparent 54%,#83f9ff63 76%,transparent 96%);
+  filter:blur(clamp(5px,1vw,10px));
+  mask-image:radial-gradient(ellipse 50% 50% at center,#000 64%,transparent 100%);
 }
 #vp-news .n-arctic .n-art::after {
   background:
