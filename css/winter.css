@@ -96,12 +96,14 @@
     transition: opacity .8s ease !important;
   }
   html[data-winter] { --snow-opacity: 1; }
-  /* Use the card's entrance for its snow. Keep the fade when winter ends. */
-  html[data-winter-art][data-winter] .vp-frost,
-  html[data-winter-art][data-winter] .video-card__frame::before {
+  /* Only standalone sections reveal the snow with the card. Home keeps its fade. */
+  html[data-winter]:is([data-section-page="bonuses"], [data-section-page="giveaways"]) .vp-frost,
+  html[data-winter][data-section-page="videos"] .video-card__frame::before {
     transition: none !important;
   }
   @starting-style {
+    html[data-winter]:not([data-section-page]) .vp-frost,
+    html[data-winter]:not([data-section-page]) .video-card__frame::before,
     html[data-winter] #vp-news .n-feature::after,
     html[data-winter] #vp-news .n-card .n-info::before { opacity: 0 !important; }
   }
