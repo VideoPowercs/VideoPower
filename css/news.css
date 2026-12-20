@@ -91,20 +91,26 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-info p { margin-bottom:22px; font-size:16px }
 #vp-news .n-bottom { border-top:1px solid var(--line); padding-top:16px; margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; color:var(--muted) }
 #vp-news .n-bottom span { display:flex; gap:7px; align-items:center; font-weight:700; color:var(--gold) }
-/* Each cover uses the site's own artwork, framed by an elliptical light trail. */
+/* The redesign cover echoes the clipped VP mark with folded gold corners. */
 #vp-news .n-art {
-  --light:255 153 0; --dark:#221508; position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:2/1;
-  background:radial-gradient(ellipse at 52% 55%,rgb(var(--light) / .56),transparent 67%),linear-gradient(125deg,#101015,var(--dark) 64%,#101013);
+  position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:2/1;
+  background:
+    radial-gradient(ellipse at center,#ffb53155,transparent 58%),
+    linear-gradient(45deg,#0e0e12 12%,#2b2c32 12.2%,#16171c 26%,transparent 26.2% 73.8%,#303138 74%,#131419 88%,#27282e 88.2%),
+    linear-gradient(145deg,#111216,#26272d 48%,#101115);
 }
 #vp-news :is(.n-feature,.n-card) .n-art { clip-path:polygon(var(--inner-cut) 0,100% 0,100% 100%,0 100%,0 var(--inner-cut)) }
 #vp-news .n-art::before, #vp-news .n-art::after { content:""; position:absolute; inset:0; pointer-events:none }
-#vp-news .n-art::before {
-  background:linear-gradient(124deg,transparent 21%,rgb(var(--light) / .15) 21% 28%,transparent 28% 72%,rgb(var(--light) / .11) 72% 83%,transparent 83%);
+#vp-news :not(.n-arctic) > .n-brand::before,
+#vp-news :not(.n-arctic) > .n-brand::after {
+  z-index:-1;
+  background:linear-gradient(135deg,#ffe293 0%,#ffb21a 32%,#a65308 63%,#ffbf35 63.5%,#ff9b00);
+  width:29%; height:43%;
+  clip-path:polygon(0 0,38% 0,100% 78%,100% 100%,79% 67%);
 }
-#vp-news .n-art::after { background:radial-gradient(circle,rgb(var(--light) / .45) .85px,transparent 1.2px) 0 0/8px 8px; mask-image:linear-gradient(110deg,#000,transparent 31% 68%,#000); opacity:.58 }
-#vp-news .n-orbit { position:absolute; inset:12% 18%; border:1px solid rgb(var(--light) / .48); transform:rotate(-18deg); border-radius:50% }
-#vp-news .n-orbit::before, #vp-news .n-orbit::after { position:absolute; content:""; border-radius:50%; inset:-15%; border:1px solid rgb(var(--light) / .22) }
-#vp-news .n-orbit::after { inset:-32%; border-style:dashed; opacity:.6 }
+#vp-news :not(.n-arctic) > .n-brand::before { left:auto }
+#vp-news :not(.n-arctic) > .n-brand::after { top:auto; transform:rotate(180deg) }
+#vp-news .n-orbit { display:none }
 #vp-news .n-objects { position:absolute; inset:0; transition:transform .45s cubic-bezier(.16,1,.3,1) }
 #vp-news .n-art img { display:block; object-fit:contain; position:absolute; left:50%; top:50%; width:52%; height:86%; transform:translate(-50%,-50%) rotate(-7deg); filter:drop-shadow(0 13px 12px #0007); pointer-events:none }
 #vp-news .n-feature .n-art { mask-image:linear-gradient(#000 75%,transparent) }
@@ -117,7 +123,6 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-grid:has(> :only-child) { grid-template-columns:minmax(0,588px) }
 #vp-news .n-body .n-link { display:inline-block; margin-top:14px; color:var(--gold); font-weight:700 }
 #vp-news .n-body .n-link:hover { text-decoration:underline }
-#vp-news .n-brand { --light:255 119 23; --dark:#4c1b0d }
 #vp-news .n-reader { width:min(100%,850px); margin:auto }
 #vp-news .n-tools { display:flex; justify-content:space-between; align-items:center; margin-bottom:38px }
 #vp-news .n-tools :is(a,button) { font-size:15px; font-weight:700; color:var(--muted); display:flex; align-items:center; gap:10px; padding:10px 0 }
@@ -317,7 +322,6 @@ html[data-section-page="news"] body main > #vp-news {
       radial-gradient(circle at 88% 64%,#b8deff 1.1px,transparent 1.7px) 0 0 / 97px 63px round;
   }
 }
-#vp-news .n-arctic .n-orbit { display:none }
 #vp-news .n-arctic .n-objects { filter:drop-shadow(0 10px 24px #020f2c99) }
 #vp-news .n-arctic .n-objects::after {
   content:"";
