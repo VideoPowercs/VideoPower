@@ -25,7 +25,7 @@
       "title": "Celebrating Winter at VideoPowerCodes | VideoPowerCodes",
       "description": "Winter has arrived at VideoPowerCodes! Experience a fresh seasonal look."
     },
-    "/news/the-big-website-overhaul/": {
+    "/news/a-new-look-for-videopowercodes/": {
       "title": "A New Look for VideoPowerCodes | VideoPowerCodes",
       "description": "VideoPowerCodes has a fresh new design! Explore the redesigned Home, Bonuses, Videos, and Giveaways pages."
     }

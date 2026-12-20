@@ -212,7 +212,7 @@
       root.replaceChildren();
       root.setAttribute("aria-busy", "true");
       try {
-        loading ??= fetch("/news-stories.json?v=winter-url-1").then(r => {
+        loading ??= fetch("/news-stories.json?v=new-look-1").then(r => {
           if (!r.ok) throw new Error("Cannot load news");
           return r.json();
         });
