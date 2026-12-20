@@ -48,7 +48,7 @@
 
 
   /* The same cap is used on the News illustration and both VP marks. */
-  html[data-winter] {
+  html[data-winter], #vp-news .n-arctic .n-objects {
     --vp-snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%2378c6e7' d='M13 21L31 1H169L186 19Q178 20 169 16T146 14Q133 17 130 13Q128 12 127 21Q124 30 121 18Q120 9 99 12Q84 16 62 12Q54 11 51 18Q48 24 46 17Q44 10 28 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 19Q16 10 26 6Q30 0 48 0H155Q178 0 186 17Q168 9 151 12Q138 14 131 11Q126 9 125 17Q124 22 122 15Q120 7 99 10Q84 14 62 10Q53 9 50 15Q48 19 46 13Q41 8 13 19Z'/%3E%3C/svg%3E");
   }
   html[data-winter] :is(.main-header .logo-link, #footer-header-brand) {
@@ -199,10 +199,6 @@
   html[data-winter] #vp-news :is(.n-card, .n-feature)::before {
     background: linear-gradient(115deg,#101b2a 25%,#163650) !important;
   }
-  html[data-winter] #vp-news .n-art {
-    --light: 100 205 255 !important;
-    --dark: #173c60 !important;
-  }
   html[data-winter] :is(.missing-message .missing-home, #vp-news .n-cta) {
     background-color: var(--ice) !important;
   }
@@ -268,6 +264,8 @@
     background: var(--sprig) center/contain no-repeat;
   }
   html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
+    /* Keep the frost on the panel behind the illustration. */
+    z-index: -1 !important;
     background: var(--sprig) left top / 50px 50px no-repeat,
       linear-gradient(45deg,#bdecff38,transparent 11% 89%,#bdecff38) !important;
     transform: scaleX(-1) !important;

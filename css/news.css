@@ -233,13 +233,13 @@ html[data-section-page="news"] body main > #vp-news {
 
 #vp-news .n-closing { margin-top:32px }
 
-/* Keep the Arctic artwork exclusive to snow mode. */
-html[data-winter] #vp-news .n-arctic .n-art {
+/* Each story keeps its own banner across both site themes. */
+#vp-news .n-arctic .n-art {
   background:
     radial-gradient(ellipse at 53% 69%,#429bda59,transparent 58%),
     linear-gradient(160deg,#081422,#132f4d 62%,#091727);
 }
-html[data-winter] #vp-news .n-arctic .n-art::before {
+#vp-news .n-arctic .n-art::before {
   inset:-15%;
   background:
     radial-gradient(ellipse 66% 56% at 19% 4%,transparent 42%,#37e9cc45 77%,transparent 89%),
@@ -248,7 +248,7 @@ html[data-winter] #vp-news .n-arctic .n-art::before {
   transform:rotate(-14deg);
   filter:blur(10px);
 }
-html[data-winter] #vp-news .n-arctic .n-art::after {
+#vp-news .n-arctic .n-art::after {
   background:
     radial-gradient(circle,#fff 1.4px,transparent 2px) 25px 6px / 127px 103px,
     radial-gradient(circle,#def9ff 1px,transparent 1.6px) 0 0 / 71px 89px,
@@ -256,9 +256,9 @@ html[data-winter] #vp-news .n-arctic .n-art::after {
   opacity:.72;
   mask-image:radial-gradient(ellipse at center,transparent 20%,#000 58%);
 }
-html[data-winter] #vp-news .n-arctic .n-orbit { display:none }
-html[data-winter] #vp-news .n-arctic .n-objects { filter:drop-shadow(0 10px 24px #020f2c99) }
-html[data-winter] #vp-news .n-arctic .n-objects::after {
+#vp-news .n-arctic .n-orbit { display:none }
+#vp-news .n-arctic .n-objects { filter:drop-shadow(0 10px 24px #020f2c99) }
+#vp-news .n-arctic .n-objects::after {
   content:"";
   position:absolute;
   top:50%; left:50%; height:64%; aspect-ratio:1;
