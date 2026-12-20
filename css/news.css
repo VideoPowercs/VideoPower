@@ -55,7 +55,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news :is(.n-card,.n-feature)::before { position:absolute; content:""; inset:var(--rim); background:#19191c; z-index:-1;
   clip-path:polygon(var(--inner-cut) 0,100% 0,100% calc(100% - var(--inner-cut)),calc(100% - var(--inner-cut)) 100%,0 100%,0 var(--inner-cut)); }
 #vp-news :is(.n-card,.n-feature):focus-visible { background:var(--gold) }
-/* Keep the full cover above the copy on wide screens as well as phones. */
+/* Stacked News layout for narrow screens. */
 #vp-news .n-feature, #vp-news .n-feature ~ :is(.n-bar,.n-grid) {
   width:min(100%,900px); margin-inline:auto;
 }
@@ -168,16 +168,30 @@ html[data-section-page="news"] body main > #vp-news {
     width:min(100%,850px);
     margin-inline:auto;
   }
+  /* Share the desktop image column with the Latest News row. */
+  #vp-news .n-feature { flex-direction:row }
+  #vp-news .n-feature .n-art {
+    flex:0 0 43%;
+    width:43%;
+    aspect-ratio:auto;
+    min-height:270px;
+    mask-image:none;
+  }
   #vp-news .n-lead {
     display:grid;
+    flex:1;
+    min-width:0;
     grid-template-columns:minmax(0,1fr) auto;
     align-items:center;
-    padding:12px 32px 28px;
+    column-gap:12px;
+    padding:26px;
   }
   #vp-news .n-lead :is(.n-kicker,h2,p) { grid-column:1 / -1 }
-  #vp-news .n-lead h2 { font-size:clamp(31px,4.7cqi,37px); margin:12px 0 10px }
-  #vp-news .n-lead p { max-width:none; font-size:17px; margin-bottom:18px }
-  #vp-news .n-lead .n-meta { margin:0 }
+  #vp-news .n-lead h2 { font-size:clamp(27px,7cqi,30px); margin:12px 0 }
+  #vp-news .n-lead p { max-width:none; font-size:16px; line-height:1.55; margin-bottom:22px }
+  #vp-news .n-lead .n-meta { margin:0; gap:10px; flex-wrap:wrap }
+  #vp-news .n-lead .n-meta time { padding-right:10px }
+  #vp-news .n-lead .n-cta { padding:11px 16px; gap:12px; font-size:14px }
   #vp-news .n-bar { margin:38px auto 20px }
 
   /* A single result uses a compact row, multiple results keep the grid. */
