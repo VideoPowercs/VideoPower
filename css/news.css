@@ -260,6 +260,15 @@ html[data-section-page="news"] body main > #vp-news {
   opacity:.72;
   mask-image:radial-gradient(ellipse at center,transparent 20%,#000 58%);
 }
+/* Fit whole tiles to desktop covers, keeping each flake inside its tile. */
+@media (min-width:861px) {
+  #vp-news .n-arctic .n-art::after {
+    background:
+      radial-gradient(circle at 70% 56%,#fff 1.4px,transparent 2px) 0 0 / 127px 103px round,
+      radial-gradient(circle at 50% 50%,#def9ff 1px,transparent 1.6px) 0 0 / 71px 89px round,
+      radial-gradient(circle at 88% 64%,#b8deff 1.1px,transparent 1.7px) 0 0 / 97px 63px round;
+  }
+}
 #vp-news .n-arctic .n-orbit { display:none }
 #vp-news .n-arctic .n-objects { filter:drop-shadow(0 10px 24px #020f2c99) }
 #vp-news .n-arctic .n-objects::after {

@@ -61,10 +61,29 @@
     };
   }
 
+  // Keep the 404 response non-indexable, with no canonical pointing at Home.
+  // Mount the regular sharing tags only while a valid route is active.
+  const template = document.getElementById("route-meta");
+  const tags = template ? Array.from(template.content.children) : [];
+  const robots = document.querySelector('meta[name="robots"]');
+  const description = document.querySelector('meta[name="description"]');
+  const initialDescription = description.content;
+  const initialTitle = document.title;
   window.addEventListener("videopower:routechange", () => {
+    if (template && document.documentElement.dataset.sectionPage === "not-found") {
+      tags.forEach(tag => tag.remove());
+      document.head.append(robots);
+      document.title = initialTitle;
+      description.content = initialDescription;
+      return;
+    }
     const path = location.pathname.replace(/\/index\.html$/, "/").replace(/\/+$/, "") + "/";
     const page = pages[path];
     if (!page) return;
+    if (template && robots.isConnected) {
+      robots.remove();
+      document.head.append(...tags);
+    }
     const url = base + path.slice(1);
     document.title = page.title;
     document.querySelector('link[rel="canonical"]').href = url;

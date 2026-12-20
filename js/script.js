@@ -21,15 +21,6 @@ const SHARED_EXTERNAL_DRAG_LINK_SELECTOR = [
 ].join(", ");
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (document.documentElement.dataset.sectionPage === "not-found") {
-    initMobileViewportInteractions();
-    initHeaderScrollState();
-    initCustomScrollbar();
-    initHomeNavigationState();
-    initFooterContactHoldStates();
-    initHamburgerMenu();
-    return;
-  }
   initMobileViewportInteractions();
   initReloadGuard();
   initPageLoader();
@@ -68,7 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
     initImageWarmCache();
   };
 
-  window.requestAnimationFrame(runDeferredEnhancements);
+  if (document.documentElement.dataset.sectionPage === "not-found") {
+    // Defer video requests and carousel setup until a real section is opened.
+    window.addEventListener("videopower:routechange", runDeferredEnhancements, { once: true });
+  } else {
+    window.requestAnimationFrame(runDeferredEnhancements);
+  }
 });
 
 function initMobileViewportInteractions() {
@@ -483,11 +479,11 @@ function initHomeNavigationState() {
     if (document.hidden) clearHeldNavigationLinks();
   });
 
-  // Keep the normal press states, but let links load a fresh, valid document
-  // instead of pushing a section into the 404 document's history.
-  if (document.documentElement.dataset.sectionPage === "not-found") return;
-
   const historyWindow = window;
+  // GitHub Pages serves the 404 shell at the original address. Back must
+  // restore that exact URL, including unknown paths nested under /news/.
+  const missingPath = document.documentElement.dataset.sectionPage === "not-found"
+    ? window.location.pathname : null;
 
   const header = document.querySelector(".main-header");
   const trackedSections = ["bonuses", "videos", "giveaways"]
@@ -503,6 +499,7 @@ function initHomeNavigationState() {
 
   const getRouteTarget = () => {
     try {
+      if (historyWindow.location.pathname === missingPath) return "not-found";
       const path = normalizePathname(historyWindow.location.pathname);
       return path.startsWith("/news/") ? "news" : routeTargets[path] || "";
     } catch {
@@ -523,7 +520,7 @@ function initHomeNavigationState() {
     ++navigationScrollSequence;
     window.cancelAnimationFrame(navigationScrollFrame);
     document.documentElement.classList.remove("is-programmatic-scrolling");
-    const sectionPage = ["news", "bonuses", "videos", "giveaways"].includes(target) ? target : "";
+    const sectionPage = ["news", "bonuses", "videos", "giveaways", "not-found"].includes(target) ? target : "";
     if (sectionPage) {
       document.documentElement.dataset.sectionPage = sectionPage;
     } else {
@@ -531,7 +528,7 @@ function initHomeNavigationState() {
     }
 
     if (resetScroll) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    document.title = target === "home" ? "VideoPowerCodes" : target[0].toUpperCase() + target.slice(1) + " | VideoPowerCodes";
+    if (target !== "not-found") document.title = target === "home" ? "VideoPowerCodes" : target[0].toUpperCase() + target.slice(1) + " | VideoPowerCodes";
     window.dispatchEvent(new CustomEvent("videopower:routechange", { detail: { target } }));
     syncActiveState();
   };
@@ -733,7 +730,7 @@ function initHomeNavigationState() {
         return;
       }
       const historyUrl = targetRoutes[target];
-      if (historyUrl && normalizePathname(historyWindow.location.pathname) !== historyUrl) {
+      if (historyUrl && (dedicatedPageTarget === "not-found" || normalizePathname(historyWindow.location.pathname) !== historyUrl)) {
         historyWindow.history.pushState({ videopowerNavigation: true }, "", historyUrl === "/" ? "/" : historyUrl + "/");
         setRouteView(target);
         return;
@@ -2917,6 +2914,7 @@ function initSectionStageReveals() {
     }
     activeRevealPage = nextPage;
     stopActiveObservers();
+    if (sectionPage === "not-found") return;
     if (["bonuses", "videos", "giveaways"].includes(sectionPage)) {
       startScrollReveals(groups.filter((group) => group.name.startsWith(`${sectionPage}-`)));
     } else {
