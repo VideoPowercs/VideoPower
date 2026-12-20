@@ -21,7 +21,7 @@
       "title": "Giveaways | VideoPowerCodes",
       "description": "Browse CS2 skin giveaways from VideoPower and Hellcase. Check the prizes and giveaway status, and find winner announcements on X."
     },
-    "/news/introducing-arctic-winter-mode/": {
+    "/news/celebrating-winter-at-videopowercodes/": {
       "title": "Celebrating Winter at VideoPowerCodes | VideoPowerCodes",
       "description": "Winter has arrived at VideoPowerCodes! Experience a fresh seasonal look."
     },
