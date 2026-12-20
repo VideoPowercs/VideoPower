@@ -146,7 +146,11 @@ html[data-section-page="news"] body main > #vp-news {
   #vp-news .n-tabs button:hover:where(:not(.is-news-held,.is-news-released)), #vp-news .n-tools :is(a,button):hover:where(:not(.is-news-held,.is-news-released)) { color:var(--gold); border-color:var(--gold) }
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  #vp-news .n-card:hover:where(:not(.is-news-held,.is-news-released)) { transform:perspective(1100px) translateZ(14px) rotateX(1deg) }
+  #vp-news { --news-lift:perspective(1100px) translateZ(14px) rotateX(1deg) }
+  #vp-news .n-card:hover:where(:not(.is-news-held,.is-news-released)) { transform:var(--news-lift) }
+  @media (min-width:861px) {
+    #vp-news .n-feature:hover:where(:not(.is-news-held,.is-news-released)) { transform:var(--news-lift) }
+  }
   #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) .n-objects { transform:scale(1.055) }
   #vp-news a:hover:where(:not(.is-news-held,.is-news-released)) :is(.n-cta,.n-bottom) svg { transform:translateX(4px) }
 }
