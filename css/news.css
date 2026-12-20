@@ -164,34 +164,36 @@ html[data-section-page="news"] body main > #vp-news {
   }
 
   /* Align the listing and the related stories with the article column. */
-  #vp-news .n-feature, #vp-news :is(.n-feature,.n-reader) ~ :is(.n-bar,.n-grid) {
+  #vp-news :is(.n-feature,.n-reader) ~ :is(.n-bar,.n-grid) {
     width:min(100%,850px);
     margin-inline:auto;
   }
-  /* Share the desktop image column with the Latest News row. */
-  #vp-news .n-feature { flex-direction:row }
+  /* The feature spans a wider column, with the cover opposite the Latest News image. */
+  #vp-news .n-feature {
+    width:min(100%,1120px);
+    flex-direction:row-reverse;
+  }
   #vp-news .n-feature .n-art {
-    flex:0 0 43%;
-    width:43%;
+    flex:0 0 49%;
+    width:49%;
     aspect-ratio:auto;
-    min-height:270px;
+    min-height:clamp(314px,29vw,358px);
     mask-image:none;
+    clip-path:polygon(0 0,100% 0,100% calc(100% - var(--inner-cut)),calc(100% - var(--inner-cut)) 100%,0 100%);
   }
   #vp-news .n-lead {
-    display:grid;
+    display:flex;
     flex:1;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
     min-width:0;
-    grid-template-columns:minmax(0,1fr) auto;
-    align-items:center;
-    column-gap:12px;
-    padding:26px;
+    padding:clamp(26px,3vw,40px);
   }
-  #vp-news .n-lead :is(.n-kicker,h2,p) { grid-column:1 / -1 }
-  #vp-news .n-lead h2 { font-size:clamp(27px,7cqi,30px); margin:12px 0 }
-  #vp-news .n-lead p { max-width:none; font-size:16px; line-height:1.55; margin-bottom:22px }
-  #vp-news .n-lead .n-meta { margin:0; gap:10px; flex-wrap:wrap }
-  #vp-news .n-lead .n-meta time { padding-right:10px }
-  #vp-news .n-lead .n-cta { padding:11px 16px; gap:12px; font-size:14px }
+  #vp-news .n-lead h2 { font-size:clamp(27px,7.8cqi,38px); margin:14px 0 12px }
+  #vp-news .n-lead p { max-width:440px; font-size:clamp(16px,1.4vw,18px); line-height:1.55 }
+  #vp-news .n-lead .n-meta { margin:16px 0 22px; flex-wrap:wrap }
+  #vp-news .n-lead .n-cta { padding:12px 20px; gap:16px }
   #vp-news .n-bar { margin:38px auto 20px }
 
   /* A single result uses a compact row, multiple results keep the grid. */
