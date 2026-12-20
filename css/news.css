@@ -27,7 +27,7 @@
 }
 html body main > #vp-news { display:none !important }
 html[data-section-page="news"] body main > #vp-news {
-  --gold:#ffb000; --muted:#bdbdc2; --line:#36363c;
+  --gold:#ffa200; --muted:#bdbdc2; --line:#36363c;
   position:relative; z-index:1; display:block !important; width:min(1200px,92%);
   margin:0 auto; padding:calc(clamp(42px,4vw,70px) + 48px) 0 94px; min-height:80vh;
   font:16px/1.5 Arial,Helvetica,sans-serif; text-align:left; color:#fafafa;
@@ -45,7 +45,6 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news svg { display:inline-block; width:18px; height:18px; flex:none }
 #vp-news .n-intro { text-align:center; padding-top:20px; margin-bottom:clamp(25px,3vw,42px) }
 #vp-news .n-intro h1 { color:#fff }
-#vp-news .n-intro h1 span { color:#ffa200 }
 #vp-news .n-intro p { margin:14px auto 0; max-width:760px; font-size:clamp(15px,1.25vw,18px) }
 #vp-news :is(.n-card,.n-feature) {
   --cut:16px; --rim:3px; --inner-cut:calc(var(--cut) - .586 * var(--rim)); --edge:#414146; position:relative; isolation:isolate; display:flex; background:var(--edge);
@@ -82,8 +81,8 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-bar { margin:50px 0 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap }
 #vp-news .n-tabs { display:flex; gap:6px; flex-wrap:wrap }
 #vp-news .n-tabs button, #vp-news [data-retry] { padding:9px 16px; border-radius:6px; border:1px solid var(--line); font-size:14px; font-weight:700; color:var(--muted); background:#19191c; transition:color .2s, border-color .2s }
-#vp-news .n-tabs button { border-width:2px; text-transform:uppercase }
-#vp-news .n-tabs button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#2b2314 }
+#vp-news .n-tabs button { border-width:2px; text-transform:uppercase; color:var(--gold) }
+#vp-news .n-tabs button[aria-pressed=true] { border-color:var(--gold); background:#2b2314 }
 #vp-news .n-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:stretch }
 #vp-news .n-card { flex-direction:column; min-width:0 }
 #vp-news .n-card[hidden] { display:none }
