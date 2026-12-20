@@ -19,6 +19,7 @@
   let wasNews = false;
   let renderedSlug = null;
   let readingObserver;
+  let copyTimer;
 
   const theme = story => story.theme === "arctic" ? " n-arctic" : "";
   function illustration(story, eager = false) {
@@ -137,6 +138,10 @@
       capture("--held-arrow", control.querySelector(".n-cta svg, .n-bottom svg"), "transform");
     } else {
       capture("--held-color", control, "color");
+      if (control.matches("[data-filter]")) {
+        capture("--held-border", control, "borderTopColor");
+        capture("--held-fill", control, "backgroundColor");
+      }
     }
     for (const [name, value] of Object.entries(values)) control.style.setProperty(name, value);
     control.classList.add("is-news-held");
@@ -159,7 +164,9 @@
   }
   root.addEventListener("pointerdown", event => {
     if (event.button !== 0 || !event.isPrimary) return;
-    const control = event.target.closest("[data-story], [data-copy]");
+    const control = event.target.closest(mobile.matches
+      ? "[data-story], [data-copy]"
+      : "[data-story], [data-copy], [data-filter]");
     if (!control) return;
     release();
     const mobileTool = mobile.matches && control.matches(".n-tools a, .n-tools button");
@@ -252,18 +259,12 @@
       const url = host.location.href;
       try {
         await navigator.clipboard.writeText(url);
-        if (mobile.matches) {
-          // Keep the icon and label in place while confirming the copy below them.
-          button.querySelector(".n-copy-status")?.remove();
-          const status = document.createElement("span");
-          status.className = "n-copy-status";
-          status.textContent = "Link copied";
-          button.append(status);
-          setTimeout(() => status.remove(), 1800);
-        } else {
-          button.textContent = "Link copied";
-          setTimeout(() => { button.innerHTML = icon("copy") + " Copy link"; }, 1800);
-        }
+        if (!button.isConnected) return;
+        clearTimeout(copyTimer);
+        button.textContent = "Link copied";
+        copyTimer = setTimeout(() => {
+          button.innerHTML = icon("copy") + " Copy link";
+        }, 1800);
       } catch {
         window.prompt("Copy this article link", url);
       }
