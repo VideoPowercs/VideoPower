@@ -54,13 +54,14 @@ html[data-section-page="news"] body main > #vp-news {
 }
 #vp-news :is(.n-card,.n-feature)::before { position:absolute; content:""; inset:var(--rim); background:#19191c; z-index:-1;
   clip-path:polygon(var(--inner-cut) 0,100% 0,100% calc(100% - var(--inner-cut)),calc(100% - var(--inner-cut)) 100%,0 100%,0 var(--inner-cut)); }
-#vp-news :is(.n-card,.n-feature):focus-visible { background:var(--gold) }
+#vp-news :is(.n-card,.n-feature):focus-visible { background:var(--active-edge,var(--gold)) }
 /* Stacked News layout for narrow screens. */
 #vp-news .n-feature, #vp-news .n-feature ~ :is(.n-bar,.n-grid) {
   width:min(100%,900px); margin-inline:auto;
 }
-#vp-news .n-feature { --edge:#80501f; --cut:23px; flex-direction:column }
-#vp-news .n-feature::before { background:linear-gradient(110deg,#161519 26%,#322011 100%) }
+/* Match the Videos card frame at rest and on hover. */
+#vp-news .n-feature { --edge:rgba(255,162,0,.72); --active-edge:#ffa200; --cut:23px; flex-direction:column }
+#vp-news .n-feature::before { background:#151518 }
 #vp-news .n-lead { width:100%; padding:12px clamp(28px,3vw,42px) 36px; position:relative; z-index:2; container-type:inline-size }
 #vp-news .n-kicker, #vp-news .n-category { display:flex; align-items:center; gap:8px; color:var(--gold); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
 #vp-news .n-lead h2 {
@@ -140,7 +141,7 @@ html[data-section-page="news"] body main > #vp-news {
 }
 #vp-news .n-tools :is(a,button) { transition:color .14s ease }
 @media(hover:hover) {
-  #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) { background:var(--gold) }
+  #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) { background:var(--active-edge,var(--gold)) }
   #vp-news .n-feature:hover:where(:not(.is-news-held,.is-news-released)) .n-cta,
   .missing-message .missing-home:hover { background:#ffc040 }
   #vp-news .n-tabs button:hover:where(:not(.is-news-held,.is-news-released)), #vp-news .n-tools :is(a,button):hover:where(:not(.is-news-held,.is-news-released)) { color:var(--gold); border-color:var(--gold) }
