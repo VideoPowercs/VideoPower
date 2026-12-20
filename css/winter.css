@@ -6,8 +6,14 @@
   }
   html[data-winter] :is(.main-header .logo-link, #footer-header-brand) {
     position: relative !important;
+    isolation: isolate;
     --vp-mark-width: 50px;
     --vp-word-start: 57px;
+  }
+  /* The mobile menu raises every .logo to 1210. Keep both marks
+     below their snow inside each brand's own stacking context. */
+  html[data-winter] :is(.main-header .logo-link, #footer-header-brand) > .vp-logo-mark {
+    z-index: 0 !important;
   }
   @media (max-width: 860px) {
     html[data-winter] :is(.main-header .logo-link, #footer-header-brand) {
@@ -37,6 +43,27 @@
     right: 0 !important;
     aspect-ratio: 1074 / 92;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1074 92'%3E%3Cpath fill='%2379c5e9' d='M13 18Q23 3 55 6T112 6Q142 0 176 7Q193 10 212 6T275 10L283 16Q259 22 230 18T174 18L169 31L164 18Q133 15 111 19T71 17L65 28L60 17Q37 21 13 18ZM325 16Q344 3 390 6T474 7Q509 0 528 7T601 7Q624 2 660 9L675 17Q654 21 625 18T566 18L558 30L554 18Q500 14 460 19T392 18L388 28L382 18Q344 22 325 16ZM732 18Q753 2 806 6T882 6Q921 0 965 7T1010 5Q1053 1 1061 17Q1045 21 1005 18L999 30L994 18Q956 14 915 18T844 17L839 27L833 17Q797 22 765 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 15Q23 1 55 4T112 4Q142 0 176 5Q193 8 212 4T275 8L283 13Q235 17 200 13T110 14Q77 11 13 15ZM325 13Q344 0 390 4T474 5Q509 0 528 5T601 5Q632 0 675 14Q628 11 583 15T475 13Q403 16 325 13ZM732 15Q753 0 806 4T882 4Q921 0 965 5T1010 3Q1053 1 1061 14Q1028 15 981 13T876 14Q829 11 732 15Z'/%3E%3C/svg%3E") center/contain no-repeat !important;
+  }
+
+  /* Snow follows the top contours in each transparent 1080 x 607 PNG.
+     The background moves with the original drift and pointer transforms. */
+  html[data-winter] .hero .floating-images img {
+    background: var(--float-snow, none) center / 100% 100% no-repeat !important;
+  }
+  html[data-winter] .hero .floating-images img[src$="floating-knife-new.png"] {
+    --float-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 607' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpath id='snow' d='M267 199Q277 186 297 187Q314 175 340 187C356 186 360 199 386 198Q400 195 417 209Q437 210 451 224L479 241Q487 245 501 247Q532 250 542 283L541 296L470 275L418 239Z M676 345Q692 327 718 338Q734 333 757 354Q788 354 807 399L757 388Z'/%3E%3C/defs%3E%3Cuse href='%23snow' y='4' fill='%23b9daef'/%3E%3Cuse href='%23snow' fill='%23f8fcff'/%3E%3C/svg%3E");
+  }
+  html[data-winter] .hero .floating-images img[src$="floating-gloves-new.png"] {
+    --float-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 607' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpath id='snow' d='M330 213Q338 179 355 167Q361 147 387 137C401 118 431 122 444 139Q455 139 465 153Q482 159 480 193L428 156L392 154Z M514 211Q519 183 536 175Q541 158 559 158C578 140 599 164 605 172Q613 172 625 189Q639 189 650 218L606 207L571 185L548 188Z'/%3E%3C/defs%3E%3Cuse href='%23snow' y='4' fill='%23b9daef'/%3E%3Cuse href='%23snow' fill='%23f8fcff'/%3E%3C/svg%3E");
+  }
+  html[data-winter] .hero .floating-images img[src$="floating-awp-new.png"] {
+    --float-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 607' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpath id='snow' d='M144 230Q155 214 183 217Q192 207 214 213C240 206 248 219 265 220Q292 212 307 225Q324 223 335 248Z M545 209Q547 188 565 189C584 176 607 191 611 199Q637 195 647 224L611 229Z M684 228Q691 210 715 212Q736 195 760 209Q776 208 782 234Z M844 292Q865 272 884 279Q903 261 931 280Q951 274 971 307L943 307Z'/%3E%3C/defs%3E%3Cuse href='%23snow' y='4' fill='%23b9daef'/%3E%3Cuse href='%23snow' fill='%23f8fcff'/%3E%3C/svg%3E");
+  }
+  html[data-winter] .hero .floating-images img[src$="floating-m4a4-new.png"] {
+    --float-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 607' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpath id='snow' d='M264 201Q272 183 290 185C311 169 339 182 345 189Q373 185 394 216Z M430 225Q448 202 474 210C493 195 523 204 535 216Q552 214 560 235Z M689 270Q705 253 728 255Q748 239 774 251Q791 244 814 263C830 259 840 268 849 285Z M865 284Q873 269 887 271Q915 259 923 293Z'/%3E%3C/defs%3E%3Cuse href='%23snow' y='4' fill='%23b9daef'/%3E%3Cuse href='%23snow' fill='%23f8fcff'/%3E%3C/svg%3E");
+  }
+  html[data-winter] .hero .floating-images img[src$="floating-ak47-new.png"] {
+    --float-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 607' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpath id='snow' d='M221 238Q228 222 243 222C260 209 287 220 296 239Z M320 221Q330 194 353 198Q369 181 389 193Q417 178 439 192C455 190 459 200 472 210L401 216Z M487 211Q499 193 521 196Q548 175 571 209Z M592 223Q605 208 629 211Q656 193 677 204C696 193 727 206 738 229Z M818 260Q833 243 850 245Q874 226 889 240Q906 238 916 263Z'/%3E%3C/defs%3E%3Cuse href='%23snow' y='4' fill='%23b9daef'/%3E%3Cuse href='%23snow' fill='%23f8fcff'/%3E%3C/svg%3E");
   }
 
   /* Corner banks start at the left. Free-standing drifts taper at both ends. */
