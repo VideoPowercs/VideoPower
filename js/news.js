@@ -203,7 +203,8 @@
     }
     wasNews = true;
     if (!stories) {
-      root.innerHTML = '<p role="status">Loading news…</p>';
+      root.replaceChildren();
+      root.setAttribute("aria-busy", "true");
       try {
         loading ??= fetch("/news-stories.json?v=winter-news-20").then(r => {
           if (!r.ok) throw new Error("Cannot load news");
@@ -215,6 +216,8 @@
         if (!wasNews) return;
         root.innerHTML = '<p role="alert">Could not load news. <button data-retry>Try again</button></p>';
         return;
+      } finally {
+        root.removeAttribute("aria-busy");
       }
     }
     if (!wasNews) return;

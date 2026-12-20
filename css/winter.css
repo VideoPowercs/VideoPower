@@ -153,17 +153,14 @@
 
   /* Only the panel gets snow. Leave both story illustrations untouched. */
   #vp-news .n-feature {
-    --snow-layout: var(--snow-ridge) 6% top / 26% 25px no-repeat,
-                   var(--snow-dust) 37% top / 10% 12px no-repeat;
+    --snow-layout: var(--snow-powder) 15% top / 58% 17px no-repeat;
+  }
+  html[data-winter-art] #vp-news .n-feature::after {
+    inset:var(--rim) !important;
+    transform:scaleY(-1) !important;
   }
   #vp-news .n-card {
     --snow-side: -1;
     --snow-layout: var(--snow-bank) left top / 49% 18px no-repeat;
-  }
-  @media (max-width: 700px) {
-    #vp-news .n-feature {
-      --snow-layout: var(--snow-powder) 15% top / 58% 17px no-repeat;
-    }
-    html[data-winter-art] #vp-news .n-feature::after { transform: scaleY(-1) !important; }
   }
 }

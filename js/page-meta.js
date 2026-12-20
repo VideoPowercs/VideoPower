@@ -10,15 +10,15 @@
       "description": "Read the latest VideoPowerCodes news, including site updates, new features and changes to Bonuses, Videos and Giveaways."
     },
     "/bonuses/": {
-      "title": "CS2 Bonuses | VideoPowerCodes",
+      "title": "Bonuses | VideoPowerCodes",
       "description": "Compare CS2 offers from Hellcase, SkinBaron and Skin.Club. See what each offer includes and how to use code VIDEOPOWER."
     },
     "/videos/": {
-      "title": "CS2 Videos | VideoPowerCodes",
+      "title": "Videos | VideoPowerCodes",
       "description": "Watch the latest CS2 videos from VideoPower 2, including match highlights, clutch plays and standout moments from pro players."
     },
     "/giveaways/": {
-      "title": "CS2 Skin Giveaways | VideoPowerCodes",
+      "title": "Giveaways | VideoPowerCodes",
       "description": "Browse CS2 skin giveaways from VideoPower and Hellcase. Check the prizes and giveaway status, and find winner announcements on X."
     },
     "/news/introducing-arctic-winter-mode/": {
