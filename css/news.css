@@ -111,7 +111,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news :not(.n-arctic) > .n-brand::before { left:auto }
 #vp-news :not(.n-arctic) > .n-brand::after { top:auto; transform:rotate(180deg) }
 #vp-news .n-orbit { display:none }
-#vp-news .n-objects { position:absolute; inset:0; transition:transform .45s cubic-bezier(.16,1,.3,1) }
+#vp-news .n-objects { position:absolute; inset:0 }
 #vp-news .n-art img { display:block; object-fit:contain; position:absolute; left:50%; top:50%; width:52%; height:86%; transform:translate(-50%,-50%) rotate(-7deg); filter:drop-shadow(0 13px 12px #0007); pointer-events:none }
 #vp-news .n-feature .n-art { mask-image:linear-gradient(#000 75%,transparent) }
 #vp-news .n-brand .n-objects { filter:drop-shadow(0 13px 12px #0007) }
@@ -151,7 +151,6 @@ html[data-section-page="news"] body main > #vp-news {
   @media (min-width:861px) {
     #vp-news .n-feature:hover:where(:not(.is-news-held,.is-news-released)) { transform:var(--news-lift) }
   }
-  #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) .n-objects { transform:scale(1.055) }
   #vp-news a:hover:where(:not(.is-news-held,.is-news-released)) :is(.n-cta,.n-bottom) svg { transform:translateX(4px) }
 }
 /* Freeze the current hover frame, including an in-progress transition. */
@@ -161,7 +160,6 @@ html[data-section-page="news"] body main > #vp-news {
   background-color:var(--held-edge);
   transform:var(--held-transform);
 }
-#vp-news .is-news-held .n-objects { transform:var(--held-art) }
 #vp-news .n-feature.is-news-held .n-cta { background-color:var(--held-cta) }
 #vp-news a.is-news-held :is(.n-cta,.n-bottom) svg { transform:var(--held-arrow) }
 @media(min-width:861px) {

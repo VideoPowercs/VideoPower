@@ -133,7 +133,6 @@
     if (control.matches(".n-feature, .n-card")) {
       capture("--held-edge", control, "backgroundColor");
       capture("--held-transform", control, "transform");
-      capture("--held-art", control.querySelector(".n-objects"), "transform");
       capture("--held-cta", control.querySelector(".n-cta"), "backgroundColor");
       capture("--held-arrow", control.querySelector(".n-cta svg, .n-bottom svg"), "transform");
     } else {
