@@ -31,18 +31,34 @@
   html[data-winter-art] .vp-aurora::before {
     content: "";
     position: absolute;
-    inset: -14%;
+    /* Keep the original 128% sky and motion independent of the extra paint
+       area. Rotation needs space on the opposite axis, plus 3 blur radii. */
+    --sky-w: 128vw;
+    --sky-h: 128vh;
+    inset: calc(-9% - 8vw - 56px) calc(-9% - 8vh - 56px);
     background:
-      radial-gradient(ellipse 66% 40% at 20% 0%, transparent 50%, #62f5db19 82%, transparent 100%),
-      radial-gradient(ellipse 80% 47% at 83% 7%, transparent 50%, #528aff20 79%, transparent 100%),
-      radial-gradient(ellipse at 38% 25%, #2193df26, transparent 53%),
-      radial-gradient(ellipse at 90% 51%, #6545ba17, transparent 52%);
+      radial-gradient(ellipse calc(.66 * var(--sky-w)) calc(.40 * var(--sky-h))
+        at calc(50% - .30 * var(--sky-w)) calc(50% - .50 * var(--sky-h)), transparent 50%, #62f5db19 82%, transparent 100%),
+      radial-gradient(ellipse calc(.80 * var(--sky-w)) calc(.47 * var(--sky-h))
+        at calc(50% + .33 * var(--sky-w)) calc(50% - .43 * var(--sky-h)), transparent 50%, #528aff20 79%, transparent 100%),
+      radial-gradient(ellipse calc(.877 * var(--sky-w)) calc(1.061 * var(--sky-h))
+        at calc(50% - .12 * var(--sky-w)) calc(50% - .25 * var(--sky-h)), #2193df26, transparent 53%),
+      radial-gradient(ellipse calc(1.273 * var(--sky-w)) calc(.721 * var(--sky-h))
+        at calc(50% + .40 * var(--sky-w)) calc(50% + .01 * var(--sky-h)), #6545ba17, transparent 52%);
     filter: blur(18px);
     animation: vp-northern-light 19s ease-in-out infinite alternate;
   }
+  @supports (width: 1cqw) {
+    .vp-aurora { container-type: size; }
+    html[data-winter-art] .vp-aurora::before {
+      --sky-w: 128cqw;
+      --sky-h: 128cqh;
+      inset: calc(-9% - 8cqw - 56px) calc(-9% - 8cqh - 56px);
+    }
+  }
   @keyframes vp-northern-light {
-    from { transform: translate3d(-4%, -3%, 0) rotate(-6deg); }
-    to { transform: translate3d(5%, 6%, 0) rotate(7deg); }
+    from { transform: translate3d(calc(-.04 * var(--sky-w)), calc(-.03 * var(--sky-h)), 0) rotate(-6deg); }
+    to { transform: translate3d(calc(.05 * var(--sky-w)), calc(.06 * var(--sky-h)), 0) rotate(7deg); }
   }
   @keyframes vp-snow-turn { to { rotate: 360deg; } }
 
