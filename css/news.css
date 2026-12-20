@@ -90,6 +90,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news h3 { margin:10px 0; font-size:clamp(22px,1.8vw,27px); line-height:1.18 }
 #vp-news .n-info p { margin-bottom:22px; font-size:16px }
 #vp-news .n-bottom { border-top:1px solid var(--line); padding-top:16px; margin-top:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 8px; font-size:14px; color:var(--muted) }
+#vp-news .n-bottom .n-meta { margin:0; flex-wrap:wrap; gap:8px 14px }
 #vp-news .n-bottom .n-cta { white-space:nowrap }
 /* The redesign cover echoes the clipped VP mark with folded gold corners. */
 #vp-news .n-art {

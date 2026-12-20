@@ -40,8 +40,7 @@
       <div class="n-info">
         <div class="n-category">${escape(story.category)}</div>
         <h3>${escape(story.title)}</h3><p>${escape(story.summary)}</p>
-        <div class="n-bottom"><time datetime="${story.date}">${dateFormat.format(new Date(story.date))}</time>
-        ${readMore}</div>
+        <div class="n-bottom">${meta(story)}${readMore}</div>
       </div></a>`;
   }
   function filterCards() {
