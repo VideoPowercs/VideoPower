@@ -81,7 +81,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-bar { margin:50px 0 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap }
 #vp-news .n-tabs { display:flex; gap:6px; flex-wrap:wrap }
 #vp-news .n-tabs button, #vp-news [data-retry] { padding:9px 16px; border-radius:6px; border:1px solid var(--line); font-size:14px; font-weight:700; color:var(--muted); background:#19191c; transition:color .2s, border-color .2s }
-#vp-news .n-tabs button { border-width:2px }
+#vp-news .n-tabs button { border-width:2px; text-transform:uppercase }
 #vp-news .n-tabs button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#2b2314 }
 #vp-news .n-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:stretch }
 #vp-news .n-card { flex-direction:column; min-width:0 }
@@ -245,16 +245,29 @@ html[data-section-page="news"] body main > #vp-news {
   #vp-news :is(.n-intro,.n-headline) {
     animation:news-arrive 600ms var(--news-ease) backwards;
   }
+  /* Stagger the four listing sections. Filtering only changes children of the grid. */
   #vp-news .n-feature {
+    --feature-delay:300ms;
     --news-rise:50px;
     --news-scale:.96;
-    animation:news-arrive 750ms var(--news-ease) 80ms backwards;
+    animation:news-arrive 650ms var(--news-ease) var(--feature-delay) backwards;
+  }
+  #vp-news .n-feature ~ .n-bar {
+    --news-rise:22px;
+    animation:news-arrive 480ms var(--news-ease) 650ms backwards;
+  }
+  #vp-news .n-feature ~ .n-grid {
+    --news-rise:32px;
+    animation:news-arrive 560ms var(--news-ease) 900ms backwards;
+  }
+  #vp-news .n-feature ~ :is(.n-bar,.n-grid):has(:focus-visible) {
+    animation-delay:-1s;
   }
   #vp-news .n-feature .n-brand .n-objects {
-    animation:news-logo 850ms var(--news-ease) 120ms backwards;
+    animation:news-logo 750ms var(--news-ease) calc(var(--feature-delay) + 40ms) backwards;
   }
   #vp-news .n-feature .n-cta svg {
-    animation:news-arrow 480ms var(--news-ease) 200ms backwards;
+    animation:news-arrow 480ms var(--news-ease) calc(var(--feature-delay) + 120ms) backwards;
   }
   #vp-news .n-feature.is-news-held,
   #vp-news .n-feature.is-news-held :is(.n-objects,.n-cta svg) {
