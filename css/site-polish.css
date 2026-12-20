@@ -3345,14 +3345,6 @@ html[data-section-page="videos"] body #videos .video-card.video-card--entering.i
     -webkit-backdrop-filter: none !important;
   }
 
-  /* The mobile menu layer is click-through except for its actual controls. */
-  html.mobile-touch-lock body > #main-nav.mobile-nav-layer #bg-particles-control,
-  html.mobile-touch-lock body > #main-nav.mobile-nav-layer #bg-particles-toggle {
-    position: relative !important;
-    z-index: 2 !important;
-    pointer-events: auto !important;
-  }
-
   /* Match every primary navigation label to Home's light gray. */
   html.mobile-touch-lock body .main-header .main-nav > a,
   html.mobile-touch-lock body .main-header .main-nav > a:hover,

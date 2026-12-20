@@ -203,7 +203,7 @@
     if (!stories) {
       root.innerHTML = '<p role="status">Loading news…</p>';
       try {
-        loading ??= fetch("/news-stories.json?v=arctic-news-1").then(r => {
+        loading ??= fetch("/news-stories.json?v=season-1").then(r => {
           if (!r.ok) throw new Error("Cannot load news");
           return r.json();
         });

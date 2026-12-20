@@ -1,11 +1,9 @@
 (() => {
-  const key = 'vp-background-particles';
   const root = document.documentElement;
-  const button = document.getElementById('bg-particles-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 800;
-  let winter = root.hasAttribute('data-winter');
-  let amount = Number(winter);
+  let winter;
+  let amount = 0;
   let cleanup;
 
   const canvas = document.createElement('canvas');
@@ -31,8 +29,6 @@
     winter = enabled;
     if (winter) addFrost();
     root.toggleAttribute('data-winter', winter);
-    button.setAttribute('aria-pressed', String(winter));
-    button.setAttribute('aria-label', 'Arctic Winter');
     if (!animate || reduced.matches) amount = Number(winter);
     if (!winter && root.hasAttribute('data-winter-art')) {
       cleanup = setTimeout(() => {
@@ -42,14 +38,30 @@
     }
   }
 
-  button.addEventListener('click', () => {
-    setWinter(!winter);
-    try { localStorage.setItem(key, winter ? 'snow' : 'orange'); } catch {}
+  // One season for all visitors, regardless of device time zone or old toggle settings.
+  const riga = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Riga', month: 'numeric', day: 'numeric'
   });
-  addEventListener('storage', event => {
-    if (event.key === key || event.key === null) setWinter(event.newValue === 'snow');
+  const hour = 60 * 60 * 1000;
+  let seasonTimer;
+  function syncSeason() {
+    const now = Date.now();
+    const parts = riga.formatToParts(now);
+    const month = Number(parts.find(p => p.type === 'month').value);
+    const day = Number(parts.find(p => p.type === 'day').value);
+    const enabled = month === 12 || (month === 1 && day <= 3);
+    if (enabled !== winter) setWinter(enabled, winter !== undefined);
+
+    // Riga midnight is on a UTC hour boundary, including across DST changes.
+    clearTimeout(seasonTimer);
+    seasonTimer = setTimeout(syncSeason, hour - (now % hour));
+  }
+  syncSeason();
+  addEventListener('pageshow', syncSeason);
+  addEventListener('focus', syncSeason);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncSeason();
   });
-  setWinter(winter, false);
   if (!ctx) return;
 
   let w, h, pixelRatio, amber, snow;

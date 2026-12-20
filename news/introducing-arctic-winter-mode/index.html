@@ -57,13 +57,7 @@
 }
 </script>
 <script defer src="/js/page-meta.js?v=arctic-news-1"></script>
-<script>
-  try {
-    if (localStorage.getItem('vp-background-particles') === 'snow') {
-      document.documentElement.setAttribute('data-winter', '');
-    }
-  } catch {}
-</script>
+<script defer src="/js/background-particles.js?v=season-1"></script>
 <link rel="stylesheet" href="/css/winter.css?v=snow-2" />
 <style id="vp-background-critical-v159">
   html, html body {
@@ -147,7 +141,7 @@
 </style>
 <link rel="stylesheet" href="/css/mobile-polish.css" />
 <link rel="stylesheet" href="/css/hero-motion.css" />
-<link rel="stylesheet" href="/css/site-polish.css?v=mobile-menu-1" />
+<link rel="stylesheet" href="/css/site-polish.css?v=season-1" />
 <link rel="stylesheet" href="/css/home-news.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap" />
 <style id="vp-final-nav-and-hero-fix-v162">
@@ -671,18 +665,9 @@
   #videos .video-card:is(:hover,:focus-visible,:active,.is-touch-pressed,.is-video-pointer-held) .video-play-button { opacity:1; transform:translate(-50%,-50%) scale(1); }
   #videos .video-card.is-video-pointer-held .video-media img { transform:translate3d(0,0,0) scale(1) !important; }
 </style>
-<style id="vp-particle-control-v235">
+<style id="vp-particle-layer">
   html body::before { background-image: none !important; opacity: 0 !important; }
   #bg-particles-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  #bg-particles-control { position: relative; display:flex; align-items:center; flex: 0 0 auto; z-index: 20; }
-  #bg-particles-toggle { display:flex; align-items:center; justify-content:center; gap:6px; width:auto; height:28px; padding:3px; border:0; border-radius:999px; background:transparent; cursor:pointer; box-shadow:none; }
-  #bg-particles-toggle:hover { background:transparent; }
-  #bg-particles-toggle:focus-visible { outline:2px solid #ffa100; outline-offset:3px; }
-  .bg-particles-switch { width:36px; height:22px; padding:2px; display:flex; align-items:center; border-radius:999px; background:#151518; transition:background .2s ease; }
-  .bg-particles-switch > span { width:18px; height:18px; display:block; border-radius:50%; background:#d5d5d9; transition:transform .2s ease,background .2s ease; }
-  .bg-particles-glyph { color:#d5d5d9; font-size:16px; line-height:1; }
-  #bg-particles-toggle[aria-pressed="true"] .bg-particles-switch { background:#ffa100; }
-  #bg-particles-toggle[aria-pressed="true"] .bg-particles-switch > span { transform:translateX(18px); background:#151518; }
 </style>
 <style id="vp-uniform-header-and-giveaway-colors-v1">
   /* Match Bonuses while held, then return to the original neutral color on release. */
@@ -989,7 +974,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/css/news.css?v=story-art-1" />
+<link rel="stylesheet" href="/css/news.css?v=season-1" />
 </head>
 
 <body>
@@ -1039,9 +1024,6 @@
         <a href="/videos/" class="with-divider nav-link--icon" data-section-target="videos" draggable="false"><span class="nav-section-icon nav-section-icon--videos" aria-hidden="true"></span>Videos</a>
         <a href="/giveaways/" class="with-divider nav-link--icon" data-section-target="giveaways" draggable="false"><span class="nav-section-icon nav-section-icon--giveaways" aria-hidden="true"></span>Giveaways</a>
         <a href="https://videopower-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer" class="with-divider nav-link--sale nav-link--icon" draggable="false"><span class="nav-section-icon nav-section-icon--merch" aria-hidden="true"></span><span class="merch-label">Merch</span></a>
-        <div id="bg-particles-control">
-          <button id="bg-particles-toggle" type="button" aria-label="Enable snow effect" aria-pressed="false"><span class="bg-particles-glyph" aria-hidden="true">❄</span><span class="bg-particles-switch" aria-hidden="true"><span></span></span></button>
-        </div>
       </nav>
 
     </header>
@@ -1242,10 +1224,10 @@
           <h1>Introducing Arctic Winter Mode</h1>
           <time datetime="2026-12-19">December 19, 2026</time>
           <p>Winter has arrived at VideoPowerCodes! Experience a brand-new seasonal look with Arctic Winter Mode.</p>
-          <h2>A Fresh Winter Look</h2><p>Enjoy a darker blue background, animated northern lights, falling snow, and icy details throughout the website.</p>
-          <h2>Discover the Winter Details</h2><p>From snow-covered cards and frozen edges to glowing blue accents, every page has received a seasonal touch.</p>
-          <h2>How to Enable Arctic Winter Mode</h2><p>Simply click the snowflake toggle in the header. On mobile, open the navigation menu to find it.</p>
-          <h2>Your Website, Your Choice</h2><p>Switch back to the original design at any time. Your preference is automatically saved for your next visit.</p>
+          <h2>A Fresh Winter Look</h2><p>Snowflakes take the place of the usual amber particles. The site keeps its familiar colors and layout.</p>
+          <h2>Discover the Winter Details</h2><p>Look for snow along the tops of the floating items on Home, on the VP logos, and on cards across the site.</p>
+          <h2>When Does Winter Edition Start?</h2><p>Winter Edition turns on automatically every December 1 at midnight Riga time and stays on through January 3.</p>
+          <h2>Back to Amber</h2><p>At midnight on January 4 in Riga, the snow clears and the amber particles return. If you’re already on the site, you’ll see the change without refreshing the page.</p>
           <p><strong>Enjoy the winter season with VideoPowerCodes!</strong></p>
         </article></noscript>
       </section>
@@ -1302,9 +1284,8 @@
     </footer>
   </div>
 
-<script src="/js/news.js?v=arctic-news-2" defer></script>
+<script src="/js/news.js?v=season-1" defer></script>
 <script src="/js/script.js?v=arctic-1"></script>
-<script src="/js/background-particles.js?v=snow-1"></script>
 <script src="/js/hero-motion.js"></script>
   <script src="/js/site-interactions.js?v=explore-2"></script>
 
