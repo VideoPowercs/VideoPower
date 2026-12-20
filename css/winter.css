@@ -1,68 +1,5 @@
-/* Load this layer first so seasonal colors can override the existing
-   important declarations without changing the site's interaction rules. */
-@property --vp-ice {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
+/* Snow is decorative. All surfaces and interaction colors use the base theme. */
 @layer vp-winter {
-  html[data-winter] {
-    --vp-winter-text: 100%;
-    --ice: #80d4ff;
-    --ice-light: #d3f4ff;
-    --ice-pressed: #57acde;
-  }
-  html[data-winter-art], html[data-winter-art] body {
-    transition: background-color .8s ease !important;
-  }
-  html[data-winter], html[data-winter] body {
-    background-color: #0b111c !important;
-  }
-  .vp-aurora {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    overflow: hidden;
-    pointer-events: none !important;
-    opacity: 0;
-    transition: opacity .8s ease;
-  }
-  html[data-winter] .vp-aurora { opacity: 1; }
-  html[data-winter-art] .vp-aurora::before {
-    content: "";
-    position: absolute;
-    /* Keep the original 128% sky and motion independent of the extra paint
-       area. Rotation needs space on the opposite axis, plus 3 blur radii. */
-    --sky-w: 128vw;
-    --sky-h: 128vh;
-    inset: calc(-9% - 8vw - 56px) calc(-9% - 8vh - 56px);
-    background:
-      radial-gradient(ellipse calc(.66 * var(--sky-w)) calc(.40 * var(--sky-h))
-        at calc(50% - .30 * var(--sky-w)) calc(50% - .50 * var(--sky-h)), transparent 50%, #62f5db19 82%, transparent 100%),
-      radial-gradient(ellipse calc(.80 * var(--sky-w)) calc(.47 * var(--sky-h))
-        at calc(50% + .33 * var(--sky-w)) calc(50% - .43 * var(--sky-h)), transparent 50%, #528aff20 79%, transparent 100%),
-      radial-gradient(ellipse calc(.877 * var(--sky-w)) calc(1.061 * var(--sky-h))
-        at calc(50% - .12 * var(--sky-w)) calc(50% - .25 * var(--sky-h)), #2193df26, transparent 53%),
-      radial-gradient(ellipse calc(1.273 * var(--sky-w)) calc(.721 * var(--sky-h))
-        at calc(50% + .40 * var(--sky-w)) calc(50% + .01 * var(--sky-h)), #6545ba17, transparent 52%);
-    filter: blur(18px);
-    animation: vp-northern-light 19s ease-in-out infinite alternate;
-  }
-  @supports (width: 1cqw) {
-    .vp-aurora { container-type: size; }
-    html[data-winter-art] .vp-aurora::before {
-      --sky-w: 128cqw;
-      --sky-h: 128cqh;
-      inset: calc(-9% - 8cqw - 56px) calc(-9% - 8cqh - 56px);
-    }
-  }
-  @keyframes vp-northern-light {
-    from { transform: translate3d(calc(-.04 * var(--sky-w)), calc(-.03 * var(--sky-h)), 0) rotate(-6deg); }
-    to { transform: translate3d(calc(.05 * var(--sky-w)), calc(.06 * var(--sky-h)), 0) rotate(7deg); }
-  }
-  @keyframes vp-snow-turn { to { rotate: 360deg; } }
-
-
   /* The same cap is used on the News illustration and both VP marks. */
   html[data-winter], #vp-news .n-arctic .n-objects {
     --vp-snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%2378c6e7' d='M13 21L31 1H169L186 19Q178 20 169 16T146 14Q133 17 130 13Q128 12 127 21Q124 30 121 18Q120 9 99 12Q84 16 62 12Q54 11 51 18Q48 24 46 17Q44 10 28 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 19Q16 10 26 6Q30 0 48 0H155Q178 0 186 17Q168 9 151 12Q138 14 131 11Q126 9 125 17Q124 22 122 15Q120 7 99 10Q84 14 62 10Q53 9 50 15Q48 19 46 13Q41 8 13 19Z'/%3E%3C/svg%3E");
@@ -102,215 +39,104 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1074 92'%3E%3Cpath fill='%2379c5e9' d='M13 18Q23 3 55 6T112 6Q142 0 176 7Q193 10 212 6T275 10L283 16Q259 22 230 18T174 18L169 31L164 18Q133 15 111 19T71 17L65 28L60 17Q37 21 13 18ZM325 16Q344 3 390 6T474 7Q509 0 528 7T601 7Q624 2 660 9L675 17Q654 21 625 18T566 18L558 30L554 18Q500 14 460 19T392 18L388 28L382 18Q344 22 325 16ZM732 18Q753 2 806 6T882 6Q921 0 965 7T1010 5Q1053 1 1061 17Q1045 21 1005 18L999 30L994 18Q956 14 915 18T844 17L839 27L833 17Q797 22 765 17Z'/%3E%3Cpath fill='%23f2fbff' d='M13 15Q23 1 55 4T112 4Q142 0 176 5Q193 8 212 4T275 8L283 13Q235 17 200 13T110 14Q77 11 13 15ZM325 13Q344 0 390 4T474 5Q509 0 528 5T601 5Q632 0 675 14Q628 11 583 15T475 13Q403 16 325 13ZM732 15Q753 0 806 4T882 4Q921 0 965 5T1010 3Q1053 1 1061 14Q1028 15 981 13T876 14Q829 11 732 15Z'/%3E%3C/svg%3E") center/contain no-repeat !important;
   }
 
-  /* Masthead and mobile navigation */
-  html[data-winter] .main-header {
-    background: linear-gradient(175deg, #162e46ed, #0b1729f5 77%) !important;
-    box-shadow: inset 0 1px #b4eaff30 !important;
-  }
-  html[data-winter] #main-nav.mobile-nav-layer.show {
-    background: #0e1c2d !important;
-  }
-  html[data-winter] .bg-particles-glyph {
-    display: inline-block !important;
-    color: var(--ice-light) !important;
-    -webkit-text-fill-color: currentColor !important;
-    animation: vp-snow-turn 16s linear infinite !important;
-  }
-  html[data-winter] .bg-particles-switch {
-    background: var(--ice) !important;
-    box-shadow: 0 0 14px #59caff40 !important;
-  }
-  html[data-winter] .bg-particles-switch > span { background: #10233b !important; }
-  html[data-winter] #bg-particles-toggle:focus-visible { outline-color: var(--ice) !important; }
-
-  html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link) {
-    --nav-press-color: var(--ice) !important;
-  }
-  html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link):not(.is-current-route, [aria-current="page"], [aria-disabled="true"]):is(.is-link-dragging, .is-touch-pressed, [data-pointer-held], :focus-visible),
-  html[data-winter] .hero-explore.is-explore-holding,
-  html[data-winter] .hero-explore.is-explore-holding span,
-  html[data-winter] #vp-news .n-tools .is-news-held {
-    color: var(--ice) !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
-  html[data-winter] :is(#main-nav > a, .footer-social-link) :is(.nav-section-icon, .merch-label, span) {
-    color: inherit !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
-  @media (hover: hover) and (pointer: fine) and (min-width: 861px) {
-    html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link):not(.is-current-route, [aria-current="page"], [aria-disabled="true"], .is-link-drag-settled):hover,
-    html[data-winter] .hero-explore:hover:not(.is-explore-released),
-    html[data-winter] .hero-explore:hover:not(.is-explore-released) span {
-      color: var(--ice) !important;
-      -webkit-text-fill-color: currentColor !important;
-    }
-    html[data-winter] .footer-partnership-email:hover {
-      color: var(--ice-pressed) !important;
-      -webkit-text-fill-color: currentColor !important;
-    }
-  }
-
-  /* The snow line is clipped to the actual letters, including on small screens. */
-  html[data-winter-art] .hero-wordmark {
-    --vp-ice: var(--vp-winter-text, 0%);
-    transition: --vp-ice .8s ease !important;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H160V23Q147 19 135 23T108 24Q104 24 103 29Q101 33 99 28T90 23Q73 19 65 23T42 23Q36 21 31 26T22 26Q19 21 0 23Z'/%3E%3C/svg%3E"),
-      linear-gradient(180deg,#fff 4%,#e0f7ff 23%,#a1e2ff 44%,#80d4ff 85%) !important;
-    background-repeat: repeat-x, no-repeat !important;
-    background-size: 19% 100%, 100% 100% !important;
-    background-position: center !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    background-color: transparent !important;
-    color: color-mix(in srgb, transparent var(--vp-ice), #ffa200) !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
-  html[data-winter] .floating-images img {
-    filter: contrast(1.03) drop-shadow(0 3px 13px #67cbff50) !important;
-  }
-  html[data-winter] :is(.hero-intro-code, .bonuses-heading__code, .videos-title h2 span, .giveaways-heading-accent, #footer-static-code, .footer-partnership-email, #vp-news .n-intro h1 span) {
-    color: var(--ice) !important;
-    -webkit-text-fill-color: currentColor !important;
-  }
-
-  /* Video hover and phone press are distinct so touch cannot stick. */
-  html[data-winter] .video-card__frame {
-    border-color: #80d4ffb8 !important;
-    transition: border-color .2s, box-shadow .2s !important;
-  }
-  html[data-winter] .video-card:is(:focus-visible,.is-video-pointer-held) .video-card__frame {
-    border-color: var(--ice-light) !important;
-    box-shadow: inset 0 0 19px #55bfff42, 0 0 12px #80d4ff36 !important;
-  }
-  html[data-winter] :is(.video-play-button,.video-newest-badge) {
-    background: var(--ice) !important;
-  }
-  html[data-winter] .videos-carousel-arrow {
-    background: #172f46 !important;
-    color: var(--ice-light) !important;
-  }
-  html[data-winter] .videos-carousel-arrow:is(.is-button-held,:focus-visible):not(:disabled) {
-    background: var(--ice) !important;
-    color: #0b111c !important;
-  }
-  @media (hover:hover) and (pointer:fine) {
-    html[data-winter] .video-card:hover .video-card__frame {
-      border-color: var(--ice-light) !important;
-      box-shadow: inset 0 0 19px #55bfff42, 0 0 12px #80d4ff36 !important;
-    }
-    html[data-winter] .videos-carousel-arrow:hover:not(:disabled) {
-      background: var(--ice) !important;
-      color: #0b111c !important;
-    }
-  }
-  html[data-winter] .giveaway-img {
-    filter: drop-shadow(0 2px 10px #8adfff46) !important;
-  }
-
-  /* News feature, article and 404 return link */
-  html[data-winter] #vp-news .n-tabs button[aria-pressed=true] { background: #172f46 !important; }
-  html[data-winter] #vp-news { --gold: var(--ice) !important; }
-  html[data-winter] #vp-news :is(.n-card, .n-feature) { --edge: #4a819f !important; }
-  html[data-winter] #vp-news :is(.n-card, .n-feature)::before {
-    background: linear-gradient(115deg,#101b2a 25%,#163650) !important;
-  }
-  html[data-winter] :is(.missing-message .missing-home, #vp-news .n-cta) {
-    background-color: var(--ice) !important;
-  }
-  @media (hover:hover) and (pointer:fine) {
-    html[data-winter] .missing-message .missing-home:hover,
-    html[data-winter] #vp-news .n-feature:hover:not(.is-news-released) .n-cta {
-      background-color: var(--ice-light) !important;
-    }
-  }
-
-  /* A snow shelf and a faceted corner sprig, shared across the cards. */
+  /* Corner banks start at the left. Free-standing drifts taper at both ends. */
   html[data-winter-art] {
-    --drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 12' preserveAspectRatio='none'%3E%3Cpath fill='%2379c5e9' d='M0 0H360V8Q334 3 315 6T267 5T224 6Q213 7 211 10T206 9Q201 5 188 6T133 7T82 5T35 7T0 8Z'/%3E%3Cpath fill='%23e3f8ff' d='M0 0H360V6Q334 2 315 4T267 3T224 4Q213 5 211 8T206 7Q201 3 188 4T133 5T82 3T35 5T0 6Z'/%3E%3C/svg%3E");
-    --sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%236abbe5' d='M0 0H56L29 5L8 9L5 29L0 56Z'/%3E%3Cpath fill='%23b2e9ff' d='M0 0L13 5L25 25L5 13Z M1 5L8 21L4 36Z M5 1L21 8L36 4Z'/%3E%3Cpath fill='%23f5fcff' d='M0 0L13 5L25 25Z M1 5L8 21L4 36Z M29 10L30.5 15L35 16L30.5 17L29 22L28 17L23 16L28 15Z M12 24L13 27L16 28L13 29L12 32L11 29L8 28L11 27Z'/%3E%3C/svg%3E");
+    --snow-bank: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23b9daef' d='M0 0H200Q191 5 170 5T134 9Q121 11 109 8T82 9Q66 13 55 11Q46 10 43 15C40 22 33 21 31 16Q29 11 22 11Q8 10 0 20Z'/%3E%3Cpath transform='translate(0 -2.6)' fill='%23f8fcff' d='M0 0H200Q191 5 170 5T134 9Q121 11 109 8T82 9Q66 13 55 11Q46 10 43 15C40 22 33 21 31 16Q29 11 22 11Q8 10 0 20Z'/%3E%3C/svg%3E");
+    --snow-ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23b9daef' d='M0 0H200Q192 6 172 6Q160 5 153 10T135 13Q127 11 120 15T105 15Q91 8 79 11T54 9Q49 6 37 7Q11 8 0 0Z'/%3E%3Cpath transform='translate(0 -2.6)' fill='%23f8fcff' d='M0 0H200Q192 6 172 6Q160 5 153 10T135 13Q127 11 120 15T105 15Q91 8 79 11T54 9Q49 6 37 7Q11 8 0 0Z'/%3E%3C/svg%3E");
+    --snow-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23b9daef' d='M0 0H200Q179 4 169 4Q158 3 149 8T124 8Q106 4 92 8Q76 13 70 11Q60 8 48 13Q35 18 23 14Q13 11 9 18Q4 24 0 23Z'/%3E%3Cpath transform='translate(0 -2.6)' fill='%23f8fcff' d='M0 0H200Q179 4 169 4Q158 3 149 8T124 8Q106 4 92 8Q76 13 70 11Q60 8 48 13Q35 18 23 14Q13 11 9 18Q4 24 0 23Z'/%3E%3C/svg%3E");
+    --snow-powder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23b9daef' d='M0 0H200Q194 5 179 6T151 5Q137 4 130 9Q124 14 114 12Q107 10 104 15Q100 19 96 14Q94 11 85 12Q76 13 66 8Q57 5 46 7T20 6Q4 5 0 0Z'/%3E%3Cpath transform='translate(0 -2.6)' fill='%23f8fcff' d='M0 0H200Q194 5 179 6T151 5Q137 4 130 9Q124 14 114 12Q107 10 104 15Q100 19 96 14Q94 11 85 12Q76 13 66 8Q57 5 46 7T20 6Q4 5 0 0Z'/%3E%3C/svg%3E");
+    --snow-slope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23b9daef' d='M0 0H200Q193 3 180 3T155 6Q146 9 129 7T99 10Q90 14 78 11T55 13Q46 17 35 15Q29 14 27 18Q24 23 20 18Q18 14 12 16Q5 17 0 21Z'/%3E%3Cpath transform='translate(0 -2.6)' fill='%23f8fcff' d='M0 0H200Q193 3 180 3T155 6Q146 9 129 7T99 10Q90 14 78 11T55 13Q46 17 35 15Q29 14 27 18Q24 23 20 18Q18 14 12 16Q5 17 0 21Z'/%3E%3C/svg%3E");
+    --snow-dust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23b9daef' d='M0 0H200Q184 8 161 6Q147 4 137 9T115 8Q104 5 93 9Q85 13 75 13Q67 12 60 15Q54 18 50 14Q45 9 33 9Q10 10 0 0Z'/%3E%3Cpath transform='translate(0 -2.6)' fill='%23f8fcff' d='M0 0H200Q184 8 161 6Q147 4 137 9T115 8Q104 5 93 9Q85 13 75 13Q67 12 60 15Q54 18 50 14Q45 9 33 9Q10 10 0 0Z'/%3E%3C/svg%3E");
   }
-  .vp-frost, html[data-winter-art] .video-card__frame::before,
-  html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
+
+  /* Videos and News can be rebuilt after a route or filter change. */
+  html[data-winter-art] #vp-news .n-card .n-info { position: relative; }
+  html[data-winter-art] .vp-frost,
+  html[data-winter-art] .video-card__frame::before,
+  html[data-winter-art] #vp-news .n-feature::after,
+  html[data-winter-art] #vp-news .n-card .n-info::before {
     content: "" !important;
     display: block !important;
     position: absolute !important;
+    inset: 0 !important;
     pointer-events: none !important;
     user-select: none !important;
-    z-index: 45 !important;
-    inset: 0 !important;
     border-radius: inherit !important;
-    overflow: hidden !important;
-    opacity: 0 !important;
+    z-index: 45 !important;
+    background: var(--snow-layout) !important;
+    transform: scaleX(var(--snow-side, 1)) !important;
+    opacity: var(--snow-opacity, 0) !important;
     transition: opacity .8s ease !important;
   }
-  html[data-winter] .vp-frost, html[data-winter] .video-card__frame::before,
-  html[data-winter] #vp-news :is(.n-card, .n-feature)::after {
-    opacity: .9 !important;
-  }
+  html[data-winter] { --snow-opacity: 1; }
   @starting-style {
-    html[data-winter] .vp-frost, html[data-winter] .video-card__frame::before,
-    html[data-winter] #vp-news :is(.n-card, .n-feature)::after { opacity: 0 !important; }
+    html[data-winter] .vp-frost,
+    html[data-winter] .video-card__frame::before,
+    html[data-winter] #vp-news .n-feature::after,
+    html[data-winter] #vp-news .n-card .n-info::before { opacity: 0 !important; }
   }
-  .main-header > .vp-frost {
-    inset: auto 2% 0 !important;
-    height: 10px !important;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 245 12' preserveAspectRatio='none'%3E%3Cpath fill='%2384d9ff' opacity='.64' d='M0 1L18 0L23 2L25 9L28 2L31 5L33 2L47 1L52 3L55 7L57 2L87 1L113 2L119 1L121 5L123 2L127 3L130 12L133 2L141 1L157 2L164 6L166 2L198 1L219 2L222 7L224 2L245 1V0H0Z'/%3E%3Cpath fill='%23efffff' d='M23 1L25 9L26 1Z M127 2L130 12V2Z M219 2L222 7V2Z'/%3E%3C/svg%3E") center top / 245px 100% repeat-x,
-      linear-gradient(#83dcff1c,transparent);
-    mask-image: linear-gradient(90deg, transparent, black 6%, #0007 38%, #0004 64%, black 94%, transparent);
-  }
-  .bonus-reward-card > .vp-frost {
-    background: var(--drift) center top / 100% 11px no-repeat,
-      var(--sprig) left top / 42px 42px no-repeat,
-      radial-gradient(ellipse at 2% 0, #9ddfff24, transparent 34%);
-  }
-  .giveaway-card > .vp-frost {
-    background:
-      var(--sprig) left top / 44px 44px no-repeat,
-      linear-gradient(135deg,#bdecff44,transparent 11% 89%,#bdecff38);
-  }
-  .giveaway-card > .vp-frost::after, .bonus-reward-card > .vp-frost::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 auto;
-    width: 42px;
-    height: 42px;
-    transform: rotate(180deg);
-    background: var(--sprig) center/contain no-repeat;
-  }
-  html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
-    /* Keep the frost on the panel behind the illustration. */
-    z-index: -1 !important;
-    background: var(--sprig) left top / 50px 50px no-repeat,
-      linear-gradient(45deg,#bdecff38,transparent 11% 89%,#bdecff38) !important;
-    transform: scaleX(-1) !important;
-  }
-  html[data-winter-art] .video-card__frame::before {
-    background: var(--drift) center top / 100% 9px no-repeat !important;
-  }
-  .main-footer > .vp-frost {
-    inset: 0 0 auto !important;
-    height: 8px !important;
-    background: var(--drift) center top / 460px 7px repeat-x;
-    mask-image: linear-gradient(90deg, #0003, #000a 20%, #0006 52%, #000a 80%, #0003);
-  }
-
-  @media (max-width:860px), (pointer:coarse) {
-    html[data-winter] :is(#main-nav > a, .footer-nav-link, .footer-social-link):not([data-pointer-held], .is-link-dragging, .is-touch-pressed, :focus-visible) {
-      color: #bdbdc2 !important;
-      -webkit-text-fill-color: currentColor !important;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    html[data-winter-art], html[data-winter-art] body, html[data-winter-art] .hero-wordmark, .vp-aurora, .vp-frost,
+    html[data-winter-art] .vp-frost,
     html[data-winter-art] .video-card__frame::before,
-    html[data-winter-art] #vp-news :is(.n-card, .n-feature)::after {
-      transition: none !important;
+    html[data-winter-art] #vp-news .n-feature::after,
+    html[data-winter-art] #vp-news .n-card .n-info::before { transition: none !important; }
+  }
+
+  /* Keep the Hellcase tag and Latest badge clear. */
+  .bonus-reward-card { --snow-layout: var(--snow-bank) left top / 53% 24px no-repeat; }
+  .bonus-reward-card--skinbaron {
+    --snow-side: -1;
+    --snow-layout: var(--snow-cap) left top / 42% 23px no-repeat,
+                   var(--snow-dust) 83% top / 22% 12px no-repeat;
+  }
+  .bonus-reward-card--skinclub {
+    --snow-layout: var(--snow-ridge) 38% top / 57% 21px no-repeat,
+                   var(--snow-slope) left top / 16% 12px no-repeat;
+  }
+  .giveaway-card {
+    --snow-side: -1;
+    --snow-layout: var(--snow-slope) left top / 47% 20px no-repeat,
+                   var(--snow-powder) 78% top / 31% 14px no-repeat;
+  }
+  .giveaway-card--midnight {
+    --snow-side: 1;
+    --snow-layout: var(--snow-cap) left top / 34% 19px no-repeat,
+                   var(--snow-dust) 63% top / 36% 16px no-repeat;
+  }
+
+  .video-card:nth-child(5n+1) {
+    --snow-side: -1;
+    --snow-layout: var(--snow-bank) left top / 48% 21px no-repeat;
+  }
+  .video-card:nth-child(5n+2) {
+    --snow-layout: var(--snow-slope) left top / 35% 19px no-repeat,
+                   var(--snow-dust) 72% top / 29% 14px no-repeat;
+  }
+  .video-card:nth-child(5n+3) {
+    --snow-layout: var(--snow-powder) 60% top / 65% 22px no-repeat;
+  }
+  .video-card:nth-child(5n+4) {
+    --snow-side: -1;
+    --snow-layout: var(--snow-cap) left top / 36% 18px no-repeat,
+                   var(--snow-ridge) 87% top / 35% 16px no-repeat;
+  }
+  .video-card:nth-child(5n) {
+    --snow-layout: var(--snow-bank) left top / 60% 19px no-repeat;
+  }
+
+  /* Only the panel gets snow. Leave both story illustrations untouched. */
+  #vp-news .n-feature {
+    --snow-layout: var(--snow-ridge) 6% top / 26% 25px no-repeat,
+                   var(--snow-dust) 37% top / 10% 12px no-repeat;
+  }
+  #vp-news .n-card {
+    --snow-side: -1;
+    --snow-layout: var(--snow-bank) left top / 49% 18px no-repeat;
+  }
+  @media (max-width: 700px) {
+    #vp-news .n-feature {
+      --snow-layout: var(--snow-powder) 15% top / 58% 17px no-repeat;
     }
-    html[data-winter-art] .vp-aurora::before, html[data-winter] .bg-particles-glyph {
-      animation: none !important;
-    }
+    html[data-winter-art] #vp-news .n-feature::after { transform: scaleY(-1) !important; }
   }
 }

@@ -8,19 +8,17 @@
   let amount = Number(winter);
   let cleanup;
 
-  const light = document.createElement('div');
-  light.className = 'vp-aurora';
   const canvas = document.createElement('canvas');
   canvas.id = 'bg-particles-layer';
-  for (const layer of [light, canvas]) layer.setAttribute('aria-hidden', 'true');
-  document.body.prepend(light, canvas);
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
 
   // Decorative children leave the existing hover layers and hit targets intact.
   function addFrost() {
     if (root.hasAttribute('data-winter-art')) return;
     root.setAttribute('data-winter-art', '');
-    document.querySelectorAll('.main-header, .main-footer, .bonus-reward-card, .giveaway-card').forEach(host => {
+    document.querySelectorAll('.bonus-reward-card, .giveaway-card').forEach(host => {
       const frost = document.createElement('span');
       frost.className = 'vp-frost';
       frost.setAttribute('aria-hidden', 'true');
