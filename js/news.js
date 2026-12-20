@@ -13,6 +13,7 @@
     copy: '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>'
   };
   const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+  const readMore = `<span class="n-cta">READ MORE ${icon("arrow")}</span>`;
   const escape = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   let stories, loading;
   let filter = "All";
@@ -40,7 +41,7 @@
         <div class="n-category">${escape(story.category)}</div>
         <h3>${escape(story.title)}</h3><p>${escape(story.summary)}</p>
         <div class="n-bottom"><time datetime="${story.date}">${dateFormat.format(new Date(story.date))}</time>
-        <span>READ MORE ${icon("arrow")}</span></div>
+        ${readMore}</div>
       </div></a>`;
   }
   function filterCards() {
@@ -64,7 +65,7 @@
         <h2>${escape(featured.title)}</h2>
         <p>${escape(featured.summary)}</p>
         ${meta(featured)}
-        <span class="n-cta">READ MORE ${icon("arrow")}</span>
+        ${readMore}
       </div>
     </a>
     ${stories.length > 1 ? `<div class="n-bar"><h2>Latest <span>News</span></h2>
@@ -134,7 +135,7 @@
       capture("--held-edge", control, "backgroundColor");
       capture("--held-transform", control, "transform");
       capture("--held-cta", control.querySelector(".n-cta"), "backgroundColor");
-      capture("--held-arrow", control.querySelector(".n-cta svg, .n-bottom svg"), "transform");
+      capture("--held-arrow", control.querySelector(".n-cta svg"), "transform");
     } else {
       capture("--held-color", control, "color");
       if (control.matches("[data-filter]")) {

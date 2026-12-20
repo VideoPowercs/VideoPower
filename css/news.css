@@ -77,7 +77,7 @@ html[data-section-page="news"] body main > #vp-news {
   display:inline-flex; gap:18px; align-items:center; background:var(--gold, #ffb000); color:#131315;
   font:800 15px/1.5 Arial,Helvetica,sans-serif; padding:13px 22px; border-radius:6px; transition:background .2s;
 }
-#vp-news .n-cta svg, #vp-news .n-bottom svg { transition:transform .25s }
+#vp-news .n-cta svg { transition:transform .25s }
 #vp-news .n-bar { margin:50px 0 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap }
 #vp-news .n-tabs { display:flex; gap:6px; flex-wrap:wrap }
 #vp-news .n-tabs button, #vp-news [data-retry] { padding:9px 16px; border-radius:6px; border:1px solid var(--line); font-size:14px; font-weight:700; color:var(--muted); background:#19191c; transition:color .2s, border-color .2s }
@@ -89,8 +89,8 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-info { padding:23px; flex:1; display:flex; flex-direction:column; align-items:stretch }
 #vp-news h3 { margin:10px 0; font-size:clamp(22px,1.8vw,27px); line-height:1.18 }
 #vp-news .n-info p { margin-bottom:22px; font-size:16px }
-#vp-news .n-bottom { border-top:1px solid var(--line); padding-top:16px; margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; color:var(--muted) }
-#vp-news .n-bottom span { display:flex; gap:7px; align-items:center; font-weight:700; color:var(--gold) }
+#vp-news .n-bottom { border-top:1px solid var(--line); padding-top:16px; margin-top:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 8px; font-size:14px; color:var(--muted) }
+#vp-news .n-bottom .n-cta { white-space:nowrap }
 /* The redesign cover echoes the clipped VP mark with folded gold corners. */
 #vp-news .n-art {
   position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:2/1;
@@ -141,7 +141,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-tools :is(a,button) { transition:color .14s ease }
 @media(hover:hover) {
   #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) { background:var(--active-edge,var(--gold)) }
-  #vp-news .n-feature:hover:where(:not(.is-news-held,.is-news-released)) .n-cta,
+  #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) .n-cta,
   .missing-message .missing-home:hover { background:#ffc040 }
   #vp-news .n-tabs button:hover:where(:not(.is-news-held,.is-news-released)), #vp-news .n-tools :is(a,button):hover:where(:not(.is-news-held,.is-news-released)) { color:var(--gold); border-color:var(--gold) }
 }
@@ -151,7 +151,7 @@ html[data-section-page="news"] body main > #vp-news {
   @media (min-width:861px) {
     #vp-news .n-feature:hover:where(:not(.is-news-held,.is-news-released)) { transform:var(--news-lift) }
   }
-  #vp-news a:hover:where(:not(.is-news-held,.is-news-released)) :is(.n-cta,.n-bottom) svg { transform:translateX(4px) }
+  #vp-news a:hover:where(:not(.is-news-held,.is-news-released)) .n-cta svg { transform:translateX(4px) }
 }
 /* Freeze the current hover frame, including an in-progress transition. */
 #vp-news .is-news-held, #vp-news .is-news-held * { transition:none !important }
@@ -160,8 +160,8 @@ html[data-section-page="news"] body main > #vp-news {
   background-color:var(--held-edge);
   transform:var(--held-transform);
 }
-#vp-news .n-feature.is-news-held .n-cta { background-color:var(--held-cta) }
-#vp-news a.is-news-held :is(.n-cta,.n-bottom) svg { transform:var(--held-arrow) }
+#vp-news :is(.n-card,.n-feature).is-news-held .n-cta { background-color:var(--held-cta) }
+#vp-news a.is-news-held .n-cta svg { transform:var(--held-arrow) }
 @media(min-width:861px) {
   #vp-news .n-tabs button { user-select:none }
   #vp-news .n-tabs button.is-news-held {
@@ -200,7 +200,7 @@ html[data-section-page="news"] body main > #vp-news {
   #vp-news .n-lead h2 { font-size:clamp(27px,7.8cqi,38px); margin:14px 0 12px }
   #vp-news .n-lead p { max-width:440px; font-size:clamp(16px,1.4vw,18px); line-height:1.55 }
   #vp-news .n-lead .n-meta { margin:16px 0 22px; flex-wrap:wrap }
-  #vp-news .n-lead .n-cta { padding:12px 20px; gap:16px }
+  #vp-news .n-cta { padding:12px 20px; gap:16px }
   #vp-news .n-bar { margin:38px auto 20px }
 
   /* A single result uses a compact row, multiple results keep the grid. */
