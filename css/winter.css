@@ -96,9 +96,12 @@
     transition: opacity .8s ease !important;
   }
   html[data-winter] { --snow-opacity: 1; }
+  /* Use the card's entrance for its snow. Keep the fade when winter ends. */
+  html[data-winter-art][data-winter] .vp-frost,
+  html[data-winter-art][data-winter] .video-card__frame::before {
+    transition: none !important;
+  }
   @starting-style {
-    html[data-winter] .vp-frost,
-    html[data-winter] .video-card__frame::before,
     html[data-winter] #vp-news .n-feature::after,
     html[data-winter] #vp-news .n-card .n-info::before { opacity: 0 !important; }
   }
