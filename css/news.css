@@ -47,27 +47,28 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-intro h1 { color:#fff }
 #vp-news .n-intro p { margin:14px auto 0; max-width:760px; font-size:clamp(15px,1.25vw,18px) }
 #vp-news :is(.n-card,.n-feature) {
-  --cut:16px; --rim:3px; --inner-cut:calc(var(--cut) - .586 * var(--rim)); --edge:#414146; position:relative; isolation:isolate; display:flex; background:var(--edge);
+  --cut:16px; --rim:3px; --inner-cut:calc(var(--cut) - .586 * var(--rim)); --edge:rgba(255,162,0,.72); position:relative; isolation:isolate; display:flex; background:var(--edge);
   clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
   padding:var(--rim); transition:background .22s ease, transform .3s ease;
 }
-#vp-news :is(.n-card,.n-feature)::before { position:absolute; content:""; inset:var(--rim); background:#19191c; z-index:-1;
+#vp-news :is(.n-card,.n-feature)::before { position:absolute; content:""; inset:var(--rim); background:#151518; z-index:-1;
   clip-path:polygon(var(--inner-cut) 0,100% 0,100% calc(100% - var(--inner-cut)),calc(100% - var(--inner-cut)) 100%,0 100%,0 var(--inner-cut)); }
-#vp-news :is(.n-card,.n-feature):focus-visible { background:var(--active-edge,var(--gold)) }
-/* Stacked News layout for narrow screens. */
+#vp-news :is(.n-card,.n-feature):focus-visible { background:var(--gold) }
+/* Both card types share the Videos frame. Keep the covers on opposite sides. */
 #vp-news .n-feature, #vp-news .n-feature ~ :is(.n-bar,.n-grid) {
   width:min(100%,900px); margin-inline:auto;
 }
-/* Match the Videos card frame at rest and on hover. */
-#vp-news .n-feature { --edge:rgba(255,162,0,.72); --active-edge:#ffa200; --cut:23px; flex-direction:column }
-#vp-news .n-feature::before { background:#151518 }
-#vp-news .n-lead { width:100%; padding:12px clamp(28px,3vw,42px) 36px; position:relative; z-index:2; container-type:inline-size }
+#vp-news .n-feature { --cut:23px; --cover-width:49%; flex-direction:row-reverse }
+#vp-news .n-lead {
+  display:flex; flex:1; min-width:0; flex-direction:column; justify-content:center;
+  align-items:flex-start; position:relative; z-index:2; container-type:inline-size;
+}
 #vp-news .n-kicker, #vp-news .n-category { display:flex; align-items:center; gap:8px; color:var(--gold); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
 #vp-news .n-lead h2 {
-  margin:18px 0 14px; font-size:min(4vw,46px); font-size:min(5.5cqi,46px);
-  overflow-wrap:normal; word-break:normal; hyphens:none;
+  margin:14px 0 12px; font-size:clamp(27px,7.8cqi,38px);
+  word-break:normal; hyphens:none;
 }
-#vp-news .n-lead p { max-width:680px; font-size:clamp(16px,1.3vw,18px) }
+#vp-news .n-lead p { max-width:440px; font-size:clamp(16px,1.4vw,18px); line-height:1.55 }
 #vp-news .n-meta, #vp-news .n-meta span { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:14px }
 #vp-news .n-meta { margin:18px 0 26px; gap:14px }
 #vp-news .n-meta time { padding-right:14px; border-right:1px solid #535158; line-height:1 }
@@ -77,7 +78,10 @@ html[data-section-page="news"] body main > #vp-news {
   display:inline-flex; gap:18px; align-items:center; background:var(--gold, #ffb000); color:#131315;
   font:800 15px/1.5 Arial,Helvetica,sans-serif; padding:13px 22px; border-radius:6px; transition:background .2s;
 }
-#vp-news .n-cta svg { transition:transform .25s }
+#vp-news .n-cta {
+  white-space:nowrap; padding:10px 16px; gap:11px; font-size:13px;
+}
+#vp-news .n-cta svg { width:16px; height:16px; transition:transform .25s }
 #vp-news .n-bar { margin:50px 0 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap }
 #vp-news .n-tabs { display:flex; gap:6px; flex-wrap:wrap }
 #vp-news .n-tabs button, #vp-news [data-retry] { padding:9px 16px; border-radius:6px; border:1px solid var(--line); font-size:14px; font-weight:700; color:var(--muted); background:#19191c; transition:color .2s, border-color .2s }
@@ -91,7 +95,6 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-info p { margin-bottom:22px; font-size:16px }
 #vp-news .n-bottom { border-top:1px solid var(--line); padding-top:16px; margin-top:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 8px; font-size:14px; color:var(--muted) }
 #vp-news .n-bottom .n-meta { margin:0; flex-wrap:wrap; gap:8px 14px }
-#vp-news .n-bottom .n-cta { white-space:nowrap }
 /* The redesign cover echoes the clipped VP mark with folded gold corners. */
 #vp-news .n-art {
   position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:2/1;
@@ -114,14 +117,24 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-orbit { display:none }
 #vp-news .n-objects { position:absolute; inset:0 }
 #vp-news .n-art img { display:block; object-fit:contain; position:absolute; left:50%; top:50%; width:52%; height:86%; transform:translate(-50%,-50%) rotate(-7deg); filter:drop-shadow(0 13px 12px #0007); pointer-events:none }
-#vp-news .n-feature .n-art { mask-image:linear-gradient(#000 75%,transparent) }
+#vp-news .n-feature .n-art {
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--inner-cut)),calc(100% - var(--inner-cut)) 100%,0 100%);
+}
+#vp-news .n-feature .n-art, #vp-news .n-card:only-child .n-art {
+  flex:0 0 var(--cover-width); width:var(--cover-width); aspect-ratio:auto;
+  container-type:inline-size;
+  /* The square mark and its snow cap must fit even in tall phone covers. */
+  --mark-size:min(64%, 78cqw);
+}
 #vp-news .n-brand .n-objects { filter:drop-shadow(0 13px 12px #0007) }
 #vp-news .n-brand img {
-  width:auto; height:64%; border-radius:0; filter:none;
+  width:auto; height:var(--mark-size,64%); border-radius:0; filter:none;
   clip-path:polygon(16% 0,84% 0,100% 16%,100% 84%,84% 100%,16% 100%,0 84%,0 16%);
   transform:translate(-50%,-50%) rotate(5deg);
 }
-#vp-news .n-grid:has(> :only-child) { grid-template-columns:minmax(0,588px) }
+#vp-news .n-grid:has(> :only-child) { grid-template-columns:minmax(0,1fr) }
+#vp-news .n-card:only-child { --cover-width:43%; flex-direction:row }
+#vp-news .n-card:only-child .n-info { min-width:0; container-type:inline-size }
 #vp-news .n-body .n-link { display:inline-block; margin-top:14px; color:var(--gold); font-weight:700 }
 #vp-news .n-body .n-link:hover { text-decoration:underline }
 #vp-news .n-reader { width:min(100%,850px); margin:auto }
@@ -141,7 +154,7 @@ html[data-section-page="news"] body main > #vp-news {
 }
 #vp-news .n-tools :is(a,button) { transition:color .14s ease }
 @media(hover:hover) {
-  #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) { background:var(--active-edge,var(--gold)) }
+  #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) { background:var(--gold) }
   #vp-news :is(.n-card,.n-feature):hover:where(:not(.is-news-held,.is-news-released)) .n-cta,
   .missing-message .missing-home:hover { background:#ffc040 }
   #vp-news .n-tabs button:hover:where(:not(.is-news-held,.is-news-released)), #vp-news .n-tools :is(a,button):hover:where(:not(.is-news-held,.is-news-released)) { color:var(--gold); border-color:var(--gold) }
@@ -176,39 +189,14 @@ html[data-section-page="news"] body main > #vp-news {
     width:min(100%,850px);
     margin-inline:auto;
   }
-  /* The feature spans a wider column, with the cover opposite the Latest News image. */
-  #vp-news .n-feature {
-    width:min(100%,1120px);
-    flex-direction:row-reverse;
-  }
-  #vp-news .n-feature .n-art {
-    flex:0 0 49%;
-    width:49%;
-    aspect-ratio:auto;
-    min-height:clamp(314px,29vw,358px);
-    mask-image:none;
-    clip-path:polygon(0 0,100% 0,100% calc(100% - var(--inner-cut)),calc(100% - var(--inner-cut)) 100%,0 100%);
-  }
-  #vp-news .n-lead {
-    display:flex;
-    flex:1;
-    flex-direction:column;
-    justify-content:center;
-    align-items:flex-start;
-    min-width:0;
-    padding:clamp(26px,3vw,40px);
-  }
-  #vp-news .n-lead h2 { font-size:clamp(27px,7.8cqi,38px); margin:14px 0 12px }
-  #vp-news .n-lead p { max-width:440px; font-size:clamp(16px,1.4vw,18px); line-height:1.55 }
+  #vp-news .n-feature { width:min(100%,1120px) }
+  #vp-news .n-feature .n-art { min-height:clamp(314px,29vw,358px) }
+  #vp-news .n-lead { padding:clamp(26px,3vw,40px) }
   #vp-news .n-lead .n-meta { margin:16px 0 22px; flex-wrap:wrap }
-  #vp-news .n-cta { padding:12px 20px; gap:16px }
   #vp-news .n-bar { margin:38px auto 20px }
 
-  /* A single result uses a compact row, multiple results keep the grid. */
-  #vp-news .n-grid:has(> :only-child) { grid-template-columns:minmax(0,1fr) }
-  #vp-news .n-card:only-child { flex-direction:row }
-  #vp-news .n-card:only-child .n-art { flex:0 0 43%; width:43%; aspect-ratio:auto; min-height:210px }
-  #vp-news .n-card:only-child .n-info { min-width:0; padding:24px 26px }
+  #vp-news .n-card:only-child .n-art { min-height:210px }
+  #vp-news .n-card:only-child .n-info { padding:24px 26px }
   #vp-news .n-card:only-child h3 { font-size:clamp(22px,1.7vw,25px) }
   #vp-news .n-card:only-child .n-info p { margin-bottom:16px; line-height:1.55 }
 }
@@ -226,20 +214,46 @@ html[data-section-page="news"] body main > #vp-news {
   #vp-news .n-intro h1 { font-size:clamp(27px,8.4vw,38px) }
   #vp-news .n-intro p { font-size:clamp(13px,3.7vw,15px); line-height:1.62 }
   #vp-news .n-reader h1 { font-size:clamp(28px,9vw,42px) }
+
+  #vp-news .n-feature { --cover-width:41%; --cut:18px }
+  #vp-news .n-card:only-child { --cover-width:38% }
+  #vp-news .n-lead, #vp-news .n-card:only-child .n-info {
+    padding:clamp(16px,3.8vw,28px) clamp(13px,3.6vw,26px);
+    justify-content:center;
+  }
+  #vp-news .n-lead h2 { font-size:clamp(15px,9.6cqi,29px); line-height:1.12; margin:9px 0 }
+  #vp-news .n-card:only-child h3 { font-size:clamp(15px,9cqi,23px); margin:8px 0 }
+  #vp-news :is(.n-card:only-child,.n-feature) p { font-size:clamp(13px,2.4vw,16px); line-height:1.48 }
+  #vp-news .n-card:only-child .n-info p { margin-bottom:12px }
+  #vp-news .n-lead .n-meta { margin:12px 0 14px }
+  #vp-news .n-bottom { padding-top:12px }
+  #vp-news .n-cta { padding:10px 14px; gap:9px; font-size:12px }
+  #vp-news .n-bar { margin:30px 0 16px; gap:10px }
+  #vp-news .n-bar h2 { font-size:clamp(20px,5.6vw,28px) }
+  #vp-news .n-tabs { gap:5px }
+  #vp-news .n-tabs button { padding:8px clamp(8px,2.4vw,14px); font-size:clamp(11px,3vw,13px) }
 }
 @media(max-width:700px) {
-  #vp-news .n-feature { --cut:16px }
-  #vp-news .n-lead { width:100%; padding:8px 22px 26px }
-  #vp-news .n-lead h2 { font-size:min(7vw,33px); font-size:min(9cqi,33px); margin:12px 0 }
-  #vp-news .n-bar { margin:34px 0 20px; gap:16px }
-  #vp-news .n-tabs { width:100%; gap:5px }
-  #vp-news .n-tabs button { flex:auto; padding:10px 5px; font-size:13px }
   #vp-news .n-intro p { max-width:360px }
   #vp-news .n-info { padding:20px }
   #vp-news .n-body p { font-size:17px }
 }
 @media(max-width:620px) {
+  #vp-news .n-feature, #vp-news .n-card:only-child { --cover-width:36%; --cut:15px }
+  #vp-news .n-kicker, #vp-news .n-card .n-category { font-size:10px; letter-spacing:.1em }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta { flex-wrap:wrap; gap:4px 6px }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta :is(time,span) { font-size:clamp(11px,2.9vw,13px) }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta span { gap:4px }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta time { padding-right:6px }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta svg { width:13px; height:13px }
+  #vp-news .n-bottom { margin-top:0 }
   #vp-news .n-grid { grid-template-columns:minmax(0,1fr) }
+}
+
+@media(max-width:365px) {
+  #vp-news .n-feature, #vp-news .n-card:only-child { --cover-width:33% }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta { flex-direction:column; align-items:flex-start }
+  #vp-news :is(.n-lead,.n-bottom) .n-meta time { border:0; padding:0 }
 }
 
 /* Entrance motion uses individual properties so hover and press keep their transforms. */
@@ -342,7 +356,7 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-arctic .n-objects::after {
   content:"";
   position:absolute;
-  top:50%; left:50%; height:64%; aspect-ratio:1;
+  top:50%; left:50%; height:var(--mark-size,64%); aspect-ratio:1;
   transform:translate(-50%,-50%) rotate(5deg);
   background:var(--vp-snow-cap) center/contain no-repeat;
   pointer-events:none;
