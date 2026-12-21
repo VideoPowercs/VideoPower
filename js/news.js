@@ -57,6 +57,7 @@
       if (fresh) card.setAttribute("aria-description", "Unread article");
       else card.removeAttribute("aria-description");
     }
+    if (renderedSlug === "") filterCards();
   }
 
   // The header and the News page share one request, including on direct article visits.
@@ -73,7 +74,7 @@
       .then(items => {
         if (!Array.isArray(items) || !items.length) throw new Error("No news");
         // Refresh a changed list without interrupting an open article.
-        if (renderedSlug === "" && (items.length !== stories.length || items.some((s, i) => s.slug !== stories[i].slug))) {
+        if (renderedSlug === "" && (items.length !== stories.length || items.some((s, i) => s.slug !== stories[i].slug || s.category !== stories[i].category))) {
           renderedSlug = null;
         }
         stories = items;
@@ -105,20 +106,34 @@
       </div></a>`;
   }
   function filterCards() {
-    root.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
-    // Keep matching cards mounted so their snow does not fade in again.
-    root.querySelectorAll(".n-grid > .n-card").forEach(node => {
-      node.hidden = filter !== "All" && node.dataset.category !== filter;
-    });
+    // Count and filter the same set of stories, including the featured one.
+    // Keep matching elements mounted to preserve their snow and hover effects.
+    const counts = new Map([["All", 0], ["Unread", 0]]);
+    for (const card of root.querySelectorAll("a[data-slug]")) {
+      const category = card.dataset.category;
+      const unread = card.hasAttribute("data-unread");
+      counts.set("All", counts.get("All") + 1);
+      counts.set(category, (counts.get(category) || 0) + 1);
+      if (unread) counts.set("Unread", counts.get("Unread") + 1);
+      card.hidden = filter === "Unread" ? !unread : filter !== "All" && category !== filter;
+      if (card.hidden && card.matches(".n-feature")) card.classList.add("n-skip-intro");
+    }
+    for (const button of root.querySelectorAll("[data-filter]")) {
+      const key = button.dataset.filter;
+      button.setAttribute("aria-pressed", String(key === filter));
+      button.querySelector(".n-count").textContent = "(" + (counts.get(key) || 0) + ")";
+    }
+    root.querySelector(".n-empty").hidden = counts.get(filter) !== 0;
   }
   function listing() {
     const featured = stories[0];
-    const categories = ["All", ...new Set(stories.slice(1).map(s => s.category))];
+    const categories = ["All", ...new Set(stories.map(s => s.category)), "Unread"];
+    if (!categories.includes(filter)) filter = "All";
     root.innerHTML = `<div class="n-intro">
       <h1>Read <span>News</span></h1>
       <p>Latest news about VideoPowerCodes.</p>
     </div>
-    <a class="n-feature${theme(featured)}" href="/news/${featured.slug}/" data-slug="${escape(featured.slug)}" data-story draggable="false" target="_top">
+    <a class="n-feature${theme(featured)}" href="/news/${featured.slug}/" data-slug="${escape(featured.slug)}" data-category="${escape(featured.category)}" data-story draggable="false" target="_top">
       ${illustration(featured, true)}
       <div class="n-lead">
         <div class="n-kicker">FEATURED NEWS</div>
@@ -128,12 +143,12 @@
         ${readMore}
       </div>
     </a>
-    ${stories.length > 1 ? `<div class="n-bar"><h2>Latest <span>News</span></h2>
+    <div class="n-bar"><h2>Latest <span>News</span></h2>
       <div class="n-tabs" role="group" aria-label="Filter latest news">
-        ${categories.map(c => `<button type="button" data-filter="${escape(c)}">${escape(c)}</button>`).join("")}
+        ${categories.map(c => `<button type="button" data-filter="${escape(c)}">${escape(c)} <span class="n-count"></span></button>`).join("")}
       </div></div>
-    <div class="n-grid" aria-live="polite">${stories.slice(1).map(card).join("")}</div>` : ""}`;
-    if (stories.length > 1) filterCards();
+    <p class="n-empty" role="status" hidden>You’re all caught up!</p>
+    <div class="n-grid" aria-live="polite">${stories.slice(1).map(card).join("")}</div>`;
   }
 
   function storyLink(url, label) {
