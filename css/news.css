@@ -85,13 +85,11 @@ html[data-section-page="news"] body main > #vp-news {
 #vp-news .n-bar { margin:50px 0 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap }
 #vp-news .n-tabs { display:flex; gap:6px; flex-wrap:wrap }
 #vp-news .n-tabs button, #vp-news [data-retry] { padding:9px 16px; border-radius:6px; border:1px solid var(--line); font-size:14px; font-weight:700; color:var(--muted); background:#19191c; transition:color .2s, border-color .2s }
-#vp-news .n-tabs button { border-width:2px; text-transform:uppercase; color:var(--gold); white-space:nowrap }
-#vp-news .n-count { font-size:.85em; font-variant-numeric:tabular-nums; opacity:.88 }
-#vp-news .n-empty { padding:24px 0; text-align:center }
+#vp-news .n-tabs button { border-width:2px; text-transform:uppercase; color:var(--gold) }
 #vp-news .n-tabs button[aria-pressed=true] { border-color:var(--gold); background:#2b2314 }
 #vp-news .n-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:stretch }
 #vp-news .n-card { flex-direction:column; min-width:0 }
-#vp-news :is(.n-card,.n-feature,.n-empty)[hidden] { display:none }
+#vp-news .n-card[hidden] { display:none }
 #vp-news .n-info { padding:23px; flex:1; display:flex; flex-direction:column; align-items:stretch }
 #vp-news h3 { margin:10px 0; font-size:clamp(22px,1.8vw,27px); line-height:1.18 }
 #vp-news .n-info p { margin-bottom:22px; font-size:16px }
@@ -237,8 +235,6 @@ html[data-section-page="news"] body main > #vp-news {
 }
 @media(max-width:700px) {
   #vp-news .n-intro p { max-width:360px }
-  #vp-news .n-tabs { width:100% }
-  #vp-news .n-tabs button { flex:1 0 auto; padding-inline:6px; min-height:40px }
   #vp-news .n-info { padding:20px }
   #vp-news .n-body p { font-size:17px }
 }
@@ -266,7 +262,7 @@ html[data-section-page="news"] body main > #vp-news {
   #vp-news :is(.n-intro,.n-headline) {
     animation:news-arrive 600ms var(--news-ease) backwards;
   }
-  /* Stagger the listing sections only on entry. */
+  /* Stagger the four listing sections. Filtering only changes children of the grid. */
   #vp-news .n-feature {
     --feature-delay:300ms;
     --news-rise:50px;
@@ -305,9 +301,7 @@ html[data-section-page="news"] body main > #vp-news {
     animation:news-arrive 550ms var(--news-ease) var(--reading-delay,0ms) backwards;
   }
   #vp-news .n-body > :focus-within,
-  #vp-news .n-feature:focus-visible,
-  #vp-news .n-feature.n-skip-intro,
-  #vp-news .n-feature.n-skip-intro :is(.n-objects,.n-cta svg) { animation:none }
+  #vp-news .n-feature:focus-visible { animation:none }
   @keyframes news-arrive {
     from { opacity:0; translate:0 var(--news-rise,35px); scale:var(--news-scale,1) }
     to { opacity:1; translate:0 0; scale:1 }
