@@ -22,6 +22,67 @@
   let readingObserver;
   let copyTimer;
 
+  // Use one key per article so opening two stories in different tabs is safe.
+  const readPrefix = "vpc:news:read:";
+  const sessionReads = new Set();
+  const newsLink = document.querySelector('#main-nav > a[data-section-target="news"]');
+  function markRead(slug) {
+    try {
+      localStorage.setItem(readPrefix + slug, "1");
+    } catch {
+      sessionReads.add(slug);
+    }
+  }
+
+  function isRead(slug) {
+    if (sessionReads.has(slug)) return true;
+    try {
+      return localStorage.getItem(readPrefix + slug) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function updateUnread() {
+    if (!stories) return;
+    const unread = new Set(stories.filter(s => !isRead(s.slug)).map(s => s.slug));
+    if (newsLink) {
+      newsLink.toggleAttribute("data-unread", unread.size > 0);
+      if (unread.size) newsLink.setAttribute("aria-label", "News, unread articles");
+      else newsLink.removeAttribute("aria-label");
+    }
+    for (const card of root.querySelectorAll("a[data-slug]")) {
+      const fresh = unread.has(card.dataset.slug);
+      card.toggleAttribute("data-unread", fresh);
+      if (fresh) card.setAttribute("aria-description", "Unread article");
+      else card.removeAttribute("aria-description");
+    }
+  }
+
+  // The header and the News page share one request, including on direct article visits.
+  const refreshMs = 5 * 60 * 1000;
+  let checkedAt = 0;
+  async function loadStories() {
+    if (loading) return loading;
+    if (stories && Date.now() - checkedAt < refreshMs) return;
+    loading = fetch("/news-stories.json", {cache:"no-cache"})
+      .then(response => {
+        if (!response.ok) throw new Error("Cannot load news");
+        return response.json();
+      })
+      .then(items => {
+        if (!Array.isArray(items) || !items.length) throw new Error("No news");
+        // Refresh a changed list without interrupting an open article.
+        if (renderedSlug === "" && (items.length !== stories.length || items.some((s, i) => s.slug !== stories[i].slug))) {
+          renderedSlug = null;
+        }
+        stories = items;
+        checkedAt = Date.now();
+      })
+      .finally(() => { loading = null; });
+    return loading;
+  }
+
   const theme = story => story.theme === "arctic" ? " n-arctic" : "";
   function illustration(story, eager = false) {
     const images = art[story.art].map(file =>
@@ -35,7 +96,7 @@
       <span>${icon("clock")}${Math.ceil(words/200)} min read</span></div>`;
   }
   function card(story) {
-    return `<a class="n-card${theme(story)}" data-story data-category="${escape(story.category)}" draggable="false" href="/news/${story.slug}/" target="_top">
+    return `<a class="n-card${theme(story)}" data-story data-slug="${escape(story.slug)}" data-category="${escape(story.category)}" draggable="false" href="/news/${story.slug}/" target="_top">
       ${illustration(story)}
       <div class="n-info">
         <div class="n-category">${escape(story.category)}</div>
@@ -57,7 +118,7 @@
       <h1>Read <span>News</span></h1>
       <p>Latest news about VideoPowerCodes.</p>
     </div>
-    <a class="n-feature${theme(featured)}" href="/news/${featured.slug}/" data-story draggable="false" target="_top">
+    <a class="n-feature${theme(featured)}" href="/news/${featured.slug}/" data-slug="${escape(featured.slug)}" data-story draggable="false" target="_top">
       ${illustration(featured, true)}
       <div class="n-lead">
         <div class="n-kicker">FEATURED NEWS</div>
@@ -205,38 +266,41 @@
         filter = "All";
       }
       wasNews = false;
+      try {
+        await loadStories();
+        if (!wasNews) updateUnread();
+      } catch {
+        // A failed background request must not affect other pages.
+      }
       return;
     }
     wasNews = true;
-    if (!stories) {
-      root.replaceChildren();
-      root.setAttribute("aria-busy", "true");
-      try {
-        loading ??= fetch("/news-stories.json?v=new-look-1").then(r => {
-          if (!r.ok) throw new Error("Cannot load news");
-          return r.json();
-        });
-        stories = await loading;
-      } catch {
-        loading = null;
-        if (!wasNews) return;
+    if (!stories) root.setAttribute("aria-busy", "true");
+    try {
+      await loadStories();
+    } catch {
+      if (!wasNews) return;
+      if (!stories) {
         root.innerHTML = '<p role="alert">Could not load news. <button data-retry>Try again</button></p>';
         return;
-      } finally {
-        root.removeAttribute("aria-busy");
       }
+    } finally {
+      root.removeAttribute("aria-busy");
     }
     if (!wasNews) return;
     const slug = host.location.pathname.replace(/index\.html$/, "").split("/")[2] || "";
     const item = stories.find(s => s.slug === slug);
     const nextSlug = item?.slug || "";
-    if (renderedSlug === nextSlug) return;
+    if (renderedSlug === nextSlug) return updateUnread();
     readingObserver?.disconnect();
     readingObserver = null;
     renderedSlug = nextSlug;
     host.document.title = (item?.title || "News") + " | VideoPowerCodes";
-    if (item) detail(item);
-    else listing();
+    if (item) {
+      detail(item);
+      markRead(item.slug);
+    } else listing();
+    updateUnread();
     if (document.activeElement === document.body) {
       const title = root.querySelector("h1");
       title.tabIndex = -1;
@@ -269,6 +333,18 @@
       }
     }
   });
+  window.addEventListener("storage", event => {
+    if (event.key === null || event.key.startsWith(readPrefix)) updateUnread();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) render();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) render();
+  });
+  window.setInterval(() => {
+    if (!document.hidden && !held && !loading && Date.now() - checkedAt >= refreshMs) render();
+  }, refreshMs);
   window.addEventListener("videopower:routechange", render);
   render();
 })();

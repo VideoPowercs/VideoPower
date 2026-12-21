@@ -361,3 +361,32 @@ html[data-section-page="news"] body main > #vp-news {
   background:var(--vp-snow-cap) center/contain no-repeat;
   pointer-events:none;
 }
+
+/* Keep the notification outside the masked icon without changing its footprint. */
+#main-nav .news-icon-slot {
+  position:relative;
+  display:block;
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  pointer-events:none;
+}
+#main-nav [data-unread] .news-icon-slot::after,
+#vp-news a[data-unread] :is(.n-kicker, .n-category)::after {
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ffa200;
+  flex:none;
+  pointer-events:none;
+}
+#main-nav [data-unread] .news-icon-slot::after {
+  position:absolute;
+  top:7px;
+  right:4px;
+  width:8px;
+  height:8px;
+  box-shadow:0 0 0 2px #0c0d11;
+}
